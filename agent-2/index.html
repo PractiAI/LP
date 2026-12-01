@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אייג׳נט 2.0 · המוח השני והצוות שלך | PractiAI</title>
-<meta name="description" content="סדנת אייג׳נט 2.0 של טל חקוקי: בונים מוח שני בקלוד קוד מתוך ראיון אישי, מגייסים סוכנים עם שמות, ומתרגלים מקרי בוחן בתוכו.">
+<meta name="description" content="סדנת אייג׳נט 2.0 של טל חקוקי: בונים לקלוד מוח שני מתוך ראיון אישי, מלמדים אותו את שיטות העבודה בסקילים, ומגייסים סוכנים עם שמות ושגרות.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="theme-color" content="#F3F2ED">
@@ -123,9 +123,8 @@ th{background:var(--tint);font-weight:700}
 .tree-row.hidden .f{color:var(--violet)}
 
 /* agenda */
-.agenda td:first-child{white-space:nowrap;direction:ltr;text-align:right;font-feature-settings:"tnum";color:var(--muted)}
-.agenda td:nth-child(2) a{font-weight:700;text-decoration:none;color:var(--ink)}
-.agenda td:nth-child(2) a:hover{color:var(--accent-2)}
+.agenda td:first-child a{font-weight:700;text-decoration:none;color:var(--ink)}
+.agenda td:first-child a:hover{color:var(--accent-2)}
 
 /* tabs + prompts */
 .tablist{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);margin:16px 0 14px;max-width:880px}
@@ -189,6 +188,23 @@ th{background:var(--tint);font-weight:700}
 @media (max-width:560px){.dl-grid{grid-template-columns:1fr}.prompt-text{font-size:15px;padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side,.toast,.copy{transition:none}}
 @media print{.topbar,.side,.copy,.toast,.expand{display:none!important}.shell{display:block}.prompt-text{max-height:none}}
+
+/* why: compare + ways */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:880px;margin:6px 0 18px}
+.compare>div{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.compare>div.on{background:var(--card);border-color:var(--accent-line);box-shadow:var(--shadow)}
+.compare p{font-weight:700;margin:6px 0 4px}
+.compare small{color:var(--ink-2);font-size:15px}
+.tag-l{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 9px;background:var(--paper-2);color:var(--ink-2)}
+.compare .on .tag-l{background:var(--accent);color:#fff}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:920px;margin:6px 0 8px}
+.ways>div{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.ways>div.on{border-color:var(--accent);background:linear-gradient(180deg,#fff,var(--accent-soft))}
+.ways b{font-family:var(--font-display);font-size:20px;color:var(--ink)}
+.ways span{font-size:15px;color:var(--ink-2)}
+.ways small{font-size:13.5px;color:var(--muted);margin-top:auto}
+.ways>div.on small{color:var(--accent-2);font-weight:700}
+@media (max-width:860px){.compare,.ways{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -197,7 +213,7 @@ th{background:var(--tint);font-weight:700}
   <div class="wrap topbar-in">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="תפריט השלבים"><span></span><span></span><span></span></button>
     <div class="brand"><a href="https://practiai.co.il/" aria-label="לאתר הראשי של PractiAI"><img src="../agent-zero/assets/practiai-logo-light.png" alt="PractiAI" width="120" height="30"></a><a class="brand-name" href="#top">אייג׳נט<sup>2.0</sup></a></div>
-    <nav class="toplinks" aria-label="קישורים מהירים"><a href="deck.html" target="_blank" rel="noopener">המצגת</a><a href="#agenda">לוח הזמנים</a><a href="#brain">המוח השני</a><a href="#downloads">הורדות</a><a href="downloads/agent-2-prompts.md">כל הפרומפטים</a></nav>
+    <nav class="toplinks" aria-label="קישורים מהירים"><a href="deck.html" target="_blank" rel="noopener">המצגת</a><a href="#why">למה מוח שני</a><a href="#agenda">שלבי הסדנה</a><a href="#downloads">הורדות</a></nav>
   </div>
 </header>
 
@@ -205,17 +221,19 @@ th{background:var(--tint);font-weight:700}
   <aside class="side" id="side" aria-label="שלבי הסדנה">
     <ol class="nav">
       <li><a href="#top" data-spy="top"><span class="nav-n">⌂</span><span class="nav-t">על הסדנה</span></a></li>
-      <li><a href="#agenda" data-spy="agenda"><span class="nav-n">≡</span><span class="nav-t">לוח הזמנים</span></a></li>
+      <li><a href="#why" data-spy="why"><span class="nav-n">?</span><span class="nav-t">צ׳אט, סוכן והקשר</span></a></li>
+      <li><a href="#agenda" data-spy="agenda"><span class="nav-n">≡</span><span class="nav-t">שלבי הסדנה</span></a></li>
       <li class="nav-sep" aria-hidden="true"></li>
       <li><a href="#s0" data-spy="s0"><span class="nav-n">0</span><span class="nav-t">התקנה ותיקייה</span></a></li>
       <li><a href="#s1" data-spy="s1"><span class="nav-n">1</span><span class="nav-t">בונים את המוח השני</span></a></li>
-      <li><a href="#s2" data-spy="s2"><span class="nav-n">2</span><span class="nav-t">בודקים את המוח</span></a></li>
-      <li><a href="#s3" data-spy="s3"><span class="nav-n">3</span><span class="nav-t">מגייסים את הצוות</span></a></li>
-      <li><a href="#s4" data-spy="s4"><span class="nav-n">4</span><span class="nav-t">מקרה בוחן בתוך המוח</span></a></li>
-      <li><a href="#s5" data-spy="s5"><span class="nav-n">5</span><span class="nav-t">הדגמה: ידיים לסוכן</span></a></li>
-      <li><a href="#s6" data-spy="s6"><span class="nav-n">6</span><span class="nav-t">הסוכן בעל השם</span></a></li>
-      <li><a href="#s7" data-spy="s7"><span class="nav-n">7</span><span class="nav-t">שגרה לסוכן</span></a></li>
-      <li><a href="#s8" data-spy="s8"><span class="nav-n">8</span><span class="nav-t">מפת המוח ומחר בבוקר</span></a></li>
+      <li><a href="#s2" data-spy="s2"><span class="nav-n">2</span><span class="nav-t">מייבאים מפלטפורמה אחרת</span></a></li>
+      <li><a href="#s3" data-spy="s3"><span class="nav-n">3</span><span class="nav-t">בודקים את המוח</span></a></li>
+      <li><a href="#s4" data-spy="s4"><span class="nav-n">4</span><span class="nav-t">מה תמליץ לעשות עבורי?</span></a></li>
+      <li><a href="#s5" data-spy="s5"><span class="nav-n">5</span><span class="nav-t">חיבורים, דפדפן ומחשב</span></a></li>
+      <li><a href="#s6" data-spy="s6"><span class="nav-n">6</span><span class="nav-t">סקילים: השיטה שלי</span></a></li>
+      <li><a href="#s7" data-spy="s7"><span class="nav-n">7</span><span class="nav-t">הסוכן בעל השם</span></a></li>
+      <li><a href="#s8" data-spy="s8"><span class="nav-n">8</span><span class="nav-t">שגרה לסוכן</span></a></li>
+      <li><a href="#s9" data-spy="s9"><span class="nav-n">9</span><span class="nav-t">מפת המוח ומחר בבוקר</span></a></li>
       <li class="nav-sep" aria-hidden="true"></li>
       <li><a href="#bonus" data-spy="bonus"><span class="nav-n">+</span><span class="nav-t">בונוס: כלי אישי</span></a></li>
       <li><a href="#downloads" data-spy="downloads"><span class="nav-n">↓</span><span class="nav-t">הורדות</span></a></li>
@@ -226,55 +244,89 @@ th{background:var(--tint);font-weight:700}
   <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero" id="hero">
-      <div class="kicker">סדנה מעשית בקלוד קוד · 3 שעות</div>
-      <h1>אייג׳נט 2.0<span class="grad">קודם מוח, אחר כך צוות, ואז שגרה</span></h1>
-      <p class="lead">בסדנה הזו לא מתחילים ממשימה. מתחילים מכם. קלוד מראיין אתכם ובונה במחשב שלכם תיקייה אחת שמכירה אתכם: מי אתם, איך אתם כותבים ומה אסור לו לעשות. בתוך התיקייה הזו מגייסים סוכן עם שם ותפקיד, מתרגלים עליו מקרה בוחן, וקובעים לו שגרה.</p>
+      <div class="kicker">סדנה מעשית בקלוד קוד</div>
+      <h1>אייג׳נט 2.0<span class="grad">בונים לקלוד מוח שני, ואז צוות שעובד בשבילכם</span></h1>
+      <p class="lead">בינה מלאכותית בלי הקשר נותנת תשובות כלליות. בסדנה הזו בונים לקלוד בסיס ידע קבוע עליכם: תיקייה במחשב שבה הוא יודע מי אתם, איך אתם עובדים ומה אסור לו לעשות. בתוך התיקייה הזו מלמדים אותו את שיטות העבודה שלכם, מגייסים סוכנים עם שמות, ומגדירים להם שגרות.</p>
       <p class="byline">טל חקוקי<span>·</span>PractiAI</p>
       <div class="cta-row"><a class="btn solid" href="deck.html" target="_blank" rel="noopener">למצגת הסדנה</a><a class="btn" href="#s0">מתחילים: שלב 0</a></div>
       <div class="pillars">
-        <div class="pillar"><small>שעה ראשונה</small><b>המוח השני</b><span>ראיון אישי שהופך לתיקייה עם פרופיל, סגנון כתיבה, גבולות וזיכרון.</span></div>
-        <div class="pillar"><small>שעה שנייה</small><b>הצוות</b><span>סוכן עם שם פרטי, תפקיד וסטנדרטים, שעובד על מקרה בוחן אמיתי או פיקטיבי.</span></div>
-        <div class="pillar"><small>שעה שלישית</small><b>השגרה</b><span>הסוכן רץ לבד בזמן קבוע, שומר תוצר ומציע לקח לזיכרון.</span></div>
+        <div class="pillar"><small>הבסיס</small><b>המוח השני</b><span>ראיון אישי שהופך לתיקייה עם פרופיל, סגנון כתיבה, גבולות וזיכרון.</span></div>
+        <div class="pillar"><small>השיטה</small><b>סקילים</b><span>שיטות העבודה המדויקות שלכם, כתובות פעם אחת: מצגת, הצעת מחיר, סיכום.</span></div>
+        <div class="pillar"><small>הביצוע</small><b>סוכנים ושגרות</b><span>סוכן עם שם ותפקיד, שמשתמש בסקילים ורץ לבד בזמן קבוע.</span></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="block" id="why">
+      <div class="stage-head"><span class="stage-n">לפני שמתחילים</span></div>
+      <h2>צ׳אט, סוכן, והקשר</h2>
+      <h3>מצ׳אט לסוכן</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>צ׳אט</th><th>סוכן</th></tr></thead>
+          <tbody>
+            <tr><td><b>מה נותנים לו</b></td><td>שאלה</td><td>מטרה</td></tr>
+            <tr><td><b>מה הוא עושה</b></td><td>עונה, ואתם מעתיקים ומדביקים</td><td>קורא קבצים, מתכנן, פועל ובודק</td></tr>
+            <tr><td><b>איפה הוא עובד</b></td><td>בחלון השיחה</td><td>בתיקייה במחשב, ובשירותים שחיברתם</td></tr>
+            <tr><td><b>מה התפקיד שלכם</b></td><td>לבצע</td><td>להגדיר, לאשר ולבדוק</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>בלי הקשר, התוצר לא שלכם</h3>
+      <p>בינה מלאכותית שלא מכירה אתכם ממלאת את החסר בניחושים: טון כללי, קהל לא נכון, ולפעמים גם הבטחות שלא נתתם. הבעיה היא לא המודל. חסר לו הקשר.</p>
+      <div class="compare">
+        <div><span class="tag-l">בלי הקשר</span><p>"תכתוב מייל ללקוח שמאחר בתשלום"</p><small>מייל כללי, בטון שהוא לא שלכם.</small></div>
+        <div class="on"><span class="tag-l">עם הקשר</span><p>אותה בקשה בדיוק</p><small>הטון שלכם, הגבולות שלכם, וטיוטה בלבד, כי אסור לו לשלוח בשמכם.</small></div>
+      </div>
+
+      <h3>שלוש דרכים לתת הקשר</h3>
+      <div class="ways">
+        <div><b>1 · הנדסת פרומפטים</b><span>כותבים בכל בקשה מי אתם, למי זה מיועד ומה הפורמט.</span><small>טוב לבקשה אחת. צריך לחזור על זה בכל פעם.</small></div>
+        <div><b>2 · צירוף קבצים</b><span>מצרפים לשיחה מסמך, דוגמה או טבלה.</span><small>טוב למשימה אחת. נעלם כשהשיחה נגמרת.</small></div>
+        <div class="on"><b>3 · בסיס ידע לסוכנים</b><span>תיקייה קבועה שכל שיחה וכל סוכן מתחילים ממנה.</span><small>זה מה שבונים היום: המוח השני.</small></div>
       </div>
     </section>
 
     <!-- THE BRAIN -->
     <section class="block" id="brain">
       <div class="stage-head"><span class="stage-n">מה נבנה היום</span></div>
-      <h2>המוח השני: תיקייה אחת, תשעה חלקים</h2>
-      <p>זה המבנה שקלוד בונה אצל כל משתתף בשלב 1. השמות זהים אצל כולם, והתוכן שונה, כי הוא נכתב מתוך הראיון שלכם.</p>
+      <h2>המוח השני: תיקייה אחת שקלוד והסוכנים עובדים מתוכה</h2>
+      <p>זה המבנה שקלוד בונה אצל כל משתתף בשלב 1. השמות זהים אצל כולם. התוכן שונה, כי הוא נכתב מתוך הראיון שלכם.</p>
       <div class="tree" role="list">
         <div class="tree-row" role="listitem"><span class="f">המוח-שלי/</span><span class="d"><b>תיקיית העל.</b> פותחים אותה בקלוד קוד, וכל העבודה קורית בתוכה.</span></div>
         <div class="tree-row sub" role="listitem"><span class="f">CLAUDE.md</span><span class="d">ההוראות הקבועות. נטען לבד בכל שיחה חדשה בתיקייה, ומחבר את כל השאר.</span></div>
         <div class="tree-row sub" role="listitem"><span class="f">מפת-המוח.md</span><span class="d">הסבר פשוט מה יש בכל תיקייה ומתי מוסיפים לה חומר.</span></div>
         <div class="tree-row sub" role="listitem"><span class="f">עליי/</span><span class="d">פרופיל, סגנון כתיבה וגבולות. זה מה שגורם לקלוד "להכיר אתכם".</span></div>
         <div class="tree-row sub" role="listitem"><span class="f">הקשר/</span><span class="d">העולם המקצועי: סוג הארגון או הלקוחות, מונחים, קהלים.</span></div>
-        <div class="tree-row sub" role="listitem"><span class="f">חומרי-עבודה/</span><span class="d">קובצי מקור שאתם מביאים, ומקרי הבוחן. קלוד קורא אותם ולא משנה אותם.</span></div>
-        <div class="tree-row sub" role="listitem"><span class="f">תוצרים/</span><span class="d">כל מה שתייצרו יחד: דוחות, טיוטות, כלים.</span></div>
-        <div class="tree-row sub" role="listitem"><span class="f">זיכרון/</span><span class="d">החלטות ולקחים. אחרי כל משימה קלוד מציע שורה, ואתם מאשרים. ככה המוח משתפר.</span></div>
-        <div class="tree-row sub" role="listitem"><span class="f">סוכנים/</span><span class="d">הצוות שלכם על הנייר: שם, תפקיד ואפיון לכל סוכן.</span></div>
-        <div class="tree-row sub hidden" role="listitem"><span class="f">.claude/agents/ · .claude/skills/</span><span class="d">תיקייה מוסתרת שבה קלוד קוד שומר את הסוכנים והמיומנויות שתבנו. נוצרת עכשיו ומתמלאת בשלב 6.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">חומרי-עבודה/</span><span class="d">קובצי מקור, דוגמאות ומקרי בוחן. קלוד קורא אותם ולא משנה אותם.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">תוצרים/</span><span class="d">כל מה שתייצרו יחד: דוחות, טיוטות, מצגות, כלים.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">זיכרון/</span><span class="d">החלטות ולקחים. אחרי כל משימה קלוד מציע שורה, ואתם מאשרים. כך המוח משתפר.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">סוכנים/</span><span class="d">הצוות שלכם על הנייר: אילו סוכנים, סקילים ושגרות כדאי לבנות.</span></div>
+        <div class="tree-row sub hidden" role="listitem"><span class="f">.claude/skills/</span><span class="d"><b>הסקילים:</b> שיטות העבודה המדויקות שלכם, למשל איך בונים מצגת או הצעת מחיר. קלוד והסוכנים משתמשים בהן.</span></div>
+        <div class="tree-row sub hidden" role="listitem"><span class="f">.claude/agents/</span><span class="d"><b>הסוכנים:</b> קובץ לכל סוכן, עם שם, תפקיד וגבולות.</span></div>
       </div>
-      <div class="callout info"><p><b>למה דווקא כך?</b> שיחה עם בינה מלאכותית נשכחת כשסוגרים אותה. תיקייה נשארת. כל שיחה חדשה בתיקייה הזו מתחילה כשהיא כבר יודעת מי אתם, וכל משימה מוסיפה לה עוד קצת זיכרון.</p></div>
+      <div class="callout info"><p><b>למה הסקילים והסוכנים בתיקייה שמתחילה בנקודה?</b> שם קלוד קוד מחפש אותם. תיקייה שמתחילה בנקודה מוסתרת בסייר הקבצים, אבל היא חלק מהמוח כמו כל תיקייה אחרת.</p></div>
     </section>
 
     <!-- AGENDA -->
     <section class="block" id="agenda">
-      <div class="stage-head"><span class="stage-n">לוח הזמנים</span></div>
-      <h2>שלוש שעות, תשעה שלבים</h2>
+      <div class="stage-head"><span class="stage-n">שלבי הסדנה</span></div>
+      <h2>עשרה שלבים, מתיקייה ריקה לסוכן שעובד לבד</h2>
       <div class="table-wrap">
         <table class="agenda">
-          <thead><tr><th>זמן</th><th>שלב</th><th>יוצאים עם</th></tr></thead>
+          <thead><tr><th>שלב</th><th>יוצאים עם</th></tr></thead>
           <tbody>
-            <tr><td>00:00–00:20</td><td><a href="#s0">0 · התקנה ותיקייה</a></td><td>קלוד קוד פתוח על תיקייה ריקה בשם <code>המוח-שלי</code></td></tr>
-            <tr><td>00:20–00:55</td><td><a href="#s1">1 · בונים את המוח השני</a></td><td>ראיון אישי ותיקייה מלאה</td></tr>
-            <tr><td>00:55–01:05</td><td><a href="#s2">2 · בודקים את המוח</a></td><td>שיחה חדשה שכבר מכירה אתכם</td></tr>
-            <tr><td>01:05–01:20</td><td><a href="#s3">3 · מגייסים את הצוות</a></td><td>אפיון של הסוכן הראשון</td></tr>
-            <tr><td>01:20–01:45</td><td><a href="#s4">4 · מקרה בוחן בתוך המוח</a></td><td>תוצר ראשון ולקח ראשון בזיכרון</td></tr>
-            <tr><td>01:45–01:55</td><td><a href="#s5">5 · הדגמה: ידיים לסוכן</a></td><td>היכרות עם דפדפן, חיבורים ושליטה במחשב</td></tr>
-            <tr><td>01:55–02:25</td><td><a href="#s6">6 · הסוכן בעל השם</a></td><td>סוכן ומיומנות שעובדים</td></tr>
-            <tr><td>02:25–02:50</td><td><a href="#s7">7 · שגרה לסוכן</a></td><td>הרצה מתוזמנת אחת שעברה בדיקה</td></tr>
-            <tr><td>02:50–03:00</td><td><a href="#s8">8 · מפת המוח ומחר בבוקר</a></td><td>מפה מעודכנת וצעד ראשון למחר</td></tr>
+            <tr><td><a href="#s0">0 · התקנה ותיקייה</a></td><td>קלוד קוד פתוח על תיקייה ריקה בשם <code>המוח-שלי</code></td></tr>
+            <tr><td><a href="#s1">1 · בונים את המוח השני</a></td><td>ראיון אישי ותיקייה מלאה</td></tr>
+            <tr><td><a href="#s2">2 · מייבאים מפלטפורמה אחרת</a></td><td>מה ש־ChatGPT או Gemini כבר יודעים עליכם, בתוך המוח. לא חובה</td></tr>
+            <tr><td><a href="#s3">3 · בודקים את המוח</a></td><td>שיחה חדשה שכבר מכירה אתכם</td></tr>
+            <tr><td><a href="#s4">4 · מה תמליץ לעשות עבורי?</a></td><td>המלצות לסוכנים, לסקילים ולשגרות</td></tr>
+            <tr><td><a href="#s5">5 · חיבורים, דפדפן ומחשב</a></td><td>מפה של השירותים שהסוכנים יצטרכו</td></tr>
+            <tr><td><a href="#s6">6 · סקילים: השיטה שלי</a></td><td>סקיל ראשון שעבר בדיקה</td></tr>
+            <tr><td><a href="#s7">7 · הסוכן בעל השם</a></td><td>סוכן שמשתמש בסקיל, ותוצר ראשון שלו</td></tr>
+            <tr><td><a href="#s8">8 · שגרה לסוכן</a></td><td>הרצה מתוזמנת אחת שעברה בדיקה</td></tr>
+            <tr><td><a href="#s9">9 · מפת המוח ומחר בבוקר</a></td><td>מפה מעודכנת וצעד ראשון למחר</td></tr>
           </tbody>
         </table>
       </div>
@@ -290,34 +342,44 @@ th{background:var(--tint);font-weight:700}
 
     <!-- S0 -->
     <section class="block" id="s0">
-      <div class="stage-head"><span class="stage-n">שלב 0</span><span class="time">00:00–00:20</span></div>
+      <div class="stage-head"><span class="stage-n">שלב 0</span></div>
       <h2>התקנה ותיקייה ריקה</h2>
+      <p>גם מי שכבר עובד עם קלוד מתחיל כאן מתיקייה חדשה וריקה. כך המוח נבנה נקי, בלי קבצים מפרויקטים אחרים.</p>
       <ol>
-        <li>מתקינים את אפליקציית Claude למחשב מ־<code>claude.ai/download</code> ומתחברים. לקלוד קוד צריך מנוי בתשלום (Pro ומעלה).</li>
+        <li>מתקינים את אפליקציית Claude למחשב מ־<code>claude.ai/download</code> ומתחברים. לקלוד קוד צריך מנוי בתשלום (Pro ומעלה). מי שכבר מותקן אצלו, מדלג.</li>
         <li>עוברים ללשונית <b>Code</b>.</li>
         <li>יוצרים תיקייה ריקה בשם <code>המוח-שלי</code>, למשל במסמכים או על שולחן העבודה.</li>
         <li>מתחת לתיבת הכתיבה בוחרים <b>Local</b>, ואז <b>Open folder…</b> ובוחרים את התיקייה.</li>
-        <li>מוודאים שמצב ההרשאות הוא <b>Manual</b>, ושולחים את הפרומפט הראשון.</li>
+        <li>בודקים שמצב ההרשאות הוא <b>Manual</b>, כלומר קלוד מבקש אישור לפני שינויים, ושולחים את הפרומפט הראשון.</li>
       </ol>
+      <div class="callout info">
+        <p><b>פעם ראשונה בקלוד קוד? שלושה אזורים במסך:</b></p>
+        <ul>
+          <li><b>סרגל הצד:</b> השיחות, <b>Scheduled</b> לשגרות, ו־<b>Customize</b> לחיבורים, לפלאגינים ולסקילים.</li>
+          <li><b>תיבת הכתיבה:</b> כאן מדביקים את הפרומפטים מהעמוד הזה.</li>
+          <li><b>השורה שמתחת לתיבה:</b> התיקייה, מצב ההרשאות והמודל.</li>
+        </ul>
+      </div>
       <div class="prompt" id="p-hello">
         <div class="prompt-head"><span class="prompt-title">הפרומפט הראשון</span><button class="copy" type="button" data-copy="p-hello">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">שלום. זו הפעם הראשונה שאני עובד איתך בקלוד קוד.
+<pre class="prompt-text" dir="rtl">אני מתחיל לעבוד איתך בתיקייה הזו בקלוד קוד.
 
-הסבר לי בשלושה משפטים פשוטים מה ההבדל בין שיחה רגילה עם בינה מלאכותית לבין עבודה איתך בתוך תיקייה במחשב שלי.
+הסבר לי בשלושה משפטים פשוטים מה ההבדל בין שיחה בצ׳אט לבין עבודה איתך כסוכן בתוך תיקייה במחשב שלי.
 
 אחר כך אמור לי מה יש כרגע בתיקייה הזו.
 
 אל תשנה ואל תיצור קבצים.</pre>
       </div>
       <h3>איך יודעים שהצליח</h3>
-      <ul class="checks"><li>קלוד ענה, וכתב שהתיקייה ריקה.</li><li>בראש השיחה מופיע השם <code>המוח-שלי</code>.</li></ul>
+      <ul class="checks"><li>קלוד ענה, וכתב שהתיקייה ריקה.</li><li>השיחה פתוחה על התיקייה <code>המוח-שלי</code>.</li></ul>
     </section>
 
     <!-- S1 -->
     <section class="block" id="s1">
-      <div class="stage-head"><span class="stage-n">שלב 1</span><span class="time">00:20–00:55</span></div>
+      <div class="stage-head"><span class="stage-n">שלב 1</span></div>
       <h2>בונים את המוח השני</h2>
-      <p>זה הלב של הסדנה. מדביקים פרומפט אחד, וקלוד עובר איתכם שלושה שלבים: <b>ראיון</b> של עד שתים־עשרה שאלות, <b>תוכנית</b> שמראה בדיוק מה ייבנה, ו<b>בנייה</b> אחרי האישור שלכם.</p>
+      <p>מדביקים פרומפט אחד, וקלוד עובר איתכם שלושה שלבים: <b>מה כבר ידוע וראיון</b>, <b>תוכנית</b> שמראה בדיוק מה ייבנה, ו<b>בנייה</b> אחרי האישור שלכם.</p>
+      <div class="callout info"><p><b>כבר עבדתם עם קלוד?</b> ייתכן שהוא כבר יודע עליכם משהו, מהוראות קבועות או מזיכרון. הפרומפט מבקש ממנו להציג את זה קודם, לציין מאיפה זה הגיע, ולשאול רק את מה שחסר. אם זו הפעם הראשונה, הוא פשוט יתחיל בראיון.</p></div>
       <div class="callout warn"><p><b>טיפ:</b> ענו כמו שהייתם עונים לעוזר חדש ביום הראשון שלו. תשובה קצרה וכנה עדיפה על תשובה מושלמת. את הכול אפשר לתקן אחר כך בקבצים.</p></div>
 
       <div class="tablist" role="tablist" aria-label="מסלול">
@@ -328,21 +390,24 @@ th{background:var(--tint);font-weight:700}
       <div role="tabpanel" id="pn-own" aria-labelledby="t-own">
         <div class="prompt" id="p-brain">
           <div class="prompt-head"><span class="prompt-title">ראיון ובניית המוח השני</span><button class="copy" type="button" data-copy="p-brain">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני": סביבת עבודה קבועה שבה תכיר אותי, תזכור מה חשוב לי ותשתפר עם הזמן. בהמשך נבנה כאן גם סוכנים עם שמות ותפקידים.
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני": בסיס ידע קבוע עליי, שכל שיחה בתיקייה הזו תתחיל ממנו. בהמשך נבנה כאן גם סקילים, סוכנים ושגרות.
 
 העבודה נעשית בשלושה שלבים. אל תדלג על שלב.
 
-שלב 1: ראיון
+שלב 1: מה כבר ידוע, וראיון
 
-ראיין אותי. שאל שאלה אחת בכל פעם וחכה לתשובה.
+קודם בדוק אם יש לך כבר מידע עליי: מהוראות קבועות, מזיכרון, או מקבצים בתיקייה הזו.
+- אם יש, הצג לי אותו בקצרה, ציין מאיפה כל פרט הגיע, ובקש שאאשר מה נכון ומה עדיין רלוונטי. אל תשתמש בפרט שלא אישרתי.
+- אם אין, אמור זאת במשפט אחד ועבור לראיון.
+
+אחר כך ראיין אותי. שאל שאלה אחת בכל פעם וחכה לתשובה. דלג על נושאים שכבר אישרתי.
 
 התחל בשאלה איך לפנות אליי: בשם הפרטי, ובלשון זכר, נקבה או רבים.
 
 אחר כך עבור על ארבעה נושאים, עם שתיים עד שלוש שאלות לכל נושא:
-
 1. מי אני: התפקיד, תחומי האחריות וסוג הארגון או הלקוחות. בלי שמות של ארגונים או של אנשים.
-2. איך אני עובד: המשימות שחוזרות כל שבוע, הכלים שאני עובד איתם, ומה גוזל ממני הכי הרבה זמן.
-3. מה אני מייצר ואיך אני כותב: אילו תוצרים אני מפיק, איך נראית אצלי תוצאה טובה, ובאיזה סגנון אני כותב. בקש ממני להדביק דוגמה קצרה אחת לטקסט שכתבתי ואני מרוצה ממנו. זה לא חובה.
+2. איך אני עובד: המשימות שחוזרות כל שבוע, הכלים והשירותים שאני עובד איתם, ומה גוזל ממני הכי הרבה זמן.
+3. מה אני מייצר ואיך אני כותב: אילו תוצרים אני מפיק, איך נראית אצלי תוצאה טובה, ובאיזה סגנון אני כותב. בקש ממני להדביק דוגמה קצרה לטקסט שכתבתי ואני מרוצה ממנו. זה לא חובה.
 4. גבולות: מידע שאסור להשתמש בו, פעולות שדורשות את אישורי, ודברים שמעצבנים אותי בתשובות של בינה מלאכותית.
 
 כללים לראיון:
@@ -352,7 +417,7 @@ th{background:var(--tint);font-weight:700}
 - אל תבקש סיסמאות, פרטים מזהים, פרטי לקוחות או מידע חסוי.
 - כתוב בשפה פשוטה, בלי מונחים טכניים.
 
-בסוף הראיון הצג לי סיכום של מה שהבנת עליי, בעד עשר שורות, ובקש שאאשר או אתקן.
+בסוף הצג לי סיכום של מה שהבנת עליי, בעד עשר שורות, ובקש שאאשר או אתקן.
 
 שלב 2: תוכנית
 
@@ -364,13 +429,13 @@ CLAUDE.md — ההוראות הקבועות. נטען אוטומטית בכל ש
 עליי/סגנון-כתיבה.md — איך אני כותב, מה אני אוהב ומה לא, הדוגמה שהדבקתי
 עליי/גבולות.md — מה מותר, מה אסור ומה דורש את אישורי
 הקשר/העולם-המקצועי-שלי.md — סוג הארגון או הלקוחות, מונחים חשובים, קהלים
-חומרי-עבודה/ — קובצי מקור שאני מביא. לא משנים אותם
+חומרי-עבודה/ — קובצי מקור ודוגמאות שאני מביא. לא משנים אותם
 תוצרים/ — כל מה שנייצר יחד
 זיכרון/החלטות.md — החלטות שקיבלנו ולמה
 זיכרון/לקחים.md — מה עבד, מה לא, ומה לעשות אחרת בפעם הבאה
-סוכנים/הצוות-שלי.md — הסוכנים שכדאי לי לבנות, עם שם ותפקיד לכל אחד
-.claude/skills/ — כאן יישמרו המיומנויות שנבנה בהמשך
-.claude/agents/ — כאן יישמרו הסוכנים שנבנה בהמשך
+סוכנים/הצוות-שלי.md — תבנית ריקה. נמלא אותה בהמשך בסוכנים, בסקילים ובשגרות
+.claude/skills/ — תיקייה ריקה לסקילים: שיטות העבודה שלי
+.claude/agents/ — תיקייה ריקה לסוכנים
 
 הנחיות לתוכן:
 - CLAUDE.md יהיה קצר, עד עשרים שורות. הוא יטען את עליי/פרופיל.md, את עליי/סגנון-כתיבה.md ואת עליי/גבולות.md באמצעות שורות שמתחילות ב־@, ויכלול את כללי העבודה האלה:
@@ -380,11 +445,11 @@ CLAUDE.md — ההוראות הקבועות. נטען אוטומטית בכל ש
   4. לא לשנות קבצים בתיקייה חומרי-עבודה.
   5. לשמור תוצרים חדשים בתיקייה תוצרים, בלי לדרוס קבצים קיימים.
   6. להפריד בין עובדות, הנחות והמלצות.
-  7. בסוף משימה משמעותית, להציע שורה אחת לקובץ זיכרון/לקחים.md, ולהוסיף אותה רק אחרי שאאשר.
-  8. כשאני מקבל החלטה חשובה, להציע לרשום אותה בקובץ זיכרון/החלטות.md.
-- הצוות-שלי.md יכלול שלושה סוכנים שמתאימים למה שסיפרתי. לכל סוכן: שם פרטי קצר בעברית, תפקיד במשפט אחד, מתי מפעילים אותו, ומה התוצר שלו. סמן את הסוכן שהכי כדאי לבנות ראשון, והסבר למה. אל תיצור עדיין את הסוכנים עצמם.
-- בכל קובץ השתמש רק במה שסיפרתי. סעיף שאין לו מידע יסומן "עדיין לא הוגדר".
-- מפת-המוח.md תסביר, למי שלא מכיר את הנושא, מה יש בכל תיקייה, מתי מוסיפים לה חומר, ואיך בודקים שהמוח עובד.
+  7. כשיש סקיל שמתאים למשימה, להשתמש בו.
+  8. בסוף משימה משמעותית, להציע שורה אחת לקובץ זיכרון/לקחים.md, ולהוסיף אותה רק אחרי שאאשר.
+  9. כשאני מקבל החלטה חשובה, להציע לרשום אותה בקובץ זיכרון/החלטות.md.
+- בכל קובץ השתמש רק במה שאישרתי. סעיף שאין לו מידע יסומן "עדיין לא הוגדר".
+- מפת-המוח.md תסביר, למי שלא מכיר את הנושא, מה יש בכל תיקייה, מתי מוסיפים לה חומר, למה הסקילים והסוכנים נמצאים בתיקייה שמתחילה בנקודה, ואיך בודקים שהמוח עובד.
 
 שאל אותי אם לבנות.
 
@@ -394,17 +459,16 @@ CLAUDE.md — ההוראות הקבועות. נטען אוטומטית בכל ש
 1. צור את התיקיות והקבצים. אם קובץ בשם הזה כבר קיים, אל תדרוס אותו. עצור ושאל אותי.
 2. בדוק שכל הקבצים נוצרו ושהשורות שמתחילות ב־@ ב־CLAUDE.md מצביעות על קבצים קיימים.
 3. הצג לי את עץ התיקיות שנוצר.
-4. הסבר לי בשלוש שורות איך לבדוק בשיחה חדשה שהמוח נטען.
-5. הצג שוב את הסוכן שהמלצת לבנות ראשון.</pre>
+4. הסבר לי בשלוש שורות איך לבדוק בשיחה חדשה שהמוח נטען.</pre>
           <button class="expand" type="button">הצגת הפרומפט המלא</button>
         </div>
       </div>
 
       <div role="tabpanel" id="pn-fic" aria-labelledby="t-fic" hidden>
-        <p>למי שמעדיף לא לספר על עצמו. מורידים את <a href="#downloads">מקרה הבוחן "גשר"</a>, מחלצים אותו לתוך <code>המוח-שלי/חומרי-עבודה</code>, ומדביקים:</p>
+        <p>למי שמעדיף לא לספר על עצמו. מורידים את <a href="downloads/agent-2-case-gesher.zip">מקרה הבוחן "גשר"</a>, מחלצים אותו לתוך <code>המוח-שלי/חומרי-עבודה</code>, ומדביקים:</p>
         <div class="prompt" id="p-brain-fic">
           <div class="prompt-head"><span class="prompt-title">מוח שני לדמות פיקטיבית</span><button class="copy" type="button" data-copy="p-brain-fic">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני" לתרגול, עבור דמות פיקטיבית. אני משחק את רכז התוכנית בארגון הפיקטיבי "גשר".
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני" לתרגול, עבור דמות פיקטיבית. אני משחק את רכז התוכנית בארגון הפיקטיבי "גשר". אל תשתמש במידע שאולי יש לך עליי. המוח הזה שייך לדמות.
 
 שלב 1: היכרות עם הדמות
 
@@ -416,11 +480,9 @@ CLAUDE.md — ההוראות הקבועות. נטען אוטומטית בכל ש
 
 שלב 2: תוכנית
 
-אחרי שאישרתי, הצג לי את המבנה שתבנה: CLAUDE.md, מפת-המוח.md, עליי/פרופיל.md, עליי/סגנון-כתיבה.md, עליי/גבולות.md, הקשר/העולם-המקצועי-שלי.md, זיכרון/החלטות.md, זיכרון/לקחים.md, סוכנים/הצוות-שלי.md, ותיקיות ריקות: תוצרים, .claude/skills ו־.claude/agents.
+אחרי שאישרתי, הצג לי את המבנה שתבנה: CLAUDE.md, מפת-המוח.md, עליי/פרופיל.md, עליי/סגנון-כתיבה.md, עליי/גבולות.md, הקשר/העולם-המקצועי-שלי.md, זיכרון/החלטות.md, זיכרון/לקחים.md, סוכנים/הצוות-שלי.md (תבנית ריקה), ותיקיות ריקות: תוצרים, .claude/skills ו־.claude/agents.
 
-CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקייה עליי בשורות שמתחילות ב־@, ויכלול כללים: לא להמציא עובדות, להציג תוכנית לפני שינויים, לא לשנות את חומרי-עבודה, לשמור תוצרים בתיקייה תוצרים בלי לדרוס, להפריד בין עובדות להנחות, ולהציע לקח לזיכרון/לקחים.md בסוף משימה.
-
-הצוות-שלי.md יכלול שלושה סוכנים לרכז התוכנית, עם שם פרטי בעברית, תפקיד, מתי מפעילים ומה התוצר. סמן את הראשון לבנייה. אל תיצור עדיין את הסוכנים.
+CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקייה עליי בשורות שמתחילות ב־@, ויכלול כללים: לא להמציא עובדות, להציג תוכנית לפני שינויים, לא לשנות את חומרי-עבודה, לשמור תוצרים בתיקייה תוצרים בלי לדרוס, להפריד בין עובדות להנחות, להשתמש בסקיל כשיש סקיל מתאים, ולהציע לקח לזיכרון/לקחים.md בסוף משימה.
 
 ציין בראש כל קובץ שזהו פרופיל פיקטיבי לתרגול.
 
@@ -435,23 +497,66 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
 
       <h3>איך יודעים שהצליח</h3>
       <ul class="checks">
-        <li>בתיקייה יש <code>CLAUDE.md</code>, <code>מפת-המוח.md</code> ושש תיקיות.</li>
-        <li>בקובץ <code>עליי/פרופיל.md</code> אתם מזהים את עצמכם, ואין בו פרטים שלא אמרתם.</li>
-        <li>בקובץ <code>סוכנים/הצוות-שלי.md</code> יש שלושה סוכנים עם שמות, ואחד מסומן ראשון.</li>
+        <li>בתיקייה יש <code>CLAUDE.md</code>, <code>מפת-המוח.md</code> ושבע תיקיות, כולל <code>.claude</code>.</li>
+        <li>בקובץ <code>עליי/פרופיל.md</code> אתם מזהים את עצמכם, ואין בו פרטים שלא אישרתם.</li>
       </ul>
-      <p class="small">לא רואים את <code>.claude</code>? זו תיקייה מוסתרת. היא שם גם אם סייר הקבצים לא מציג אותה.</p>
+      <p class="small">לא רואים את <code>.claude</code>? זו תיקייה מוסתרת. היא שם גם אם סייר הקבצים לא מציג אותה. אפשר לבקש מקלוד: "הראה לי מה יש בתיקייה ‎.claude".</p>
     </section>
 
     <!-- S2 -->
     <section class="block" id="s2">
-      <div class="stage-head"><span class="stage-n">שלב 2</span><span class="time">00:55–01:05</span></div>
+      <div class="stage-head"><span class="stage-n">שלב 2 · לא חובה</span></div>
+      <h2>מייבאים מה שפלטפורמה אחרת כבר יודעת עליכם</h2>
+      <p>עובדים כבר עם ChatGPT, Gemini או Copilot? ייתכן שהם כבר יודעים עליכם הרבה. במקום להתחיל מאפס, מבקשים מהם סיכום מקצועי, וקלוד משלב אותו במוח. רק באישור שלכם, ורק מידע מקצועי.</p>
+      <div class="step-label">א · בפלטפורמה האחרת (ChatGPT, Gemini, Copilot)</div>
+      <div class="prompt" id="p-export">
+        <div class="prompt-head"><span class="prompt-title">להדבקה ב־ChatGPT או בפלטפורמה אחרת</span><button class="copy" type="button" data-copy="p-export">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני מעביר את העבודה המקצועית שלי לעוזר בינה מלאכותית נוסף, ורוצה שיכיר אותי.
+
+על סמך מה שאתה יודע עליי מהזיכרון ומהשיחות שלנו, כתוב סיכום מקצועי עליי, תחת הכותרות האלה:
+1. התפקיד ותחומי האחריות.
+2. סוג הארגון או הלקוחות, בלי שמות.
+3. משימות ופרויקטים שחוזרים.
+4. כלים ושירותים שאני עובד איתם.
+5. תוצרים שאני מפיק ואיך נראית אצלי תוצאה טובה.
+6. סגנון הכתיבה שלי והעדפות לגבי תשובות.
+7. דברים שביקשתי ממך לא לעשות, או שתיקנתי אותך עליהם.
+8. שיטות עבודה קבועות שלי, צעד אחר צעד, אם אתה מכיר כאלה.
+
+כללים:
+- רק מידע מקצועי. בלי מידע אישי, בריאותי, משפחתי או כלכלי.
+- בלי שמות של אנשים, לקוחות או ארגונים.
+- ליד כל פרט שאתה לא בטוח בו, כתוב "לא בטוח".
+- אל תמציא. אם אין לך מידע על כותרת, כתוב "אין מידע".
+
+הצג הכול בבלוק אחד שאפשר להעתיק.</pre>
+      </div>
+      <p>מעתיקים את התשובה, שומרים אותה כקובץ <code>חומרי-עבודה/ייבוא-מפלטפורמה-אחרת.md</code> (או פשוט מדביקים אותה בשיחה), ועוברים לקלוד.</p>
+      <div class="step-label">ב · בקלוד קוד, בתיקייה המוח-שלי</div>
+      <div class="prompt" id="p-import">
+        <div class="prompt-head"><span class="prompt-title">משלבים במוח</span><button class="copy" type="button" data-copy="p-import">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">בקובץ חומרי-עבודה/ייבוא-מפלטפורמה-אחרת.md יש סיכום מקצועי עליי מפלטפורמת בינה מלאכותית אחרת. אם אין קובץ כזה, אדביק את הסיכום כאן בשיחה.
+
+השווה אותו לקבצים בתיקיות עליי והקשר, והצג לי טבלה:
+1. מה חדש: מידע שאין עדיין במוח.
+2. מה סותר: מידע שונה ממה שכבר כתוב.
+3. מה כפול: מידע שכבר קיים.
+
+לכל שורה ציין לאיזה קובץ היא שייכת. סמן פרטים שמסומנים "לא בטוח", ופרטים שנראים רגישים או לא מקצועיים.
+
+אל תשנה קבצים לפני שאאשר. אחרי שאבחר מה להכניס, עדכן רק את מה שאישרתי, ורשום ב־זיכרון/החלטות.md שהמוח עודכן מייבוא.</pre>
+      </div>
+      <div class="callout privacy"><p><b>שימו לב:</b> בודקים את מה שהפלטפורמה האחרת כתבה לפני שמכניסים אותו. היא עלולה לזכור פרטים לא מדויקים, או מידע שלא צריך להיות במוח.</p></div>
+    </section>
+
+    <!-- S3 -->
+    <section class="block" id="s3">
+      <div class="stage-head"><span class="stage-n">שלב 3</span></div>
       <h2>בודקים את המוח בשיחה חדשה</h2>
       <p>זה הרגע שבו מרגישים את ההבדל. פותחים <b>שיחה חדשה</b> על אותה תיקייה, בלי להסביר כלום, ובודקים מה קלוד כבר יודע.</p>
       <div class="prompt" id="p-test">
         <div class="prompt-head"><span class="prompt-title">בדיקה בשיחה חדשה</span><button class="copy" type="button" data-copy="p-test">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">זו שיחה חדשה.
-
-בלי לפתוח קבצים, ספר לי בחמש שורות מה אתה יודע עליי, איך אני אוהב לקבל תשובות, ומה אסור לך לעשות.
+<pre class="prompt-text" dir="rtl">בלי לפתוח קבצים, ספר לי בחמש שורות מה אתה יודע עליי, איך אני אוהב לקבל תשובות, ומה אסור לך לעשות. ציין מאיזה קובץ הגיע כל פרט.
 
 אחר כך כתוב לי פסקה קצרה בנושא [נושא מהעבודה שלי] בסגנון הכתיבה שלי.
 
@@ -460,193 +565,242 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
       <div class="callout info"><p><b>אם קלוד לא יודע עליכם כלום:</b> בדקו שהשיחה נפתחה על התיקייה <code>המוח-שלי</code>, ושבקובץ <code>CLAUDE.md</code> יש שורות שמתחילות ב־<code>@</code>. אחר כך פתחו שיחה חדשה ונסו שוב.</p></div>
     </section>
 
-    <!-- S3 -->
-    <section class="block" id="s3">
-      <div class="stage-head"><span class="stage-n">שלב 3</span><span class="time">01:05–01:20</span></div>
-      <h2>מגייסים את הצוות</h2>
-      <p>סוכן הוא לא תוכנה חדשה. סוכן הוא <b>תפקיד כתוב</b>: שם, אחריות, קלט, תוצר, סטנדרט, ומה אסור לו. השם עוזר לכם לחשוב עליו כמו על עובד, ולפנות אליו בפשטות: "נועה, תכיני את הסדנה של יום שלישי".</p>
-      <div class="prompt" id="p-team">
-        <div class="prompt-head"><span class="prompt-title">בוחרים ומאפיינים את הסוכן הראשון</span><button class="copy" type="button" data-copy="p-team">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">קרא את סוכנים/הצוות-שלי.md.
-
-עזור לי לבחור את הסוכן הראשון שנבנה היום. העדף סוכן שעובד על קבצים, שהתוצר שלו קל לבדוק, ושאפשר לתרגל אותו על מקרה בוחן בעוד כמה דקות.
-
-אחרי שאבחר, שאל אותי עד חמש שאלות, אחת בכל פעם, כדי לאפיין אותו:
-1. מה בדיוק הוא עושה, ומה לא.
-2. מאיזה מידע או קבצים הוא מתחיל.
-3. איך נראה תוצר טוב שלו. אם אפשר, בקש ממני דוגמה.
-4. אילו פעולות אסורות עליו, ואילו דורשות את אישורי.
-5. איך נדע שהוא הצליח.
-
-בסוף שמור את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md, ועדכן ב־סוכנים/הצוות-שלי.md שהוא "באפיון".
-
-לפני השמירה הצג לי את האפיון ובקש אישור. אל תיצור עדיין את הסוכן עצמו.</pre>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>דוגמה לסוכן</th><th>תפקיד</th><th>תוצר</th></tr></thead>
-          <tbody>
-            <tr><td><b>נועה</b></td><td>מכינה סדנאות לפי היומן</td><td>טיוטת מבנה ומצגת בתיקייה תוצרים</td></tr>
-            <tr><td><b>אדם</b></td><td>מסדר משימות שבועיות לפי עדיפות</td><td>רשימת "שלושת הדברים של השבוע"</td></tr>
-            <tr><td><b>מאיה</b></td><td>מסכמת פגישות לפי תבנית קבועה</td><td>סיכום עם החלטות, אחראים ותאריכים</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- S4 -->
     <section class="block" id="s4">
-      <div class="stage-head"><span class="stage-n">שלב 4</span><span class="time">01:20–01:45</span></div>
-      <h2>מקרה בוחן בתוך המוח</h2>
-      <p>עכשיו מתרגלים. ההבדל מסדנה רגילה: מקרה הבוחן נכנס <b>לתוך</b> המוח. קלוד ניגש אליו כשהוא כבר יודע מי אתם, איך אתם כותבים ומה הסוכן שאפיינתם אמור לעשות. בסוף המשימה הוא מציע לקח, והזיכרון מתחיל להתמלא.</p>
-      <div class="tablist" role="tablist" aria-label="מקרה הבוחן">
-        <button class="tab" role="tab" type="button" id="t-case-own" aria-selected="true" aria-controls="pn-case-own">החומרים שלי</button>
-        <button class="tab" role="tab" type="button" id="t-case-gesher" aria-selected="false" aria-controls="pn-case-gesher">מקרה הבוחן "גשר"</button>
-      </div>
-      <div role="tabpanel" id="pn-case-own" aria-labelledby="t-case-own">
-        <p>שמים בתיקייה <code>חומרי-עבודה</code> קובץ אחד או שניים שמותר לכם לעבוד איתם: סיכום פגישה, טבלה, טיוטה, מייל שהוסרו ממנו פרטים מזהים.</p>
-        <div class="prompt" id="p-case-own">
-          <div class="prompt-head"><span class="prompt-title">משימה ראשונה על החומרים שלי</span><button class="copy" type="button" data-copy="p-case-own">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">קרא את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md.
+      <div class="stage-head"><span class="stage-n">שלב 4 · ניסוי ראשון</span></div>
+      <h2>מה תמליץ לעשות עבורי?</h2>
+      <p>עכשיו שקלוד מכיר אתכם, שואלים אותו שאלה פתוחה: במה הוא יכול לעזור. כדאי להשוות לתשובה שהייתם מקבלים בצ׳אט רגיל בלי הקשר. ההמלצות נשמרות בקובץ הצוות, ומשם בונים בשלבים הבאים.</p>
+      <div class="prompt" id="p-recommend">
+        <div class="prompt-head"><span class="prompt-title">המלצות לסוכנים, לסקילים ולשגרות</span><button class="copy" type="button" data-copy="p-recommend">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">קרא את כל הקבצים בתיקיות עליי והקשר.
 
-אני רוצה שתבצע את התפקיד של הסוכן הזה, פעם אחת, על הקבצים שבתיקייה חומרי-עבודה.
+על סמך מה שאתה יודע עליי, אני רוצה לדעת איך תוכל לעבוד בשבילי. הצג:
 
-לפני הביצוע הצג תוכנית קצרה: אילו קבצים תקרא, מה תיצור, איך ייקרא הקובץ, ואיך נבדוק שהתוצר טוב לפי האפיון.
+1. סוכנים: שלושה עד חמישה סוכנים שכדאי לי לבנות. לכל סוכן: שם פרטי קצר בעברית, תפקיד במשפט אחד, מתי מפעילים אותו, ומה התוצר שלו.
+2. סקילים: שלוש שיטות עבודה שחוזרות אצלי ושכדאי ללמד אותך, כדי שיבוצעו תמיד באותה דרך. למשל: איך אני בונה מצגת, הצעת מחיר או סיכום.
+3. שגרות: שתיים עד שלוש משימות שסוכן יכול לבצע לבד בזמן קבוע. לכל שגרה: מה הוא עושה, מתי בדיוק (יום, שעה, תדירות), ומה הוא צריך כדי לעבוד.
 
-אחרי שאאשר:
-1. בצע את המשימה ושמור את התוצר בתיקייה תוצרים.
-2. הצג את התוצר וציין מה בדקת בפועל.
-3. סמן מה מבוסס על הקבצים ומה הנחה שלך.
-4. הצע לקח אחד לזיכרון/לקחים.md ושינוי אחד לאפיון, אם יש. אל תשנה אותם לפני שאאשר.</pre>
-        </div>
-      </div>
-      <div role="tabpanel" id="pn-case-gesher" aria-labelledby="t-case-gesher" hidden>
-        <p>"גשר" הוא ארגון פיקטיבי עם תוכנית הכשרה לצעירים: סיכום פגישה, רשימת משימות, תוכנית עבודה, עדכונים ונתוני מפגשים. <a href="downloads/agent-2-case-gesher.zip">מורידים את הקבצים</a> ומחלצים אותם לתוך <code>המוח-שלי/חומרי-עבודה</code>.</p>
-        <div class="prompt" id="p-case-gesher">
-          <div class="prompt-head"><span class="prompt-title">משימה ראשונה על מקרה הבוחן "גשר"</span><button class="copy" type="button" data-copy="p-case-gesher">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">בתיקייה חומרי-עבודה/גשר יש מקרה בוחן פיקטיבי. קרא קודם את חומרי-עבודה/גשר/קרא-אותי.md.
+לכל המלצה ציין:
+- האם היא צריכה חיבור לשירות חיצוני (מייל, יומן, Drive, Canva או אחר).
+- כמה פשוט להתחיל, בסולם 1 עד 5.
+- מה הסיכון, ומה חייב להישאר באישור שלי.
 
-קרא גם את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md.
+העדף המלצות שמבוססות על מה שסיפרתי, ולא רעיונות כלליים. סמן מה הנחה שלך.
 
-אני רוצה לבדוק איך הסוכן שאפיינתי היה מתמודד עם המצב בארגון "גשר". בחר משימה אחת מהחומרים שהכי מתאימה לתפקיד שלו. אם אף משימה לא מתאימה, הצע סיכום מצב של התוכנית.
+בסוף המלץ על סקיל אחד ועל סוכן אחד לבנות היום, כך שהסוכן ישתמש בסקיל. העדף כאלה שעובדים על קבצים, בלי חיבור חיצוני.
 
-לפני הביצוע הצג תוכנית קצרה: מה תעשה, מה תיצור ואיך נבדוק את התוצר.
-
-אחרי שאאשר:
-1. בצע את המשימה ושמור את התוצר בתיקייה תוצרים, עם המילה "גשר" בשם הקובץ.
-2. ציין מאיזה קובץ הגיע כל פרט חשוב.
-3. אל תשנה את הקבצים בתיקייה חומרי-עבודה.
-4. הצע לקח אחד לזיכרון/לקחים.md ושינוי אחד לאפיון, אם יש. אל תשנה אותם לפני שאאשר.</pre>
-        </div>
+אחרי שאאשר, שמור את ההמלצות ב־סוכנים/הצוות-שלי.md, בטבלה עם עמודת סטטוס (רעיון, נבנה, בשגרה). אל תיצור עדיין סקילים, סוכנים או שגרות.</pre>
       </div>
       <h3>איך יודעים שהצליח</h3>
-      <ul class="checks"><li>בתיקייה <code>תוצרים</code> יש קובץ חדש.</li><li>הסגנון שלו מזכיר את הסגנון שלכם, לא סגנון כללי של בינה מלאכותית.</li><li>בקובץ <code>זיכרון/לקחים.md</code> יש השורה הראשונה, אחרי שאישרתם אותה.</li></ul>
+      <ul class="checks"><li>ההמלצות מרגישות כאילו נכתבו בשבילכם, ולא לכל אחד.</li><li>הקובץ <code>סוכנים/הצוות-שלי.md</code> מלא, עם סקיל וסוכן מסומנים להיום.</li></ul>
     </section>
 
     <!-- S5 -->
     <section class="block" id="s5">
-      <div class="stage-head"><span class="stage-n">שלב 5 · הדגמה</span><span class="time">01:45–01:55</span></div>
-      <h2>ידיים לסוכן: דפדפן, חיבורים ושליטה במחשב</h2>
-      <p>עד עכשיו הסוכן עבד רק על קבצים. אלה שלוש דרכים לתת לו לפעול גם מחוץ לתיקייה. בסדנה רק מכירים אותן, בלי להפעיל אותן על חשבונות אמיתיים.</p>
+      <div class="stage-head"><span class="stage-n">שלב 5</span></div>
+      <h2>חיבורים, פלאגינים, דפדפן ומחשב</h2>
+      <p>חלק מההמלצות צריכות יותר מקבצים: לקרוא את היומן, למצוא מסמך ב־Drive או להכין טיוטה במייל. יש ארבע דרכים לתת לסוכן "ידיים" מחוץ לתיקייה. מתחילים תמיד מהבטוחה ביותר.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>יכולת</th><th>מה היא מאפשרת</th><th>מתי לבחור בה</th></tr></thead>
+          <thead><tr><th>דרך</th><th>מה היא</th><th>דוגמאות</th><th>מתי לבחור בה</th></tr></thead>
           <tbody>
-            <tr><td><b>חיבורים (Connectors)</b></td><td>קריאה וכתיבה במייל, ביומן, ב־Drive ועוד, דרך חיבור רשמי</td><td>כשיש חיבור רשמי לשירות. זו הדרך הבטוחה והמהירה ביותר</td></tr>
-            <tr><td><b>דפדפן</b></td><td>הסוכן פותח אתרים, קורא ולוחץ</td><td>אתר בלי חיבור רשמי</td></tr>
-            <tr><td><b>שליטה במחשב</b></td><td>הסוכן מפעיל אפליקציות במחשב</td><td>רק כשאין דרך אחרת. זו הדרך האיטית ביותר</td></tr>
+            <tr><td><b>חיבור (Connector)</b></td><td>חיבור רשמי לשירות, עם הרשאות שאתם מאשרים</td><td>Google Drive, Gmail, יומן Google, Outlook ו־Microsoft 365, Canva</td><td>תמיד ראשון, כשיש חיבור רשמי לשירות</td></tr>
+            <tr><td><b>פלאגין</b></td><td>חבילה מוכנה לתחום מסוים: סקילים, חיבורים ופקודות</td><td>פלאגינים לשיווק, למכירות, לניהול מסמכים</td><td>כשמישהו כבר ארז את מה שאתם צריכים</td></tr>
+            <tr><td><b>דפדפן</b></td><td>קלוד פותח אתרים, קורא ולוחץ</td><td>הדפדפן המובנה באפליקציה, או Claude in Chrome</td><td>אתר שאין לו חיבור רשמי</td></tr>
+            <tr><td><b>שליטה במחשב</b></td><td>קלוד מפעיל אפליקציות במחשב, בצילומי מסך ולחיצות</td><td>אפליקציה מקומית בלי חיבור ובלי אתר</td><td>רק כשאין דרך אחרת. האיטית ביותר</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="prompt" id="p-hands">
-        <div class="prompt-head"><span class="prompt-title">איזו יכולת מתאימה לסוכן שלי?</span><button class="copy" type="button" data-copy="p-hands">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">אילו חיבורים לשירותים חיצוניים פעילים אצלי עכשיו? לכל חיבור הסבר במשפט אחד מה הוא מאפשר.
+      <p><b>איך מחברים:</b> חיבורים ופלאגינים מוסיפים מתוך <b>Customize</b> בסרגל הצד של האפליקציה, או מההגדרות באזור <b>Connectors</b>. כל חיבור מבקש התחברות לחשבון ואישור הרשאות. את זה עושים בעצמכם, וקוראים מה מאשרים. השמות בתפריטים עשויים להשתנות בין גרסאות.</p>
+      <div class="prompt" id="p-connectors">
+        <div class="prompt-head"><span class="prompt-title">מה מחובר אצלי, ומה הסוכנים שלי יצטרכו?</span><button class="copy" type="button" data-copy="p-connectors">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אילו חיבורים לשירותים חיצוניים ואילו פלאגינים פעילים אצלי עכשיו? לכל אחד כתוב משפט אחד: מה הוא מאפשר לך לעשות.
 
-אחר כך קרא את סוכנים/הצוות-שלי.md, והסבר לגבי כל סוכן: האם בעתיד הוא יצטרך חיבור, דפדפן או שליטה במחשב, ואילו פעולות שלו חייבות להישאר באישור שלי.
+אחר כך קרא את סוכנים/הצוות-שלי.md. לכל סוכן ושגרה שצריכים יותר מקבצים, הצג:
+1. איזו דרך מתאימה: חיבור (ואיזה), פלאגין, דפדפן או שליטה במחשב. העדף תמיד חיבור רשמי, אחריו דפדפן, ורק בסוף שליטה במחשב.
+2. מה הסוכן יקרא, ומה הוא יכתוב או ישנה.
+3. אילו פעולות חייבות להישאר באישור שלי, למשל שליחה, מחיקה או שינוי ביומן.
+4. מה כדאי לבדוק עם הארגון לפני שמחברים.
 
-אל תבצע פעולות באף שירות, ואל תקרא מידע מתוכם.</pre>
+אל תבצע פעולות באף שירות ואל תקרא מידע מתוכם. אחרי שאאשר, הוסף ב־סוכנים/הצוות-שלי.md עמודה "מה צריך לחבר".</pre>
       </div>
+      <div class="tablist" role="tablist" aria-label="הדגמה">
+        <button class="tab" role="tab" type="button" id="t-d-conn" aria-selected="true" aria-controls="pn-d-conn">הדגמה: חיבור</button>
+        <button class="tab" role="tab" type="button" id="t-d-web" aria-selected="false" aria-controls="pn-d-web">הדגמה: דפדפן</button>
+        <button class="tab" role="tab" type="button" id="t-d-pc" aria-selected="false" aria-controls="pn-d-pc">הדגמה: שליטה במחשב</button>
+      </div>
+      <div role="tabpanel" id="pn-d-conn" aria-labelledby="t-d-conn">
+        <div class="prompt" id="p-demo-conn">
+          <div class="prompt-head"><span class="prompt-title">קריאה בלבד מ־Drive</span><button class="copy" type="button" data-copy="p-demo-conn">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אם יש לי חיבור ל־Google Drive או ל־OneDrive: חפש קבצים ששמם מכיל את המילה [מילה מהעבודה שלי], והצג רשימה של עד חמישה קבצים: שם, סוג ותאריך שינוי אחרון.
+
+רק חיפוש. אל תפתח את התוכן, אל תשנה, אל תמחק ואל תשתף אף קובץ. אם אין חיבור, אמור לי איך מחברים.</pre>
+        </div>
+      </div>
+      <div role="tabpanel" id="pn-d-web" aria-labelledby="t-d-web" hidden>
+        <div class="prompt" id="p-demo-web">
+          <div class="prompt-head"><span class="prompt-title">איסוף מידע מאתר ציבורי</span><button class="copy" type="button" data-copy="p-demo-web">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">פתח בדפדפן את האתר הציבורי הבא: [כתובת של אתר ציבורי שקשור לעבודה שלי]
+
+קרא את העמוד וסכם בעשר שורות לכל היותר את מה שרלוונטי לי, לפי הקבצים בתיקייה עליי.
+
+שמור את הסיכום בקובץ חדש בתיקייה תוצרים, וכתוב בראשו את כתובת המקור ואת התאריך.
+
+אל תתחבר לשום חשבון, אל תמלא טפסים ואל תלחץ על כפתורי שליחה או רכישה.</pre>
+        </div>
+      </div>
+      <div role="tabpanel" id="pn-d-pc" aria-labelledby="t-d-pc" hidden>
+        <div class="prompt" id="p-demo-pc">
+          <div class="prompt-head"><span class="prompt-title">הדגמה בטוחה של שליטה במחשב</span><button class="copy" type="button" data-copy="p-demo-pc">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה לראות שליטה במחשב, במשימה בטוחה ופשוטה.
+
+פתח את פנקס הרשימות (בווינדוס: Notepad, במק: TextEdit), וכתוב בו את שלושת הכללים של הסדנה: מתחילים בזהירות, לא מכניסים מידע רגיש, בודקים כל תוצר.
+
+אל תשמור את הקובץ ואל תפתח אף אפליקציה אחרת. לפני שאתה מתחיל, הסבר לי אילו אפליקציות תבקש לאשר ולמה.</pre>
+        </div>
+      </div>
+      <div class="callout warn"><p><b>כללי בטיחות:</b> כל חיבור, אתר ואפליקציה דורשים אישור. בלי סיסמאות, בלי בנק ובלי אתרים רגישים. אם משהו נראה מוזר, עוצרים מיד. שליטה במחשב זמינה רק בחלק מהמנויים.</p></div>
     </section>
 
     <!-- S6 -->
     <section class="block" id="s6">
-      <div class="stage-head"><span class="stage-n">שלב 6</span><span class="time">01:55–02:25</span></div>
-      <h2>הסוכן בעל השם</h2>
-      <p>עכשיו האפיון הופך לסוכן אמיתי בקלוד קוד. הוא נשמר כקובץ בתיקייה <code>.claude/agents</code>, ומשם קלוד יודע להפעיל אותו כשאתם קוראים לו בשם. אם יש בתפקיד שלו תהליך שחוזר על עצמו, הוא נשמר כ<b>מיומנות</b> בתיקייה <code>.claude/skills</code>, והסוכן משתמש בה.</p>
-      <div class="prompt" id="p-agent">
-        <div class="prompt-head"><span class="prompt-title">בונים את הסוכן ואת המיומנות שלו</span><button class="copy" type="button" data-copy="p-agent">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">אני רוצה להפוך את האפיון שבקובץ סוכנים/[שם הסוכן]-אפיון.md לסוכן אמיתי בקלוד קוד.
-
-קרא גם את זיכרון/לקחים.md ואת התוצר שיצרנו בשלב הקודם בתיקייה תוצרים, ושלב בסוכן את מה שלמדנו.
-
-1. צור סוכן בדרך הרשמית הנתמכת בקלוד קוד: קובץ בתיקייה .claude/agents.
-   - שם הקובץ והשדה name יהיו באותיות לועזיות קטנות, לפי השם של הסוכן. למשל noa.
-   - השדה description יסביר בעברית מתי להפעיל אותו, ויכלול את השם שלו בעברית, כדי שאוכל לקרוא לו בשם.
-   - גוף הקובץ יכלול: מי הוא ומה התפקיד שלו, מאיזה קלט הוא מתחיל, השלבים שלו, איך נראה תוצר טוב לפי עליי/סגנון-כתיבה.md, מה אסור לו ומה דורש את אישורי, ואיפה הוא שומר תוצרים.
-   - בסוף כל עבודה הוא יציע לקח לזיכרון/לקחים.md ולא יוסיף אותו בלי אישור.
-
-2. אם בתפקיד יש תהליך שחוזר על עצמו, צור גם מיומנות בתיקייה .claude/skills/[שם-באנגלית]/SKILL.md, לפי המבנה הרשמי הנתמך, והגדר שהסוכן משתמש בה.
-
-3. עדכן ב־סוכנים/הצוות-שלי.md שהסוכן "נבנה", והוסף את מיקום הקבצים.
-
-לפני היצירה הצג לי בקצרה את המבנה של הסוכן ושל המיומנות, ובקש אישור. אחרי היצירה בדוק שהקבצים תקינים.</pre>
+      <div class="stage-head"><span class="stage-n">שלב 6</span></div>
+      <h2>סקילים: מלמדים את קלוד את השיטה שלכם</h2>
+      <p>המוח יודע <b>מי</b> אתם. סקיל מלמד <b>איך</b> אתם עושים דבר מסוים: איך בונים אצלכם מצגת, איך נראית הצעת מחיר, מה תמיד חייב להופיע בסיכום. כותבים את השיטה פעם אחת, ומאותו רגע קלוד וכל הסוכנים עובדים לפיה.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>דוגמה לסקיל</th><th>מה הוא מלמד</th></tr></thead>
+          <tbody>
+            <tr><td><b>מצגת בסגנון שלי</b></td><td>מבנה קבוע, צבעים, אורך כותרות, שקף פתיחה וסגירה, לוגו ושם בתחתית כל שקף</td></tr>
+            <tr><td><b>הצעת מחיר</b></td><td>הסעיפים, הניסוח, איך מציגים מחיר, מה נכנס לכל הצעה ומה לא</td></tr>
+            <tr><td><b>סיכום פגישה</b></td><td>החלטות, אחראים, תאריכים, ומה עושים כשמשהו לא נאמר</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="prompt" id="p-agent-run">
-        <div class="prompt-head"><span class="prompt-title">קוראים לסוכן בשם</span><button class="copy" type="button" data-copy="p-agent-run">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">[שם הסוכן], תעבוד על [המשימה, למשל: מקרה הבוחן בתיקייה חומרי-עבודה/גשר].
+      <p><b>לפני שמתחילים:</b> שמים בתיקייה <code>חומרי-עבודה</code> דוגמה אחת או שתיים לתוצר טוב שלכם, בלי פרטים מזהים. אין דוגמה? אפשר גם בלעדיה. קלוד ישאל יותר שאלות.</p>
+      <div class="prompt" id="p-skill">
+        <div class="prompt-head"><span class="prompt-title">בונים סקיל משיטת עבודה</span><button class="copy" type="button" data-copy="p-skill">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה ללמד אותך שיטת עבודה קבועה שלי, כסקיל.
 
-הצג לי תוכנית לפני שאתה מתחיל, שמור את התוצר בתיקייה תוצרים, ובסוף הצע לקח אחד לזיכרון.</pre>
+השיטה: [למשל: איך אני בונה מצגת / הצעת מחיר / סיכום פגישה. אפשר לבחור את הסקיל שהמלצת עליו ב־סוכנים/הצוות-שלי.md]
+הדוגמאות שלי בתיקייה חומרי-עבודה: [שמות הקבצים, או "אין דוגמאות"]
+
+1. קרא את הדוגמאות, וחלץ מהן את השיטה: מבנה, סדר, סגנון, ומה חוזר בכל פעם.
+2. שאל אותי עד חמש שאלות, אחת בכל פעם, על מה שלא רואים בדוגמאות: מה תמיד חייב להופיע, מה אסור, ואיך אני בודק שהתוצר טוב.
+3. הצג לי את השיטה כרשימת שלבים, ובקש אישור.
+4. אחרי האישור, צור סקיל בדרך הרשמית הנתמכת בקלוד קוד: קובץ SKILL.md בתוך תיקייה משלו ב־.claude/skills.
+   - שם התיקייה והשדה name: אותיות לועזיות קטנות ומקפים, למשל my-presentation.
+   - השדה description: בעברית, מתי להשתמש בסקיל.
+   - גוף הקובץ: מטרה, קלט נדרש, שלבים, מבנה התוצר, סגנון לפי עליי/סגנון-כתיבה.md, בדיקות איכות, מה אסור, ואיפה שומרים את התוצר.
+   - קובצי עזר, כמו תבנית או דוגמה, נשמרים בתוך תיקיית הסקיל.
+5. בדוק את הסקיל: הפעל אותו פעם אחת על נושא לדוגמה, ושמור את התוצר בתיקייה תוצרים.
+6. עדכן ב־סוכנים/הצוות-שלי.md שהסקיל נבנה.</pre>
       </div>
-      <div class="callout info"><p><b>הסוכן לא מזוהה?</b> קלוד קוד טוען סוכנים חדשים כשנפתחת שיחה. פתחו שיחה חדשה על <code>המוח-שלי</code> וקראו לו שוב.</p></div>
+      <div class="prompt" id="p-skill-run">
+        <div class="prompt-head"><span class="prompt-title">משתמשים בסקיל</span><button class="copy" type="button" data-copy="p-skill-run">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">השתמש בסקיל [שם הסקיל] כדי להכין [התוצר] בנושא [נושא].
+
+לפני שאתה מתחיל, אמור לי באיזה סקיל אתה משתמש ואיזה קלט חסר לך.</pre>
+      </div>
+      <div class="callout info"><p><b>טיפ:</b> אפשר גם להקליד <code>/</code> בתיבת הכתיבה ולבחור את הסקיל מהרשימה. סקיל שנשמר במוח עובד בתיקייה הזו. סקיל שרוצים בכל התיקיות במחשב שומרים בתיקייה האישית של קלוד קוד. זה כבר שלב מתקדם.</p></div>
       <h3>איך יודעים שהצליח</h3>
-      <ul class="checks"><li>בתיקייה <code>.claude/agents</code> יש קובץ עם השם של הסוכן.</li><li>כשקוראים לו בשם, קלוד מפעיל אותו ולא מבצע את המשימה בעצמו.</li><li>התוצר נשמר בתיקייה <code>תוצרים</code>, והסוכן הציע לקח.</li></ul>
+      <ul class="checks"><li>ב־<code>.claude/skills</code> יש תיקייה עם <code>SKILL.md</code>.</li><li>התוצר לדוגמה בנוי לפי השיטה שלכם, ולא לפי תבנית כללית.</li></ul>
     </section>
 
     <!-- S7 -->
     <section class="block" id="s7">
-      <div class="stage-head"><span class="stage-n">שלב 7</span><span class="time">02:25–02:50</span></div>
+      <div class="stage-head"><span class="stage-n">שלב 7</span></div>
+      <h2>הסוכן בעל השם</h2>
+      <p>סוכן הוא לא תוכנה חדשה. סוכן הוא <b>תפקיד כתוב</b>: שם, אחריות, קלט, תוצר, סטנדרט, ומה אסור לו. הסקיל הוא <b>איך</b>, והסוכן הוא <b>מי</b>. סוכן אחד יכול להשתמש בכמה סקילים. השם עוזר לחשוב עליו כמו על עובד, ולפנות אליו בפשטות: "נועה, תכיני את הסדנה של יום שלישי".</p>
+      <div class="prompt" id="p-agent">
+        <div class="prompt-head"><span class="prompt-title">בונים את הסוכן</span><button class="copy" type="button" data-copy="p-agent">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות את הסוכן הראשון שלי. קרא את סוכנים/הצוות-שלי.md וקח את הסוכן שסימנו לבנות היום (או: [שם הסוכן]).
+
+1. שאל אותי עד ארבע שאלות, אחת בכל פעם, כדי לדייק אותו: מאיזה קלט הוא מתחיל, איך נראה תוצר טוב שלו, מה אסור לו, ואיך נדע שהצליח.
+2. צור סוכן בדרך הרשמית הנתמכת בקלוד קוד: קובץ בתיקייה .claude/agents.
+   - שם הקובץ והשדה name: אותיות לועזיות קטנות, לפי השם של הסוכן. למשל noa.
+   - השדה description: בעברית, מתי להפעיל אותו, כולל השם שלו בעברית, כדי שאוכל לקרוא לו בשם.
+   - גוף הקובץ: מי הוא ומה התפקיד שלו, הקלט, השלבים, באילו סקילים מ־.claude/skills הוא משתמש ומתי, איך נראה תוצר טוב לפי עליי/סגנון-כתיבה.md, מה אסור לו ומה דורש את אישורי, ואיפה הוא שומר תוצרים.
+   - לכל סקיל כתוב את הנתיב המלא לקובץ ה־SKILL.md שלו, והנחה את הסוכן לקרוא אותו לפני שהוא מתחיל, כדי שיעבוד לפי השיטה גם אם הסקיל לא נטען לבד.
+   - בסוף כל עבודה הוא יציע לקח לזיכרון/לקחים.md, ולא יוסיף אותו בלי אישור.
+3. עדכן ב־סוכנים/הצוות-שלי.md שהסוכן נבנה.
+
+לפני היצירה הצג לי את מבנה הסוכן בקצרה ובקש אישור. אחרי היצירה בדוק שהקובץ תקין.</pre>
+      </div>
+      <p>עכשיו הסוכן עובד בפעם הראשונה. מתרגלים על חומר אמיתי שלכם, או על מקרה הבוחן הפיקטיבי:</p>
+      <div class="tablist" role="tablist" aria-label="על מה מתרגלים">
+        <button class="tab" role="tab" type="button" id="t-run-own" aria-selected="true" aria-controls="pn-run-own">החומרים שלי</button>
+        <button class="tab" role="tab" type="button" id="t-run-gesher" aria-selected="false" aria-controls="pn-run-gesher">מקרה הבוחן "גשר"</button>
+      </div>
+      <div role="tabpanel" id="pn-run-own" aria-labelledby="t-run-own">
+        <div class="prompt" id="p-agent-run">
+          <div class="prompt-head"><span class="prompt-title">קוראים לסוכן בשם</span><button class="copy" type="button" data-copy="p-agent-run">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">[שם הסוכן], תעבוד על [המשימה] לפי הקבצים בתיקייה חומרי-עבודה.
+
+הצג לי תוכנית לפני שאתה מתחיל, ואמור באיזה סקיל אתה משתמש. שמור את התוצר בתיקייה תוצרים. בסוף סמן מה מבוסס על הקבצים ומה הנחה שלך, והצע לקח אחד לזיכרון.</pre>
+        </div>
+      </div>
+      <div role="tabpanel" id="pn-run-gesher" aria-labelledby="t-run-gesher" hidden>
+        <p>"גשר" הוא ארגון פיקטיבי עם תוכנית הכשרה לצעירים: סיכום פגישה, רשימת משימות, תוכנית עבודה, עדכונים ונתוני מפגשים. <a href="downloads/agent-2-case-gesher.zip">מורידים את הקבצים</a> ומחלצים אותם לתוך <code>המוח-שלי/חומרי-עבודה</code>.</p>
+        <div class="prompt" id="p-agent-gesher">
+          <div class="prompt-head"><span class="prompt-title">הסוכן מול מקרה הבוחן "גשר"</span><button class="copy" type="button" data-copy="p-agent-gesher">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">[שם הסוכן], בתיקייה חומרי-עבודה/גשר יש מקרה בוחן פיקטיבי. קרא קודם את חומרי-עבודה/גשר/קרא-אותי.md.
+
+בחר משימה אחת מהחומרים שהכי מתאימה לתפקיד שלך. אם אף משימה לא מתאימה, הכן סיכום מצב של התוכנית.
+
+הצג לי תוכנית לפני שאתה מתחיל, ואמור באיזה סקיל אתה משתמש. שמור את התוצר בתיקייה תוצרים, עם המילה "גשר" בשם הקובץ. ציין מאיזה קובץ הגיע כל פרט חשוב. אל תשנה את הקבצים בתיקייה חומרי-עבודה. בסוף הצע לקח אחד לזיכרון.</pre>
+        </div>
+      </div>
+      <div class="callout info"><p><b>הסוכן לא מזוהה?</b> קלוד קוד טוען סוכנים חדשים כשנפתחת שיחה. פתחו שיחה חדשה על <code>המוח-שלי</code> וקראו לו שוב.</p></div>
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks"><li>ב־<code>.claude/agents</code> יש קובץ עם השם של הסוכן.</li><li>כשקוראים לו בשם, קלוד מפעיל אותו, והוא אומר באיזה סקיל הוא משתמש.</li><li>התוצר נשמר בתיקייה <code>תוצרים</code>, ובקובץ <code>זיכרון/לקחים.md</code> נכנסה שורה אחרי שאישרתם.</li></ul>
+    </section>
+
+    <!-- S8 -->
+    <section class="block" id="s8">
+      <div class="stage-head"><span class="stage-n">שלב 8</span></div>
       <h2>שגרה לסוכן</h2>
-      <p>שגרה היא משימה מתוזמנת: בזמן קבוע, קלוד פותח שיחה על התיקייה וקורא לסוכן. השגרה מוגדרת באפליקציה, תחת <b>Scheduled</b>, ולא נשמרת בתוך התיקייה.</p>
-      <div class="callout warn"><p><b>חשוב לדעת:</b> שגרה מקומית רצה רק כשהמחשב דולק והאפליקציה פתוחה. אם המחשב כבוי בשעה שנקבעה, ההרצה תידחה או תדלג.</p></div>
+      <p>הסוכן יודע <b>מה</b> לעשות. השגרה קובעת <b>מתי</b>: בזמן קבוע, קלוד פותח שיחה על התיקייה וקורא לסוכן. השגרה מוגדרת באפליקציה, תחת <b>Scheduled</b>, ולא נשמרת בתוך התיקייה.</p>
+      <div class="callout warn"><p><b>חשוב לדעת:</b> שגרה מקומית רצה רק כשהמחשב דולק והאפליקציה פתוחה. אם המחשב כבוי בשעה שנקבעה, ההרצה תידחה או תדלג. שגרה שצריכה יומן או מייל עובדת רק אם החיבור פעיל.</p></div>
       <div class="prompt" id="p-routine">
         <div class="prompt-head"><span class="prompt-title">בודקים, מגדירים ומריצים</span><button class="copy" type="button" data-copy="p-routine">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">אני רוצה ליצור שגרה מתוזמנת מקומית שמפעילה את הסוכן [שם הסוכן] על התיקייה הזו.
+<pre class="prompt-text" dir="rtl">אני רוצה ליצור שגרה מתוזמנת מקומית שמפעילה את הסוכן [שם הסוכן] על התיקייה הזו. אפשר להיעזר בשגרות שהמלצת עליהן ב־סוכנים/הצוות-שלי.md.
 
 קודם בדוק אם הוא מתאים לתזמון:
-1. האם קובצי הקלט שלו זמינים בלי שאביא אותם בכל פעם?
+1. האם הקלט שלו זמין בלי שאביא אותו בכל פעם? אם הוא צריך חיבור, האם החיבור פעיל?
 2. האם הוא צריך החלטות שלי באמצע העבודה?
 3. האם הוא עלול לשנות, למחוק או לשלוח מידע?
 4. האם יש ערך בהפעלה שלו בתדירות קבועה?
 
 אם הוא לא מתאים, הצע גרסה מצומצמת ובטוחה שכן מתאימה.
 
-אחר כך הצע שם ברור בעברית ותדירות. השגרה תגדיר שהסוכן:
-- שומר תוצר חדש בתיקייה תוצרים בלי לדרוס תוצר קיים.
+אחר כך הצע שם ברור בעברית, יום, שעה ותדירות. השגרה תגדיר שהסוכן:
+- שומר תוצר חדש בתיקייה תוצרים, בלי לדרוס תוצר קיים.
 - בודק את התוצר ומסכם במשפט או שניים מה בוצע ואם היו בעיות.
-- לא שולח מידע, לא מפרסם קבצים, לא משנה את חומרי-עבודה ולא יוצר שגרות נוספות.
+- לא שולח מידע, לא מפרסם, לא משנה את חומרי-עבודה ולא יוצר שגרות נוספות.
 
-הצג לי את ההגדרות ובקש אישור. אחרי האישור צור את השגרה המקומית, הפעל אותה פעם אחת לבדיקה, והצג איפה נשמר התוצר.</pre>
+הצג לי את ההגדרות ובקש אישור. אחרי האישור צור את השגרה המקומית, הפעל אותה פעם אחת לבדיקה, הצג איפה נשמר התוצר, ועדכן ב־סוכנים/הצוות-שלי.md שהסוכן בשגרה.</pre>
       </div>
       <h3>איך יודעים שהצליח</h3>
       <ul class="checks"><li>השגרה מופיעה תחת <b>Scheduled</b> באפליקציה.</li><li>אחרי <b>Run now</b> נוצר תוצר חדש בתיקייה <code>תוצרים</code>.</li><li>קובצי המקור לא השתנו.</li></ul>
     </section>
 
-    <!-- S8 -->
-    <section class="block" id="s8">
-      <div class="stage-head"><span class="stage-n">שלב 8</span><span class="time">02:50–03:00</span></div>
+    <!-- S9 -->
+    <section class="block" id="s9">
+      <div class="stage-head"><span class="stage-n">שלב 9</span></div>
       <h2>מפת המוח ומחר בבוקר</h2>
       <p>סוגרים מעגל: קלוד מעדכן את מפת המוח לפי מה שנבנה היום, ומציע מה לעשות מחר בעשר דקות.</p>
       <div class="prompt" id="p-map">
         <div class="prompt-head"><span class="prompt-title">מעדכנים את המפה ובוחרים צעד למחר</span><button class="copy" type="button" data-copy="p-map">העתקה</button></div>
-<pre class="prompt-text" dir="rtl">עבור על התיקייה כולה והצג לי טבלה של מה שבנינו היום: המוח, הסוכן, המיומנות, התוצרים, הלקחים והשגרה. לכל רכיב ציין אם הוא קיים, איפה הוא נמצא ומה הוא עושה.
+<pre class="prompt-text" dir="rtl">עבור על התיקייה כולה והצג לי טבלה של מה שבנינו היום: המוח, מה שיובא מפלטפורמה אחרת (אם יובא), הסקיל, הסוכן, החיבורים, התוצרים, הלקחים והשגרה. לכל רכיב ציין אם הוא קיים, איפה הוא נמצא ומה הוא עושה.
 
 אחר כך הצע עדכון לקובץ מפת-המוח.md לפי מה שנבנה. אל תשנה אותו לפני שאאשר.
 
 לבסוף קרא את סוכנים/הצוות-שלי.md והצע:
 1. צעד אחד של עשר דקות שאני יכול לעשות מחר בבוקר.
-2. איזה סוכן כדאי לבנות שני, ולמה.</pre>
+2. איזה סקיל ואיזה סוכן כדאי לבנות שניים, ולמה.</pre>
       </div>
-      <div class="callout info"><p><b>מה לוקחים הביתה:</b> התיקייה נשארת אצלכם. בכל פעם שתפתחו בה שיחה, קלוד יכיר אתכם. בכל משימה שתאשרו בה לקח, הוא יכיר אתכם קצת יותר טוב.</p></div>
+      <div class="callout info"><p><b>מה לוקחים הביתה:</b> התיקייה נשארת אצלכם. בכל פעם שתפתחו בה שיחה, קלוד יכיר אתכם. כל סקיל שתוסיפו מלמד אותו עוד שיטה. כל לקח שתאשרו משפר אותו.</p></div>
     </section>
 
     <!-- BONUS -->
@@ -671,7 +825,7 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
       <div class="stage-head"><span class="stage-n">הורדות</span></div>
       <h2>קבצים לסדנה</h2>
       <div class="dl-grid">
-        <a class="dl" href="deck.html" target="_blank" rel="noopener"><span class="dl-kind">מצגת</span><b>מצגת הסדנה</b><span>24 שקפים, עם טיימר לכל תרגיל ומצב קריאה לטלפון.</span><span class="dl-go">לצפייה ←</span></a>
+        <a class="dl" href="deck.html" target="_blank" rel="noopener"><span class="dl-kind">מצגת</span><b>מצגת הסדנה</b><span>כל השקפים, עם מבט על כל השקפים ומצב קריאה לטלפון.</span><span class="dl-go">לצפייה ←</span></a>
         <a class="dl" href="downloads/agent-2-prompts.md" download><span class="dl-kind">MD</span><b>כל הפרומפטים</b><span>כל הפרומפטים של הסדנה בקובץ אחד, לפי הסדר.</span><span class="dl-go">הורדה ←</span></a>
         <a class="dl" href="downloads/agent-2-case-gesher.zip" download><span class="dl-kind">ZIP</span><b>מקרה הבוחן "גשר"</b><span>ארגון פיקטיבי עם חמישה קבצים. מחלצים לתוך <code>חומרי-עבודה</code>.</span><span class="dl-go">הורדה ←</span></a>
         <a class="dl" href="downloads/agent-2-brain-skeleton.zip" download><span class="dl-kind">ZIP</span><b>שלד המוח</b><span>למי שנתקע בשלב 1: התיקייה המלאה עם תבניות ריקות למילוי.</span><span class="dl-go">הורדה ←</span></a>
@@ -682,11 +836,12 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
     <section class="block" id="faq">
       <div class="stage-head"><span class="stage-n">נתקעתם?</span></div>
       <h2>שאלות נפוצות</h2>
+      <details class="acc"><summary>כבר עבדתי עם קלוד. זה משנה משהו?</summary><div class="acc-body"><p>מתחילים מאותה תיקייה ריקה. בשלב 1 קלוד יציג קודם את מה שהוא כבר יודע עליכם ויבקש אישור, ואז ישאל רק את מה שחסר. אם יש לכם כבר סקילים אישיים, הם זמינים גם בתיקייה החדשה.</p></div></details>
       <details class="acc"><summary>הראיון לוקח יותר מדי זמן</summary><div class="acc-body"><p>כתבו לקלוד: "קצר את הראיון. שאל רק עוד שלוש שאלות חשובות ועבור לסיכום." אפשר להשלים את הקבצים בכל שלב.</p></div></details>
-      <details class="acc"><summary>קלוד כתב בפרופיל דברים שלא אמרתי</summary><div class="acc-body"><p>כתבו: "סמן בפרופיל כל משפט שלא מבוסס על מה שאמרתי, והצע לי למחוק או לתקן." אל תשאירו בפרופיל ניחושים. הם ילוו אתכם בכל שיחה.</p></div></details>
-      <details class="acc"><summary>נתקעתי באמצע ולא נבנתה תיקייה</summary><div class="acc-body"><p>הורידו את <a href="downloads/agent-2-brain-skeleton.zip">שלד המוח</a>, חלצו אותו, פתחו אותו בקלוד קוד וכתבו: "מלא את הקבצים בתיקייה עליי לפי מה שסיפרתי לך בשיחה הקודמת", או ענו מחדש על כמה שאלות.</p></div></details>
-      <details class="acc"><summary>אפשר לעשות את זה ב־Cowork?</summary><div class="acc-body"><p>את המוח עצמו, כלומר תיקייה עם קבצים והוראות, אפשר לבנות גם שם. הסדנה בנויה ללשונית Code כי הסוכנים, המיומנויות והשגרות עובדים בה ישירות על התיקייה במחשב שלכם.</p></div></details>
-      <details class="acc"><summary>מה ההבדל בין סוכן למיומנות?</summary><div class="acc-body"><p>מיומנות היא מתכון לתהליך אחד: "כך מכינים דוח שבועי". סוכן הוא תפקיד: "נועה אחראית על הסדנאות". סוכן יכול להשתמש בכמה מיומנויות, ויש לו שם, גבולות וסטנדרט.</p></div></details>
+      <details class="acc"><summary>קלוד כתב בפרופיל דברים שלא אמרתי</summary><div class="acc-body"><p>כתבו: "סמן בפרופיל כל משפט שלא מבוסס על מה שאמרתי או אישרתי, והצע לי למחוק או לתקן." אל תשאירו בפרופיל ניחושים. הם ילוו אתכם בכל שיחה.</p></div></details>
+      <details class="acc"><summary>נתקעתי באמצע ולא נבנתה תיקייה</summary><div class="acc-body"><p>הורידו את <a href="downloads/agent-2-brain-skeleton.zip">שלד המוח</a>, חלצו אותו, פתחו אותו בקלוד קוד וכתבו: "מלא את הקבצים בתיקייה עליי. שאל אותי שאלה אחת בכל פעם."</p></div></details>
+      <details class="acc"><summary>מה ההבדל בין סקיל לסוכן?</summary><div class="acc-body"><p>סקיל הוא שיטה לתהליך אחד: "כך בונים אצלי מצגת". סוכן הוא תפקיד: "נועה אחראית על הסדנאות". סוכן יכול להשתמש בכמה סקילים, ויש לו שם, גבולות וסטנדרט.</p></div></details>
+      <details class="acc"><summary>אפשר לעשות את זה ב־Cowork?</summary><div class="acc-body"><p>את המוח עצמו, כלומר תיקייה עם קבצים והוראות, אפשר לבנות גם שם. הסדנה בנויה ללשונית Code כי הסוכנים, הסקילים והשגרות עובדים בה ישירות על התיקייה במחשב שלכם.</p></div></details>
       <details class="acc"><summary>האם המידע שלי נשלח למישהו?</summary><div class="acc-body"><p>הקבצים נשמרים במחשב שלכם. בזמן העבודה קלוד קורא את מה שנדרש למשימה, ולכן לא מכניסים למוח מידע שאסור לשתף עם כלי בינה מלאכותית לפי מדיניות הארגון.</p></div></details>
     </section>
   </main>
@@ -705,23 +860,20 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
   var toast=document.getElementById('toast'),tt;
   function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1800)}
 
-  // copy buttons
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
       var pre=document.querySelector('#'+b.dataset.copy+' .prompt-text');
       var text=pre.textContent.trim();
-      function done(){b.classList.add('ok');b.textContent='הועתק ✓';say('הפרומפט הועתק. הדביקו אותו בקלוד קוד');setTimeout(function(){b.classList.remove('ok');b.textContent='העתקה'},1800)}
+      function done(){b.classList.add('ok');b.textContent='הועתק ✓';say('הפרומפט הועתק');setTimeout(function(){b.classList.remove('ok');b.textContent='העתקה'},1800)}
       function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט מסומן. העתיקו עם Ctrl+C')}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
     });
   });
 
-  // expand long prompts
   document.querySelectorAll('.expand').forEach(function(b){
     b.addEventListener('click',function(){var p=b.closest('.prompt');p.classList.toggle('expanded');b.textContent=p.classList.contains('expanded')?'כיווץ':'הצגת הפרומפט המלא'});
   });
 
-  // tabs
   document.querySelectorAll('[role=tablist]').forEach(function(list){
     var tabs=list.querySelectorAll('[role=tab]');
     tabs.forEach(function(t){
@@ -731,15 +883,13 @@ CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקיי�
     });
   });
 
-  // mobile menu
   var mb=document.querySelector('.menu-btn');
   mb.addEventListener('click',function(){var open=document.body.classList.toggle('nav-open');mb.setAttribute('aria-expanded',open)});
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');mb.setAttribute('aria-expanded','false')})});
 
-  // scrollspy
   var links={};document.querySelectorAll('.nav a[data-spy]').forEach(function(a){links[a.dataset.spy]=a});
-  var ids=['hero','brain','agenda','s0','s1','s2','s3','s4','s5','s6','s7','s8','bonus','downloads','faq'];
-  var map={hero:'top',brain:'top'};
+  var ids=['hero','why','brain','agenda','s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','bonus','downloads','faq'];
+  var map={hero:'top',brain:'why'};
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
