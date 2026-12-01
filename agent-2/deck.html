@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אייג׳נט 2.0 · מצגת | PractiAI</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<link rel="icon" type="image/png" href="../agent-zero/assets/favicon-32.png">
+<link rel="stylesheet" href="../agent-zero/assets/fonts/fonts.css">
+<style>
+:root{--paper:#F3F2ED;--card:#fff;--ink:#13233A;--ink-2:#3D4B5F;--muted:#6A7689;--line:rgba(19,35,58,.12);--accent:#0C7F72;--accent-2:#0A6A60;--soft:rgba(12,127,114,.09);--signal:#A85D08;--signal-soft:rgba(184,104,12,.10);--violet:#5B4B8A;
+--fb:'Plex Hebrew','Arial Hebrew','Segoe UI',Arial,sans-serif;--fd:'Frank Ruhl','David',serif;--fm:'Plex Mono','Plex Hebrew',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E6E4DC;overflow:hidden;font-family:var(--fb);color:var(--ink)}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.slide.on{display:flex}
+.stage{width:1600px;height:900px;flex:0 0 auto;transform-origin:center center;position:relative;background:radial-gradient(900px 600px at 100% 0%,rgba(12,127,114,.10),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(184,104,12,.06),transparent 60%),var(--paper);box-shadow:0 30px 80px -40px rgba(19,35,58,.45);border-radius:6px;overflow:hidden;padding:80px 96px 90px}
+code{font-family:var(--fm);font-size:.85em;background:var(--soft);color:var(--accent-2);padding:2px 8px;border-radius:6px;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.kick{font-size:24px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.kick::before{content:"";width:40px;height:3px;background:var(--accent);border-radius:3px}
+h1{font-family:var(--fd);font-weight:900;font-size:150px;line-height:1;letter-spacing:-.01em}
+h2{font-family:var(--fd);font-weight:900;font-size:58px;line-height:1.12;margin-bottom:30px}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;height:100%;align-items:center}
+.pts{list-style:none;display:flex;flex-direction:column;gap:16px}
+.pts li{font-size:29px;line-height:1.4;color:var(--ink-2);padding-inline-start:34px;position:relative}
+.pts li::before{content:"";position:absolute;right:0;top:15px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.site-link{display:inline-block;margin-top:34px;font-size:20px;font-weight:700;color:var(--accent-2);text-decoration:none;border:2px solid rgba(12,127,114,.35);background:var(--card);border-radius:30px;padding:8px 20px}
+.slide-foot{position:absolute;bottom:28px;right:96px;left:96px;display:flex;justify-content:space-between;font-size:17px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.foot-note{font-size:20px;color:var(--muted);margin-top:18px;text-align:center}
+.title-wrap{height:100%;display:flex;flex-direction:column;justify-content:center}
+.logo{height:46px;width:auto;align-self:flex-start;margin-bottom:auto}
+.title-wrap h1{background:linear-gradient(90deg,#0B5C70,#0C7F72 55%,#13A08E);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:10px}
+.sub{font-size:46px;font-family:var(--fd);font-weight:700;color:var(--ink);margin-top:10px}
+.by{font-size:26px;color:var(--muted);margin-top:22px}
+.title-ladder{display:flex;gap:12px;margin-top:auto;align-items:flex-end}
+.title-ladder span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-size:21px;font-weight:700;margin-bottom:calc(var(--k)*16px);box-shadow:0 10px 24px -18px rgba(19,35,58,.4)}
+.title-ladder span:last-child{background:var(--accent);color:#fff;border-color:var(--accent)}
+.is-title .site-link{position:absolute;top:80px;left:96px;margin:0}
+.statement{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.statement h2{font-size:84px;max-width:1300px}
+.statement .kick::before{display:none}
+/* visuals */
+.vis{font-size:22px}
+.bubble{border-radius:18px;padding:12px 18px;margin-bottom:10px;max-width:90%;font-size:21px;line-height:1.4}
+.bubble.q{background:var(--accent);color:#fff;margin-inline-start:auto}
+.bubble.a{background:var(--card);border:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:1fr 50px 1.2fr;gap:12px;align-items:stretch}
+.vs-col{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.vs-col.agent{background:var(--card);border-color:rgba(12,127,114,.4);box-shadow:0 20px 40px -26px rgba(12,127,114,.6)}
+.vs-h{font-family:var(--fd);font-weight:900;font-size:34px;margin-bottom:14px}
+.vs-arrow{display:grid;place-items:center;font-size:40px;color:var(--accent)}
+.vs-cap{margin-top:auto;padding-top:12px;font-size:18px;color:var(--muted)}
+.act{background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:20px;border-inline-start:4px solid var(--accent)}
+.loop{position:relative;width:560px;height:560px;margin:auto}
+.loop::before{content:"";position:absolute;inset:70px;border:3px dashed rgba(12,127,114,.4);border-radius:50%}
+.loop-c{position:absolute;inset:200px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:900;font-size:34px}
+.loop-n{position:absolute;width:190px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;font-weight:700;font-size:26px;box-shadow:0 14px 30px -20px rgba(19,35,58,.5)}
+.loop-n small{display:block;font-size:17px;color:var(--muted);font-weight:400}
+.n1{top:0;left:185px}.n2{top:200px;left:0}.n3{bottom:0;left:185px}.n4{top:200px;right:0}
+.ladder{display:flex;align-items:flex-end;gap:12px;height:460px}
+.ladder .st{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 6px 6px;padding:16px;font-size:21px;font-weight:700;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 30px -22px rgba(19,35,58,.5)}
+.ladder .st b{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-size:24px}
+.s1{height:36%}.s2{height:52%}.s3{height:68%}.s4{height:84%}.s5{height:100%;background:linear-gradient(180deg,rgba(12,127,114,.12),#fff)!important}
+.steps{display:flex;flex-direction:column;gap:14px}
+.steps div{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:26px}
+.steps b{width:50px;height:50px;flex:0 0 50px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-size:26px}
+.mock{display:grid;grid-template-columns:150px 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;height:440px;box-shadow:0 20px 50px -30px rgba(19,35,58,.5)}
+.mock-side{background:#ECEAE3;padding:16px 10px;display:flex;flex-direction:column;gap:8px}
+.ms-i{font-family:var(--fm);font-size:18px;padding:8px 12px;border-radius:10px;color:var(--ink-2);direction:ltr;text-align:right}
+.ms-i.on{background:var(--card);color:var(--accent-2);font-weight:700}
+.mock-main{padding:18px;display:flex;flex-direction:column}
+.mock-chat{flex:1}
+.mock-input{border:2px solid rgba(12,127,114,.35);border-radius:14px;padding:16px;color:var(--muted);font-size:20px}
+.mock-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{font-size:16px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:#F6F7F4}
+.modes{display:flex;flex-direction:column;gap:12px}
+.modes div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;gap:18px;align-items:center}
+.modes b{font-family:var(--fm);font-size:22px;color:var(--accent-2);min-width:170px;direction:ltr;text-align:right}
+.modes span{font-size:21px;color:var(--ink-2)}
+.three-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.three-mini div{background:var(--soft);border-radius:14px;padding:12px;text-align:center;font-size:18px;color:var(--ink-2)}
+.three-mini b{display:block;font-size:24px;color:var(--ink)}
+.ctx{display:flex;flex-direction:column;gap:18px}
+.ctx>div{border-radius:18px;padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.55)}
+.ctx-b{background:var(--card)!important;border-color:rgba(12,127,114,.4)!important}
+.ctx p{font-size:26px;font-weight:700;margin:8px 0}
+.ctx small{font-size:19px;color:var(--muted)}
+.tag{display:inline-block;font-size:16px;font-weight:700;background:#ECEAE3;border-radius:12px;padding:2px 12px}
+.tag.on{background:var(--accent);color:#fff}
+.chatflow{display:flex;flex-direction:column}
+.file{background:#FBFBF9;border:1px solid rgba(19,35,58,.2);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(19,35,58,.5)}
+.file-h{background:#ECEAE3;padding:10px 18px;font-family:var(--fm);font-size:20px;color:var(--accent-2)}
+.file-list{padding:16px 54px 16px 20px;columns:2;font-size:20px;line-height:1.9}
+.file pre{font-family:var(--fm);font-size:20px;line-height:1.6;padding:18px 22px;white-space:pre-wrap;unicode-bidi:plaintext}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.flow>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:21px;font-weight:700}
+.flow>span{color:var(--accent);font-size:28px}
+.flow .hl{background:var(--accent);color:#fff;border-color:var(--accent)}
+.flow .gate{background:var(--signal-soft);color:var(--signal);border-color:rgba(184,104,12,.35)}
+.flow.v{flex-direction:column;align-items:stretch;gap:0}
+.flow.v>div{text-align:center;position:relative;margin-bottom:26px}
+.flow.v>div:not(:last-child)::after{content:"↓";position:absolute;bottom:-27px;left:50%;transform:translateX(-50%);color:var(--accent);font-size:22px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.rules div{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:20px}
+.opps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.og{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.og-h{font-weight:900;font-size:22px;margin-bottom:10px;color:var(--accent-2)}
+.oc{background:var(--soft);border-radius:10px;padding:16px 10px;margin-bottom:8px;font-size:17px;text-align:center;color:var(--ink-2)}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.dirs div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dirs i{font-style:normal;color:var(--accent);font-size:28px}
+.dirs b{font-size:23px}
+.dirs span{font-size:17px;color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.roles div{background:rgba(255,255,255,.6);border:1px dashed rgba(19,35,58,.2);border-radius:12px;padding:10px 14px;font-size:17px;color:var(--ink-2)}
+.roles b{display:block;font-size:19px;color:var(--ink)}
+.checkcard{background:var(--card);border:1px solid rgba(12,127,114,.35);border-radius:20px;padding:24px 30px;display:flex;flex-direction:column;gap:12px;font-size:26px;box-shadow:0 20px 50px -30px rgba(12,127,114,.6)}
+.cc-h{font-family:var(--fd);font-weight:900;font-size:32px;color:var(--accent-2)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 16px;font-size:20px;color:var(--muted);text-align:center}
+.spec b{display:block;font-size:26px;color:var(--ink)}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kb-c{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:300px}
+.kb-h{font-weight:900;font-size:22px;margin-bottom:10px}
+.kb-t{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;font-size:18px}
+.cycle{display:flex;flex-direction:column;gap:6px;align-items:center}
+.cycle div{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:12px 30px;font-size:24px;font-weight:700;min-width:360px;text-align:center}
+.cycle span{transform:rotate(-90deg);color:var(--accent);font-size:24px}
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sess{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:260px}
+.sess.empty{background:rgba(255,255,255,.4);border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sess.empty p{font-size:80px;color:var(--muted);font-family:var(--fd)}
+.sess-h{font-weight:900;font-size:24px;margin-bottom:10px}
+.sess p{font-size:20px;color:var(--ink-2)}
+.skill-anat .sa-path{text-align:center;margin-bottom:16px;font-size:24px}
+.sa-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sa-g div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:18px;color:var(--muted)}
+.sa-g b{font-size:22px;color:var(--ink);margin-inline-end:8px}
+.hw{display:flex;gap:30px;align-items:center;margin-top:20px}
+.hw>div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 50px;text-align:center;min-width:360px;box-shadow:0 20px 50px -30px rgba(19,35,58,.5)}
+.hw b{display:block;font-size:28px;color:var(--muted)}
+.hw span{display:block;font-family:var(--fd);font-weight:900;font-size:76px;color:var(--accent-2)}
+.hw small{font-size:20px;color:var(--ink-2)}
+.hw-plus{font-size:60px;color:var(--accent);background:none!important;border:none!important;box-shadow:none!important;min-width:0!important;padding:0!important}
+.morning{display:flex;gap:30px;align-items:center}
+.clock{width:200px;height:200px;border-radius:50%;background:var(--card);border:6px solid var(--accent);display:grid;place-items:center;font-family:var(--fm);font-size:44px;font-weight:700;flex:0 0 200px}
+.m-list{display:flex;flex-direction:column;gap:12px}
+.m-list div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:22px}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.safe div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:21px;color:var(--ink-2);min-height:170px}
+.safe b{display:block;font-family:var(--fd);font-size:30px;color:var(--accent-2);margin-bottom:6px}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 24px;font-size:24px}
+.tree .r{padding:9px 0;border-bottom:1px dashed var(--line);padding-inline-start:30px;unicode-bidi:plaintext}
+.tree .root{padding-inline-start:0;font-weight:900}
+.tree .ext{border-bottom:none;padding-inline-start:0;color:var(--accent-2);font-weight:700;border-top:1px solid var(--line);margin-top:6px}
+.bpc{display:flex;flex-direction:column;gap:12px}
+.bpc div{display:grid;grid-template-columns:50px 1fr;grid-template-rows:auto auto auto;column-gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.bpc i{grid-row:1/4;font-style:normal;font-size:34px;color:var(--accent);align-self:center}
+.bpc b{font-size:25px}
+.bpc span{font-size:19px;color:var(--ink-2)}
+.bpc small{font-size:16px;color:var(--accent-2);font-weight:700}
+.bpc div:last-child{border-color:rgba(184,104,12,.4);background:linear-gradient(90deg,#fff,var(--signal-soft))}
+.bpc-rule{margin-top:14px;text-align:center;font-size:19px;color:var(--muted)}
+/* chrome */
+.bar{position:fixed;top:0;right:0;height:4px;background:var(--accent);z-index:5;transition:width .3s}
+.hud{position:fixed;bottom:12px;left:16px;z-index:6;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);opacity:.25;transition:opacity .2s}
+.hud:hover{opacity:1}
+.hud button,.hud a{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+.hud .home{background:var(--accent);color:#fff;border-color:var(--accent)}
+body.embedded .hud,body.embedded .bar{display:none!important}
+body.embedded .stage{box-shadow:none;border-radius:0}
+@media (hover:none),(max-width:900px){.hud{opacity:1;left:50%;transform:translateX(-50%);bottom:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:22px;padding:6px 8px;box-shadow:0 10px 30px -14px rgba(19,35,58,.5)}.hud .k{display:none}}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(236,234,227,.97);overflow:auto;padding:28px;display:none}
+body.overview .ov{display:block}
+.ov-head{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto 18px;font-size:18px;font-weight:700}
+.ov-head button{font:inherit;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px 14px;cursor:pointer}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;max-width:1400px;margin:0 auto}
+.ov-item{background:none;border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;text-align:right;font:inherit;color:var(--ink)}
+.ov-item.cur{border-color:var(--accent)}
+.ov-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;box-shadow:0 8px 20px -12px rgba(19,35,58,.5);background:var(--paper)}
+.ov-thumb .stage{position:absolute;top:0;right:0;transform-origin:top right;pointer-events:none;box-shadow:none}
+.ov-cap{display:block;font-size:14px;padding:6px 4px;color:var(--ink-2)}
+.ov-cap b{color:var(--accent-2);margin-inline-end:6px}
+/* presenter notes */
+.notes{position:fixed;bottom:0;right:0;left:0;background:rgba(19,35,58,.95);color:#fff;padding:14px 24px 16px;font-size:16px;line-height:1.55;z-index:4;max-height:34vh;overflow:auto;display:none}
+body.show-notes .slide.on .notes{display:block}
+.notes b{color:#7FE0D2}
+.n-time{float:left;font-family:var(--fm);background:rgba(255,255,255,.1);border-radius:8px;padding:2px 10px}
+.n-demo{margin-top:6px;border-top:1px solid rgba(255,255,255,.15);padding-top:6px}
+/* ---- HUD: icon + label, compact on phones ---- */
+.hud .ico{display:inline-block;margin-inline-end:4px}
+@media (hover:none),(max-width:900px){.hud .lbl{display:none}.hud .ico{margin:0}.hud button,.hud a{padding:6px 10px;min-width:38px}.hud{gap:4px;max-width:calc(100vw - 16px)}}
+
+/* ---- chips on slides: checkpoint + exercise timer ---- */
+.chips{position:absolute;top:30px;left:96px;display:flex;gap:10px;z-index:3}
+.cpb{font-size:19px;font-weight:700;color:var(--signal);background:var(--signal-soft);border:1.5px solid rgba(184,104,12,.35);border-radius:30px;padding:6px 16px}
+.timer{font:inherit;font-size:19px;font-weight:700;color:var(--accent-2);background:var(--card);border:1.5px solid rgba(12,127,114,.4);border-radius:30px;padding:6px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.timer span{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+.timer.run{background:var(--accent);color:#fff;border-color:var(--accent)}
+.timer.done{background:var(--signal);color:#fff;border-color:var(--signal);animation:tpulse 1s ease-in-out 3}
+@keyframes tpulse{50%{transform:scale(1.08)}}
+.is-title .chips{display:none}
+
+/* ---- QR ---- */
+.qr{position:absolute;left:96px;bottom:110px;display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 14px 30px -20px rgba(19,35,58,.5)}
+.qr svg{width:150px;height:150px;display:block}
+.qr b{display:block;font-size:20px}
+.qr span{font-family:var(--fm);font-size:22px;color:var(--accent-2);direction:ltr;unicode-bidi:isolate}
+.is-title .qr{bottom:auto;top:150px}
+
+/* ---- reading mode: content reflows at phone size instead of scaling the 1600px stage ---- */
+body.reading,html:has(body.reading){overflow:auto;height:auto}
+body.reading .deck{position:static;padding:12px 12px 96px;max-width:760px;margin:0 auto}
+body.reading .bar{display:none}
+body.reading .slide{position:relative;display:block!important;inset:auto;margin:0 0 14px}
+body.reading .stage{position:static;width:auto;height:auto;transform:none!important;padding:20px 18px 14px;border-radius:14px}
+body.reading .split{display:block;height:auto}
+body.reading .title-wrap,body.reading .statement{height:auto}
+body.reading h1{font-size:52px}
+body.reading h2,body.reading .statement h2{font-size:25px;line-height:1.25;margin-bottom:12px}
+body.reading .kick{font-size:14px;margin-bottom:8px;gap:8px}
+body.reading .kick::before{width:22px;height:2px}
+body.reading .pts{gap:8px}
+body.reading .pts li{font-size:16.5px;padding-inline-start:20px}
+body.reading .pts li::before{top:9px;width:8px;height:8px}
+body.reading .site-link,body.reading .is-title .site-link{position:static;font-size:14px;margin-top:14px;padding:6px 14px;border-width:1.5px}
+body.reading .vis{zoom:.48;margin-top:18px}
+body.reading .chips{position:static;margin-bottom:10px;zoom:.72}
+body.reading .qr,body.reading .is-title .qr{position:static;zoom:.55;margin-top:16px;display:inline-flex}
+body.reading .qr-end{zoom:1}
+body.reading .logo{height:24px;margin-bottom:18px}
+body.reading .sub{font-size:21px}
+body.reading .by{font-size:14px;margin-top:8px}
+body.reading .title-ladder{zoom:.55;margin-top:18px}
+body.reading .slide-foot{position:static;margin-top:16px;padding-top:8px;font-size:11px}
+
+/* ---- speaker view (presenter build) ---- */
+#sp{display:none}
+body.speaker .deck{left:38vw}
+body.speaker #sp{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;left:0;width:38vw;background:#13233A;color:#E9EEF3;padding:18px 20px 70px;overflow:auto;z-index:7;font-size:16px;line-height:1.6}
+.sp-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sp-clock{font-family:var(--fm);font-size:30px;font-weight:700}
+#sp-elapsed{font-family:var(--fm);font-size:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:3px 10px;cursor:pointer}
+#sp-pos{color:#9FB0C3;font-size:14px}
+.sp-h{font-size:13px;color:#7FE0D2;font-weight:700;letter-spacing:.03em}
+#sp-next{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#F3F2ED}
+#sp-next .stage{position:absolute;top:0;right:0;transform-origin:top right;box-shadow:none;pointer-events:none}
+.sp-end{color:#13233A;padding:20px;text-align:center}
+#sp-notes b{color:#7FE0D2}
+#sp-notes .n-time{display:inline-block;font-family:var(--fm);background:rgba(255,255,255,.1);border-radius:8px;padding:1px 9px;margin-bottom:8px}
+#sp-notes .n-demo{margin-top:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+#sp-aud{font:inherit;font-size:15px;font-weight:700;background:#0C7F72;color:#fff;border:none;border-radius:20px;padding:8px 14px;cursor:pointer}
+.sp-help{font-size:13px;color:#9FB0C3}
+body.speaker .notes,body.audience .notes{display:none!important}
+.qr-end{position:static;margin-top:18px;display:inline-flex}
+.qr-end svg{width:120px;height:120px}
+
+@media print{html,body{overflow:visible;height:auto;background:#fff}.deck{position:static}.slide{position:relative;display:flex!important;page-break-after:always;height:auto}.stage{transform:none!important;box-shadow:none}.bar,.hud,.notes{display:none!important}}
+</style>
+</head>
+<body data-mode="public">
+<div class="bar"></div>
+<main class="deck"><section class="slide is-title" id="s1" data-part="פתיחה" aria-label="שקף 1: אייג׳נט 2.0"><div class="stage"><div class="title-wrap"><img class="logo" src="../agent-zero/assets/practiai-logo-light.png" alt="PractiAI"><div class="kick">סדנה מעשית בקלוד קוד · 3 שעות</div><h1>אייג׳נט 2.0</h1><p class="sub">המוח השני והצוות שלך</p><p class="by">טל חקוקי · PractiAI</p><div class="title-ladder"><span style="--k:0">המוח השני</span><span style="--k:1">בדיקה</span><span style="--k:2">הצוות</span><span style="--k:3">מקרה בוחן</span><span style="--k:4">סוכן עם שם</span><span style="--k:5">שגרה</span></div><a class="site-link" href="index.html" target="_blank" rel="noopener">באתר התרגול ← עמוד הסדנה</a></div><div class="slide-foot"><span>פתיחה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">1</span></div></div><div class="notes"><span class="n-time">00:00</span><b>פתיחה.</b> היום לא מתחילים ממשימה, מתחילים מכם. בסוף הסדנה לכל אחד תהיה תיקייה שמכירה אותו, סוכן עם שם, ושגרה.</div></section>
+<section class="slide" id="s2" data-part="פתיחה" aria-label="שקף 2: משיחה רגילה לסוכן שמכיר אתכם"><div class="stage"><div class="split"><div class="txt"><div class="kick">פתיחה</div><h2>משיחה רגילה לסוכן שמכיר אתכם</h2><ul class="pts"><li>בשיחה רגילה מסבירים מחדש מי אתם בכל פעם.</li><li>במוח שני, כל שיחה נפתחת כשקלוד כבר יודע.</li><li>ומה שלמדנו היום, נשאר גם מחר.</li></ul></div><div class="vis"><div class="vs"><div class="vs-col"><div class="vs-h">שיחה רגילה</div><div class="act">מתחילים מאפס</div><div class="act">"אני יועצת, הקהל שלי הוא…"</div><div class="act">תשובה כללית</div><div class="vs-cap">נשכח כשסוגרים את החלון</div></div><div class="vs-arrow">←</div><div class="vs-col agent"><div class="vs-h">מוח שני</div><div class="act">נפתח כשהוא כבר מכיר אתכם</div><div class="act">כותב בסגנון שלכם</div><div class="act">זוכר החלטות ולקחים</div><div class="vs-cap">תיקייה במחשב שלכם</div></div></div></div></div><div class="slide-foot"><span>פתיחה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">2</span></div></div><div class="notes">שאלו את הקהל: כמה פעמים השבוע הסברתם לבינה מלאכותית מי אתם? זה הכאב שהמוח השני פותר.</div></section>
+<section class="slide" id="s3" data-part="פתיחה" aria-label="שקף 3: קודם מוח. אחר כך צוות. ואז שגרה."><div class="stage"><div class="statement"><div class="kick">השיטה</div><h2>קודם מוח. אחר כך צוות. ואז שגרה.</h2><div class="flow" style="margin-top:40px"><div class="hl">המוח השני</div><span>←</span><div>סוכן עם שם</div><span>←</span><div>מקרה בוחן</div><span>←</span><div>שגרה</div></div></div><div class="slide-foot"><span>פתיחה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">3</span></div></div><div class="notes">זה כל הסדר של היום. מקרי הבוחן לא נעלמו: הם מגיעים אחרי שיש מוח, ולכן התוצרים יוצאים מותאמים אישית.</div></section>
+<section class="slide" id="s4" data-part="פתיחה" aria-label="שקף 4: המוח השני: תיקייה אחת, תשעה חלקים"><div class="stage"><div class="split"><div class="txt"><div class="kick">מה נבנה היום</div><h2>המוח השני: תיקייה אחת, תשעה חלקים</h2><ul class="pts"><li>אותו מבנה אצל כולם.</li><li>תוכן שונה, כי הוא נכתב מהראיון שלכם.</li><li>הכול נשאר אצלכם במחשב.</li></ul><a class="site-link" href="index.html#brain" target="_blank" rel="noopener">באתר התרגול ← המוח השני</a></div><div class="vis"><div class="tree"><div class="r root">המוח-שלי/</div><div class="r">CLAUDE.md · ההוראות הקבועות</div><div class="r">מפת-המוח.md</div><div class="r">עליי/ · פרופיל, סגנון, גבולות</div><div class="r">הקשר/ · העולם המקצועי</div><div class="r">חומרי-עבודה/ · תוצרים/</div><div class="r">זיכרון/ · החלטות ולקחים</div><div class="r">סוכנים/ · הצוות על הנייר</div><div class="r ext">.claude/ · הסוכנים והמיומנויות</div></div></div></div><div class="slide-foot"><span>פתיחה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">4</span></div></div><div class="notes">הראו את העמוד באתר. הדגישו: זה לא קוד. אלה קובצי טקסט רגילים, שאפשר לפתוח ולתקן.</div></section>
+<section class="slide" id="s5" data-part="התקנה" aria-label="שקף 5: התקנה ותיקייה ריקה"><div class="stage"><div class="chips"><button type="button" class="timer" data-min="15" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>15:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 0</div><h2>התקנה ותיקייה ריקה</h2><a class="site-link" href="index.html#s0" target="_blank" rel="noopener">באתר התרגול ← התקנה ותיקייה</a></div><div class="vis"><div class="steps"><div><b>1</b><span>מורידים מ־<code>claude.ai/download</code></span></div><div><b>2</b><span>מתחברים ועוברים ללשונית <b>Code</b></span></div><div><b>3</b><span>יוצרים תיקייה ריקה: <code>המוח-שלי</code></span></div><div><b>4</b><span><b>Local</b> ← <b>Open folder…</b></span></div><div><b>5</b><span>מצב הרשאות <b>Manual</b>, ופרומפט ראשון</span></div></div></div></div><div class="slide-foot"><span>התקנה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">5</span></div></div><div class="notes"><span class="n-time">00:00–00:20</span>מי שנתקע בהתקנה: לעבור לעמית ליד. לקלוד קוד צריך מנוי Pro ומעלה.</div></section>
+<section class="slide" id="s6" data-part="התקנה" aria-label="שקף 6: הרשאות: מתחילים בזהירות"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 0</div><h2>הרשאות: מתחילים בזהירות</h2><ul class="pts"><li>קלוד מבקש אישור לפני כל שינוי.</li><li>קוראים מה הוא עומד לעשות, ורק אז מאשרים.</li><li>מרחיבים הרשאות רק כשמבינים מה הן עושות.</li></ul></div><div class="vis"><div class="modes"><div><b>Manual</b><span>שואל לפני כל עריכה ופקודה. מומלץ להיום.</span></div><div><b>Accept edits</b><span>מאשר עריכות קבצים לבד. אחרי שמתרגלים.</span></div><div><b>Plan</b><span>רק מתכנן ולא משנה כלום. טוב לבירור.</span></div></div></div></div><div class="slide-foot"><span>התקנה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">6</span></div></div><div class="notes">הדגימו בקשת אישור אחת על המסך, כדי שכולם יזהו אותה.</div></section>
+<section class="slide" id="s7" data-part="המוח השני" aria-label="שקף 7: אותה בקשה, עם מוח ובלי מוח"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 1</div><h2>אותה בקשה, עם מוח ובלי מוח</h2><ul class="pts"><li>בלי מוח: קלוד מנחש.</li><li>עם מוח: קלוד יודע למי, באיזה טון ומה אסור.</li></ul></div><div class="vis"><div class="ctx"><div><span class="tag">בלי מוח</span><p>"תכתוב מייל ללקוח שמאחר בתשלום"</p><small>מייל כללי, טון לא שלכם, ואולי גם הבטחה שלא נתתם</small></div><div class="ctx-b"><span class="tag on">עם מוח</span><p>"תכתוב מייל ללקוח שמאחר בתשלום"</p><small>הטון שלכם, הגבולות שלכם, וטיוטה בלבד, כי אסור לו לשלוח</small></div></div></div></div><div class="slide-foot"><span>המוח השני</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">7</span></div></div><div class="notes">זה הרגע לשכנע למה משקיעים חצי שעה בראיון לפני שמתחילים לעבוד.</div></section>
+<section class="slide" id="s8" data-part="המוח השני" aria-label="שקף 8: הראיון: ארבעה נושאים"><div class="stage"><div class="chips"><button type="button" class="timer" data-min="35" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>35:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 1</div><h2>הראיון: ארבעה נושאים</h2><ul class="pts"><li>שאלה אחת בכל פעם, עד שתים־עשרה.</li><li>מותר לדלג ומותר "לא יודע".</li><li>בלי שמות, בלי פרטי לקוחות, בלי סיסמאות.</li></ul><a class="site-link" href="index.html#s1" target="_blank" rel="noopener">באתר התרגול ← בונים את המוח השני</a></div><div class="vis"><div class="safe"><div><b>מי אני</b>תפקיד, אחריות, סוג הארגון או הלקוחות</div><div><b>איך אני עובד</b>משימות שחוזרות, כלים, מה גוזל זמן</div><div><b>איך אני כותב</b>תוצרים, תוצאה טובה, ודוגמת כתיבה</div><div><b>גבולות</b>מה אסור, מה באישור, מה מעצבן</div></div></div></div><div class="slide-foot"><span>המוח השני</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">8</span></div></div><div class="notes"><span class="n-time">00:20–00:55</span>מי שלא רוצה לספר על עצמו: מסלול "דמות פיקטיבית" באתר. תנו לראיון לרוץ, ועברו בין המשתתפים.</div></section>
+<section class="slide" id="s9" data-part="המוח השני" aria-label="שקף 9: ראיון, תוכנית, ורק אז בנייה"><div class="stage"><div class="chips"><span class="cpb">נקודת בקרה 1</span></div><div class="split"><div class="txt"><div class="kick">שלב 1</div><h2>ראיון, תוכנית, ורק אז בנייה</h2><ul class="pts"><li>קלוד מסכם, ואתם מאשרים או מתקנים.</li><li>קלוד מראה מה ייבנה, ואתם מאשרים.</li><li>רק אז נוצרים הקבצים.</li></ul></div><div class="vis"><div class="flow v"><div>ראיון · עד 12 שאלות</div><div class="gate">סיכום לאישור שלכם</div><div class="gate">תוכנית התיקיות לאישור שלכם</div><div class="hl">בנייה ובדיקה</div></div></div></div><div class="slide-foot"><span>המוח השני</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">9</span></div></div><div class="notes">נקודת הבקרה: בתיקייה יש CLAUDE.md, מפת-המוח.md ושש תיקיות. מי שנתקע: "שלד המוח" בהורדות.</div></section>
+<section class="slide" id="s10" data-part="המוח השני" aria-label="שקף 10: CLAUDE.md: הקובץ שמחבר הכול"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 1</div><h2>CLAUDE.md: הקובץ שמחבר הכול</h2><ul class="pts"><li>נטען לבד בכל שיחה בתיקייה.</li><li>שורת <code>@</code> טוענת קובץ אחר.</li><li>קצר: עד עשרים שורות.</li></ul></div><div class="vis"><div class="file"><div class="file-h" dir="ltr" style="text-align:right">CLAUDE.md</div><pre>@עליי/פרופיל.md
+@עליי/סגנון-כתיבה.md
+@עליי/גבולות.md
+
+1. לא להמציא עובדות.
+2. תוכנית לפני שינויים.
+3. לא לשנות את חומרי-עבודה.
+4. תוצרים לתיקייה תוצרים.
+5. בסוף משימה: להציע לקח.</pre></div></div></div><div class="slide-foot"><span>המוח השני</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">10</span></div></div><div class="notes">פתחו את הקובץ אצלכם והראו: זה טקסט רגיל. כל אחד יכול לערוך אותו.</div></section>
+<section class="slide" id="s11" data-part="המוח השני" aria-label="שקף 11: בודקים בשיחה חדשה"><div class="stage"><div class="chips"><button type="button" class="timer" data-min="10" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>10:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 2</div><h2>בודקים בשיחה חדשה</h2><ul class="pts"><li>פותחים שיחה חדשה על אותה תיקייה.</li><li>שואלים: "מה אתה יודע עליי?"</li><li>מה לא מדויק, מתקנים בקובץ.</li></ul><a class="site-link" href="index.html#s2" target="_blank" rel="noopener">באתר התרגול ← בודקים את המוח</a></div><div class="vis"><div class="sessions"><div class="sess"><div class="sess-h">שיחה 1</div><p>ראיון, סיכום, בניית התיקייה</p></div><div class="sess"><div class="sess-h">שיחה 2</div><p>"טל, אתה מכין סדנאות לארגונים, כותב קצר ומעשי, ואסור לי לשלוח בשמך…"</p></div></div></div></div><div class="slide-foot"><span>המוח השני</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">11</span></div></div><div class="notes"><span class="n-time">00:55–01:05</span>זה רגע ה"וואו" של הסדנה. בקשו ממתנדב להקריא את מה שקלוד כתב עליו.</div></section>
+<section class="slide" id="s12" data-part="הצוות" aria-label="שקף 12: סוכן הוא תפקיד כתוב"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 3</div><h2>סוכן הוא תפקיד כתוב</h2><ul class="pts"><li>לא תוכנה חדשה.</li><li>קובץ שמגדיר מי הוא, מה הוא עושה ומה אסור לו.</li><li>השם עוזר לחשוב עליו כמו על עובד.</li></ul></div><div class="vis"><div class="skill-anat"><div class="sa-g"><div><b>שם</b>נועה</div><div><b>תפקיד</b>מכינה סדנאות</div><div><b>קלט</b>היומן ותיקיית המצגות</div><div><b>תוצר</b>דוח וטיוטת סדנה</div><div><b>סטנדרט</b>לפי סגנון הכתיבה שלי</div><div><b>אסור</b>לשלוח, למחוק, לשנות יומן</div></div></div></div></div><div class="slide-foot"><span>הצוות</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">12</span></div></div><div class="notes">כאן מחברים לשאלה שמשתתפים שואלים על "סוכנים אישיים עם שמות": זה כל הסוד.</div></section>
+<section class="slide" id="s13" data-part="הצוות" aria-label="שקף 13: מגייסים את הסוכן הראשון"><div class="stage"><div class="chips"><span class="cpb">נקודת בקרה 2</span><button type="button" class="timer" data-min="15" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>15:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 3</div><h2>מגייסים את הסוכן הראשון</h2><ul class="pts"><li>קלוד הציע שלושה סוכנים בקובץ הצוות.</li><li>בוחרים אחד שעובד על קבצים, וקל לבדוק אותו.</li><li>חמש שאלות, ואפיון נשמר בתיקייה סוכנים.</li></ul><a class="site-link" href="index.html#s3" target="_blank" rel="noopener">באתר התרגול ← מגייסים את הצוות</a></div><div class="vis"><div class="dirs"><div><i>◆</i><b>נועה</b><span>מכינה סדנאות לפי היומן</span></div><div><i>◆</i><b>אדם</b><span>מסדר משימות שבועיות</span></div><div><i>◆</i><b>מאיה</b><span>מסכמת פגישות לפי תבנית</span></div></div></div></div><div class="slide-foot"><span>הצוות</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">13</span></div></div><div class="notes"><span class="n-time">01:05–01:20</span>עדיף סוכן שאפשר לתרגל עליו מקרה בוחן תוך כמה דקות. לא מתחילים מסוכן שצריך מייל או יומן.</div></section>
+<section class="slide" id="s14" data-part="מקרה בוחן" aria-label="שקף 14: מקרה הבוחן נכנס לתוך המוח"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 4</div><h2>מקרה הבוחן נכנס לתוך המוח</h2><ul class="pts"><li>הקבצים נכנסים לתיקייה חומרי-עבודה.</li><li>קלוד עובד לפי האפיון של הסוכן.</li><li>התוצר נשמר, והלקח מוצע לזיכרון.</li></ul></div><div class="vis"><div class="flow v"><div>חומרי-עבודה</div><div>האפיון של הסוכן</div><div class="gate">תוכנית לאישור</div><div>תוצר בתיקייה תוצרים</div><div class="hl">לקח לזיכרון</div></div></div></div><div class="slide-foot"><span>מקרה בוחן</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">14</span></div></div><div class="notes">ההבדל מסדנה רגילה: אותו מקרה בוחן אצל שני משתתפים ייתן שני תוצרים שונים, כי המוח שונה.</div></section>
+<section class="slide" id="s15" data-part="מקרה בוחן" aria-label="שקף 15: שני מסלולים לתרגול"><div class="stage"><div class="chips"><span class="cpb">נקודת בקרה 3</span><button type="button" class="timer" data-min="25" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>25:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 4</div><h2>שני מסלולים לתרגול</h2><ul class="pts"><li>החומרים שלי: קובץ אחד או שניים שמותר לעבוד איתם.</li><li>מקרה הבוחן "גשר": ארגון פיקטיבי עם חמישה קבצים.</li></ul><a class="site-link" href="index.html#s4" target="_blank" rel="noopener">באתר התרגול ← מקרה בוחן בתוך המוח</a></div><div class="vis"><div class="ctx"><div class="ctx-b"><span class="tag on">החומרים שלי</span><p>סיכום פגישה, טבלה, טיוטה</p><small>בלי פרטים מזהים</small></div><div><span class="tag">מקרה הבוחן "גשר"</span><p>תוכנית הכשרה לצעירים</p><small>מורידים מהאתר ומחלצים לתוך חומרי-עבודה</small></div></div></div></div><div class="slide-foot"><span>מקרה בוחן</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">15</span></div></div><div class="notes"><span class="n-time">01:20–01:45</span>נקודת הבקרה: קובץ חדש בתוצרים ושורה ראשונה בלקחים.</div></section>
+<section class="slide" id="s16" data-part="מקרה בוחן" aria-label="שקף 16: כך המוח משתפר"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 4</div><h2>כך המוח משתפר</h2><ul class="pts"><li>קלוד מציע לקח בסוף כל משימה.</li><li>הלקח נכנס רק אחרי שאישרתם.</li><li>בפעם הבאה הוא כבר יודע.</li></ul></div><div class="vis"><div class="cycle"><div>משימה</div><span>←</span><div>תוצר</div><span>←</span><div>לקח מוצע</div><span>←</span><div>האישור שלכם</div><span>←</span><div>הפעם הבאה טובה יותר</div></div></div></div><div class="slide-foot"><span>מקרה בוחן</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">16</span></div></div><div class="notes">זה מה שגורם למוח "להשתפר עם הזמן". אין כאן קסם: שורה בקובץ, באישור שלכם.</div></section>
+<section class="slide" id="s17" data-part="ידיים לסוכן" aria-label="שקף 17: ידיים לסוכן"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 5 · הדגמה</div><h2>ידיים לסוכן</h2><ul class="pts"><li>כל חיבור, אתר ואפליקציה דורשים אישור.</li><li>בלי סיסמאות, בלי בנק ובלי אתרים רגישים.</li><li>היום רק מכירים. לא מפעילים על חשבונות אמיתיים.</li></ul><a class="site-link" href="index.html#s5" target="_blank" rel="noopener">באתר התרגול ← ידיים לסוכן</a></div><div class="vis"><div class="bpc"><div><i>⇄</i><b>חיבורים</b><span>מייל, יומן, Drive, דרך חיבור רשמי</span><small>הדרך הראשונה לבדוק</small></div><div><i>◎</i><b>דפדפן</b><span>אתר שאין לו חיבור רשמי</span><small>כשאין חיבור</small></div><div><i>▣</i><b>שליטה במחשב</b><span>אפליקציה במחשב</span><small>רק כשאין דרך אחרת</small></div></div></div></div><div class="slide-foot"><span>ידיים לסוכן</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">17</span></div></div><div class="notes"><span class="n-time">01:45–01:55</span>הדגמה קצרה: רשימת החיבורים הפעילים, בלי לקרוא מהם מידע.</div></section>
+<section class="slide" id="s18" data-part="הסוכן בעל השם" aria-label="שקף 18: מאפיון לסוכן אמיתי"><div class="stage"><div class="chips"><button type="button" class="timer" data-min="20" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>20:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 6</div><h2>מאפיון לסוכן אמיתי</h2><ul class="pts"><li>הסוכן נשמר בתיקייה <code>.claude/agents</code>.</li><li>שם הקובץ באנגלית, השם בתוך הקובץ בעברית.</li><li>תהליך שחוזר הופך למיומנות שהסוכן משתמש בה.</li></ul><a class="site-link" href="index.html#s6" target="_blank" rel="noopener">באתר התרגול ← הסוכן בעל השם</a></div><div class="vis"><div class="file"><div class="file-h" dir="ltr" style="text-align:right">.claude/agents/noa.md</div><pre>---
+name: noa
+description: נועה, מכינה את הסדנאות.
+להפעיל כשפונים לנועה…
+---
+
+את נועה. את מכינה סדנאות.
+קלט: היומן ותיקיית המצגות.
+אסור: לשלוח, למחוק, לשנות יומן.
+בסוף: להציע לקח לזיכרון.</pre></div></div></div><div class="slide-foot"><span>הסוכן בעל השם</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">18</span></div></div><div class="notes"><span class="n-time">01:55–02:25</span>אם הסוכן לא מזוהה, פותחים שיחה חדשה. קלוד קוד טוען סוכנים בפתיחת שיחה.</div></section>
+<section class="slide" id="s19" data-part="הסוכן בעל השם" aria-label="שקף 19: סוכן ומיומנות: מה ההבדל?"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 6</div><h2>סוכן ומיומנות: מה ההבדל?</h2><ul class="pts"><li>מיומנות היא מתכון לתהליך אחד.</li><li>סוכן הוא תפקיד, עם שם, גבולות וסטנדרט.</li><li>סוכן אחד יכול להשתמש בכמה מיומנויות.</li></ul></div><div class="vis"><div class="hw"><div class="hw-a"><b>סוכן</b><span>מי</span><small>נועה אחראית על הסדנאות</small></div><div class="hw-plus">+</div><div class="hw-b"><b>מיומנות</b><span>איך</span><small>כך בונים חוברת עבודה</small></div></div></div></div><div class="slide-foot"><span>הסוכן בעל השם</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">19</span></div></div><div class="notes">השאלה הזו תעלה. התשובה הקצרה: הסוכן הוא העובד, המיומנות היא נוהל העבודה.</div></section>
+<section class="slide" id="s20" data-part="הסוכן בעל השם" aria-label="שקף 20: קוראים לו בשם"><div class="stage"><div class="chips"><span class="cpb">נקודת בקרה 4</span></div><div class="split"><div class="txt"><div class="kick">שלב 6</div><h2>קוראים לו בשם</h2><ul class="pts"><li>פונים אליו כמו לעובד.</li><li>הוא מציג תוכנית, עובד, ושומר תוצר.</li><li>ובסוף מציע לקח.</li></ul></div><div class="vis"><div class="chatflow"><div class="bubble q">נועה, תבדקי מה יש לי בשבועיים הקרובים</div><div class="bubble a">מצאתי שתי סדנאות. ליום שלישי יש מצגת. לסדנה של יום חמישי אין חומרים, אז הכנתי טיוטה בתיקייה תוצרים.</div><div class="bubble a">לקח מוצע: לבקש מהלקוח את גודל הקבוצה כבר בשיחה הראשונה. להוסיף?</div></div></div></div><div class="slide-foot"><span>הסוכן בעל השם</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">20</span></div></div><div class="notes">נקודת הבקרה: כשקוראים לסוכן בשם, קלוד מפעיל אותו ולא עושה את העבודה בעצמו.</div></section>
+<section class="slide" id="s21" data-part="שגרה" aria-label="שקף 21: הסוכן יודע מה. השגרה יודעת מתי."><div class="stage"><div class="statement"><div class="kick">שלב 7</div><h2>הסוכן יודע מה. השגרה יודעת מתי.</h2><div class="hw"><div class="hw-a"><b>סוכן</b><span>מה</span><small>נועה מכינה סדנאות</small></div><div class="hw-plus">+</div><div class="hw-b"><b>שגרה</b><span>מתי</span><small>כל בוקר ב־08:00</small></div></div></div><div class="slide-foot"><span>שגרה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">21</span></div></div><div class="notes">השגרה מוגדרת באפליקציה, תחת Scheduled. היא לא נשמרת בתיקייה.</div></section>
+<section class="slide" id="s22" data-part="שגרה" aria-label="שקף 22: יוצרים שגרה ומריצים בדיקה"><div class="stage"><div class="chips"><span class="cpb">נקודת בקרה 5</span><button type="button" class="timer" data-min="20" title="לחיצה: התחלה או עצירה · לחיצה כפולה: איפוס">⏱ <span>20:00</span></button></div><div class="split"><div class="txt"><div class="kick">שלב 7</div><h2>יוצרים שגרה ומריצים בדיקה</h2><ul class="pts"><li>קודם בודקים שהסוכן מתאים לתזמון.</li><li>לא שולח, לא מפרסם, לא משנה את חומרי-עבודה.</li><li>רצה רק כשהמחשב דולק והאפליקציה פתוחה.</li></ul><a class="site-link" href="index.html#s7" target="_blank" rel="noopener">באתר התרגול ← שגרה לסוכן</a></div><div class="vis"><div class="morning"><div class="clock">08:00</div><div class="m-list"><div>☕ נועה בדקה את היומן</div><div>📄 טיוטה לסדנה של יום חמישי</div><div>📝 לקח אחד מחכה לאישור</div></div></div></div></div><div class="slide-foot"><span>שגרה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">22</span></div></div><div class="notes"><span class="n-time">02:25–02:50</span>כל אחד לוחץ Run now ובודק שנוצר תוצר חדש.</div></section>
+<section class="slide" id="s23" data-part="שגרה" aria-label="שקף 23: הרשאות, פרטיות ובדיקה"><div class="stage"><div class="split"><div class="txt"><div class="kick">אחריות</div><h2>הרשאות, פרטיות ובדיקה</h2></div><div class="vis"><div class="safe"><div><b>הרשאות</b>מתחילים ב־Manual. מרחיבים רק כשמבינים.</div><div><b>פרטיות</b>בלי שמות, בלי מסמכים חסויים, בלי סיסמאות במוח.</div><div><b>בדיקה</b>אדם בודק כל תוצר לפני שהוא יוצא החוצה.</div><div><b>מקור</b>חומרי-עבודה לא משתנים. תוצרים נשמרים בנפרד.</div></div></div></div><div class="slide-foot"><span>שגרה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">23</span></div></div><div class="notes">שקף קצר, אבל לא מדלגים עליו.</div></section>
+<section class="slide" id="s24" data-part="שגרה" aria-label="שקף 24: מה יש לכם עכשיו במחשב"><div class="stage"><div class="split"><div class="txt"><div class="kick">שלב 8 · סיכום</div><h2>מה יש לכם עכשיו במחשב</h2><ul class="pts"><li>מוח שמכיר אתכם.</li><li>סוכן עם שם ומיומנות.</li><li>זיכרון שמתחיל להתמלא, ושגרה שנבדקה.</li><li>מחר בבוקר: צעד אחד של עשר דקות.</li></ul><a class="site-link" href="index.html#s8" target="_blank" rel="noopener">באתר התרגול ← מפת המוח ומחר בבוקר</a></div><div class="vis"><div class="tree"><div class="r root">המוח-שלי/</div><div class="r">עליי/ · מי אני</div><div class="r">זיכרון/ · מה למדנו</div><div class="r">סוכנים/ · הצוות</div><div class="r">.claude/agents/ · הסוכן הראשון</div><div class="r">תוצרים/ · מה ייצרנו</div><div class="r ext">Scheduled · השגרה</div></div></div></div><div class="slide-foot"><span>שגרה</span><span>אייג׳נט 2.0 · PractiAI</span><span class="num">24</span></div></div><div class="notes"><span class="n-time">02:50–03:00</span>סגרו עם השאלה: איזה סוכן תבנו שני? ובקשו מכל אחד לכתוב את התשובה.</div></section></main>
+
+<div class="hud"><a class="home" href="index.html" aria-label="לאתר הסדנה"><span class="ico" aria-hidden="true">⌂</span><span class="lbl">לאתר הסדנה</span></a><button id="b-next" type="button" aria-label="השקף הבא"><span class="ico" aria-hidden="true">←</span><span class="lbl">הבא</span></button><span id="cnt" class="num"></span><button id="b-prev" type="button" aria-label="השקף הקודם"><span class="ico" aria-hidden="true">→</span><span class="lbl">הקודם</span></button><button id="b-ov" type="button"><span class="ico" aria-hidden="true">▦</span><span class="lbl">כל השקפים</span></button><button id="b-read" type="button"><span class="ico" aria-hidden="true">☰</span><span class="lbl">מצב קריאה</span></button><button id="b-fs" type="button"><span class="ico" aria-hidden="true">⛶</span><span class="lbl">מסך מלא</span></button></div>
+<div class="ov" role="dialog" aria-label="מבט על כל השקפים"><div class="ov-head"><span>כל השקפים · בחרו שקף כדי לעבור אליו</span><button id="ov-close" type="button">סגירה (Esc)</button></div><div class="ov-grid" id="ov-grid"></div></div>
+<script>(function(){
+  var B=document.body, slides=[].slice.call(document.querySelectorAll('.slide')), i=0, lock=0;
+  var presenter=B.getAttribute('data-mode')==='presenter';
+  var audience=/[?&]audience\b/.test(location.search);
+  if(window.self!==window.top)B.classList.add('embedded');
+  if(presenter&&!audience)B.classList.add('speaker');
+  if(audience)B.classList.add('audience');
+  var has=function(c){return B.classList.contains(c);};
+
+  /* ---------- layout ---------- */
+  function fit(){
+    if(has('reading')){
+      slides.forEach(function(sl){sl.querySelector('.stage').style.transform='';sl.style.height='';sl.style.width='';});
+      return;
+    }
+    var w=has('speaker')?innerWidth*0.62:innerWidth, h=innerHeight;
+    var sc=Math.min(w/1600,h/900)*0.98;
+    slides.forEach(function(sl){sl.style.height='';sl.style.width='';sl.querySelector('.stage').style.transform='scale('+sc+')';});
+  }
+
+  /* ---------- navigation + sync between presenter and audience windows ---------- */
+  var bc=null; try{if(window.BroadcastChannel)bc=new BroadcastChannel('agent-2-deck');}catch(e){}
+  function go(n,fromSync){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var bar=document.querySelector('.bar'); if(bar)bar.style.width=((i+1)/slides.length*100)+'%';
+    var c=document.getElementById('cnt'); if(c)c.textContent=(i+1)+' / '+slides.length;
+    if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));
+    if(has('speaker'))speaker();
+    if(bc&&!fromSync)bc.postMessage({i:i});
+  }
+  if(bc)bc.onmessage=function(e){if(e.data&&typeof e.data.i==='number'&&e.data.i!==i)go(e.data.i,true);};
+
+  /* ---------- speaker view (presenter build only) ---------- */
+  var t0=Date.now();
+  function pad(n){return (n<10?'0':'')+n;}
+  function speaker(){
+    var sp=document.getElementById('sp'); if(!sp)return;
+    var notes=slides[i].querySelector('.notes');
+    document.getElementById('sp-notes').innerHTML=notes?notes.innerHTML:'';
+    var nx=document.getElementById('sp-next'); nx.innerHTML='';
+    if(slides[i+1]){var st=slides[i+1].querySelector('.stage').cloneNode(true);st.style.transform='scale('+(nx.clientWidth/1600)+')';nx.appendChild(st);}
+    else nx.innerHTML='<p class="sp-end">זה השקף האחרון</p>';
+    document.getElementById('sp-pos').textContent='שקף '+(i+1)+' מתוך '+slides.length;
+  }
+  function tick(){
+    var cl=document.getElementById('sp-clock'); if(!cl)return;
+    var d=new Date(); cl.textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+    var e=Math.floor((Date.now()-t0)/1000); document.getElementById('sp-elapsed').textContent=pad(Math.floor(e/3600))+':'+pad(Math.floor(e/60)%60)+':'+pad(e%60);
+  }
+  if(document.getElementById('sp')){setInterval(tick,1000);tick();
+    document.getElementById('sp-elapsed').onclick=function(){t0=Date.now();tick();};
+    document.getElementById('sp-aud').onclick=openAudience;}
+  function openAudience(){window.open(location.pathname+'?audience#'+(i+1),'agent-2-audience');}
+
+  /* ---------- exercise timers ---------- */
+  [].forEach.call(document.querySelectorAll('.timer'),function(b){
+    var total=+b.getAttribute('data-min')*60, left=total, run=null;
+    function show(){b.querySelector('span').textContent=pad(Math.floor(left/60))+':'+pad(left%60);b.classList.toggle('done',left<=0);}
+    b.addEventListener('click',function(e){e.stopPropagation();
+      if(run){clearInterval(run);run=null;b.classList.remove('run');return;}
+      if(left<=0)left=total; b.classList.add('run');
+      run=setInterval(function(){left--;show();if(left<=0){clearInterval(run);run=null;b.classList.remove('run');}},1000);});
+    b.addEventListener('dblclick',function(e){e.stopPropagation();clearInterval(run);run=null;left=total;b.classList.remove('run');show();});
+    show();
+  });
+
+  /* ---------- reading mode (vertical, for phones) ---------- */
+  function reading(on){
+    on=on===undefined?!has('reading'):on; B.classList.toggle('reading',on); fit();
+    if(on){var to=function(){slides[i].scrollIntoView({block:'start'});};setTimeout(to,50);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(to,50);});}else go(i,true);
+  }
+
+  /* ---------- overview ---------- */
+  var built=false;
+  function ov(show){var on=show===undefined?!has('overview'):show;
+    if(on&&!built){built=true;var g=document.getElementById('ov-grid');slides.forEach(function(sl,k){var b=document.createElement('button');b.type='button';b.className='ov-item';var t=document.createElement('div');t.className='ov-thumb';var st=sl.querySelector('.stage').cloneNode(true);st.style.transform='';t.appendChild(st);b.appendChild(t);var c=document.createElement('span');c.className='ov-cap';c.innerHTML='<b>'+(k+1)+'</b>'+((sl.querySelector('h1,h2')||{}).textContent||'');b.appendChild(c);b.onclick=function(){ov(false);if(has('reading'))slides[k].scrollIntoView({block:'start'});else go(k);};g.appendChild(b);});}
+    B.classList.toggle('overview',on);
+    if(on){[].forEach.call(document.querySelectorAll('.ov-item'),function(b,k){b.classList.toggle('cur',k===i);var th=b.querySelector('.ov-thumb');th.firstChild.style.transform='scale('+(th.clientWidth/1600)+')';});var c=document.querySelector('.ov-item.cur');if(c)c.scrollIntoView({block:'center'});}}
+
+  /* ---------- input ---------- */
+  function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('input,textarea'))return;
+    var k=e.key;
+    if(has('reading')&&['ArrowLeft','ArrowRight','PageDown','PageUp',' '].indexOf(k)>-1)return;
+    if(['ArrowLeft','PageDown',' ','Enter'].indexOf(k)>-1){e.preventDefault();go(i+1);}
+    else if(['ArrowRight','PageUp','Backspace'].indexOf(k)>-1){e.preventDefault();go(i-1);}
+    else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+    else if(k==='f'||k==='F'||k==='כ')fs();
+    else if(k==='o'||k==='O'||k==='ם')ov();
+    else if(k==='r'||k==='R'||k==='ר')reading();
+    else if(k==='Escape'&&has('overview'))ov(false);
+    else if(presenter&&!audience&&(k==='n'||k==='N'||k==='מ')){B.classList.toggle('speaker');fit();speaker();}
+    else if(presenter&&!audience&&(k==='p'||k==='P'||k==='פ'))openAudience();
+  });
+  var tx=null,ty=0;
+  document.addEventListener('touchstart',function(e){if(has('overview')||has('reading'))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i+(dx>0?1:-1));},{passive:true});
+  document.addEventListener('click',function(e){if(has('overview')||has('reading'))return;if(e.target.closest('a,button,input,select,textarea,.hud,#sp'))return;if(String(window.getSelection()).length)return;go(i+1);});
+  document.addEventListener('wheel',function(e){if(has('reading')||has('overview'))return;if(window.self!==window.top&&!document.fullscreenElement)return;var now=Date.now();if(now<lock)return;lock=now+650;go(i+(e.deltaY>0?1:-1));},{passive:true});
+  var on=function(id,f){var el=document.getElementById(id);if(el)el.onclick=f;};
+  on('b-prev',function(){go(i-1);});on('b-next',function(){go(i+1);});on('b-fs',fs);on('b-ov',function(){ov();});on('ov-close',function(){ov(false);});on('b-read',function(){reading();});
+  on('b-notes',function(){B.classList.toggle('speaker');fit();speaker();});
+  addEventListener('resize',function(){fit();if(has('speaker'))speaker();});
+
+  fit(); var h=parseInt(location.hash.slice(1),10); go(h?h-1:0,true);
+  if(!presenter&&!B.classList.contains('embedded')&&innerWidth<700&&innerHeight>innerWidth)reading(true);
+})();
+</script>
+</body>
+</html>

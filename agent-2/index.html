@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אייג׳נט 2.0 · המוח השני והצוות שלך | PractiAI</title>
+<meta name="description" content="סדנת אייג׳נט 2.0 של טל חקוקי: בונים מוח שני בקלוד קוד מתוך ראיון אישי, מגייסים סוכנים עם שמות, ומתרגלים מקרי בוחן בתוכו.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="theme-color" content="#F3F2ED">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="אייג׳נט 2.0 · המוח השני והצוות שלך">
+<meta property="og:description" content="סדנה מעשית בקלוד קוד · טל חקוקי | PractiAI">
+<meta property="og:image" content="https://practiai.co.il/agent-zero/assets/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../agent-zero/assets/favicon-32.png">
+<link rel="stylesheet" href="../agent-zero/assets/fonts/fonts.css">
+<style>
+:root{
+  --paper:#F3F2ED;--paper-2:#ECEAE3;--card:#FFFFFF;--tint:#F6F7F4;
+  --line:rgba(19,35,58,.10);--line-2:rgba(19,35,58,.18);
+  --ink:#13233A;--ink-2:#3D4B5F;--muted:#5F6B7D;
+  --accent:#0C7F72;--accent-2:#0A6A60;--accent-soft:rgba(12,127,114,.08);--accent-line:rgba(12,127,114,.35);
+  --signal:#A85D08;--signal-soft:rgba(184,104,12,.09);
+  --violet:#5B4B8A;--violet-soft:rgba(91,75,138,.08);
+  --shadow:0 1px 2px rgba(19,35,58,.04),0 18px 44px -28px rgba(19,35,58,.22);
+  --font-body:'Plex Hebrew','Arial Hebrew','Segoe UI',Arial,sans-serif;
+  --font-display:'Frank Ruhl','David',serif;
+  --font-mono:'Plex Mono','Plex Hebrew',ui-monospace,Consolas,monospace;
+  --wrap:1220px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font-family:var(--font-body);color:var(--ink);line-height:1.7;font-size:17px;background:
+  radial-gradient(1100px 650px at 100% -10%,rgba(12,127,114,.10),transparent 62%),
+  radial-gradient(900px 600px at -10% 50%,rgba(91,75,138,.05),transparent 60%),var(--paper) fixed;min-height:100vh}
+a{color:var(--accent-2)}
+img{max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.num{font-feature-settings:"tnum"}
+.skip{position:absolute;top:-60px;right:12px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{top:10px}
+:focus-visible{outline:3px solid rgba(12,127,114,.55);outline-offset:2px;border-radius:6px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent-2);padding:1px 6px;border-radius:5px;unicode-bidi:isolate;white-space:nowrap}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(243,242,237,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand a{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+.brand img{height:28px;width:auto}
+.brand-name{font-family:var(--font-display);font-weight:900;font-size:21px;border-inline-start:1px solid var(--line-2);padding-inline-start:12px;white-space:nowrap}
+.brand-name sup{font-family:var(--font-body);font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+.toplinks{display:flex;gap:2px;font-size:14.5px;margin-inline-start:auto}
+.toplinks a{text-decoration:none;color:var(--ink-2);padding:6px 12px;border-radius:20px}
+.toplinks a:hover{background:var(--accent-soft);color:var(--accent-2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;width:42px;height:38px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:60px}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:10px}
+.nav{list-style:none;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-2);padding:7px 10px;border-radius:10px;font-size:15px;line-height:1.35}
+.nav a:hover{background:var(--accent-soft);color:var(--accent-2)}
+.nav a.is-active{background:var(--card);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
+.nav-n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--paper-2);color:var(--muted);font-weight:700}
+.nav a.is-active .nav-n{background:var(--accent);color:#fff}
+.nav-t{flex:1}
+.nav-time{font-size:12px;color:var(--muted)}
+.nav-sep{height:1px;background:var(--line);margin:8px 10px}
+main{min-width:0}
+
+/* hero */
+.hero{padding:26px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:15px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.kicker::before{content:"";width:30px;height:2px;background:var(--accent);opacity:.7;border-radius:2px}
+h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,6vw,76px);line-height:1.05;color:var(--ink);text-wrap:balance}
+h1 .grad{display:block;font-size:.46em;font-weight:700;margin-top:12px;background:linear-gradient(90deg,#0B5C70,#0C7F72 55%,#5B4B8A);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-2);margin-top:16px;max-width:780px;line-height:1.55}
+.byline{margin-top:16px;font-weight:700}
+.byline span{color:var(--muted);font-weight:400;margin:0 6px}
+
+/* three pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:920px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.pillar b{display:block;font-family:var(--font-display);font-size:24px;color:var(--accent-2);line-height:1.2}
+.pillar small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.pillar span{font-size:15px;color:var(--ink-2);line-height:1.5;display:block;margin-top:6px}
+
+/* blocks */
+.block{padding:34px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.stage-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.stage-n{font-size:14px;font-weight:700;color:var(--accent)}
+.time{font-weight:500;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:13px;direction:ltr;unicode-bidi:isolate}
+.block h2{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.2;margin-bottom:12px;color:var(--ink);text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:820px}
+ul,ol{margin:0 0 14px;padding-inline-start:24px;max-width:820px}
+li{margin-bottom:6px}
+li::marker{color:var(--accent);font-weight:700}
+.small{font-size:14px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:0 0 16px;max-width:880px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:15px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);font-weight:700}
+.callout{border-radius:14px;padding:14px 18px;margin:14px 0;max-width:860px;border:1px solid var(--line);background:var(--card)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.info{border-inline-start:4px solid var(--accent);background:linear-gradient(90deg,var(--card),var(--accent-soft))}
+.callout.privacy{border-inline-start:4px solid var(--violet);background:linear-gradient(90deg,var(--card),var(--violet-soft))}
+.callout.warn{border-inline-start:4px solid var(--signal);background:linear-gradient(90deg,var(--card),var(--signal-soft))}
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-inline-start:28px}
+.checks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--accent);font-weight:900}
+
+/* brain tree */
+.tree{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 18px;max-width:880px;box-shadow:var(--shadow);margin:8px 0 18px}
+.tree-row{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.tree-row:last-child{border-bottom:none}
+.tree-row .f{font-family:var(--font-mono);font-size:14px;color:var(--accent-2);text-align:right;unicode-bidi:plaintext}
+.tree-row.sub .f{padding-inline-start:18px}
+.tree-row .d{font-size:15px;color:var(--ink-2)}
+.tree-row.hidden .f{color:var(--violet)}
+
+/* agenda */
+.agenda td:first-child{white-space:nowrap;direction:ltr;text-align:right;font-feature-settings:"tnum";color:var(--muted)}
+.agenda td:nth-child(2) a{font-weight:700;text-decoration:none;color:var(--ink)}
+.agenda td:nth-child(2) a:hover{color:var(--accent-2)}
+
+/* tabs + prompts */
+.tablist{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);margin:16px 0 14px;max-width:880px}
+.tab{font:inherit;font-weight:700;font-size:15px;background:none;border:none;border-bottom:3px solid transparent;padding:9px 14px;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--accent-2);border-bottom-color:var(--accent)}
+.step-label{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 6px;letter-spacing:.02em}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px;max-width:880px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 10px;background:var(--tint);border-bottom:1px solid var(--line)}
+.prompt-title{font-weight:700;font-size:15px}
+.copy{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--accent-line);background:var(--card);color:var(--accent-2);border-radius:20px;padding:5px 16px;cursor:pointer;flex:0 0 auto;transition:all .2s}
+.copy:hover,.copy.ok{background:var(--accent);color:#fff;border-color:var(--accent)}
+.prompt-text{font-family:var(--font-body);white-space:pre-wrap;word-wrap:break-word;padding:14px 18px;font-size:15.5px;line-height:1.7;max-height:380px;overflow:auto;color:var(--ink);unicode-bidi:plaintext}
+.prompt.expanded .prompt-text{max-height:none}
+.expand{font:inherit;font-size:14px;font-weight:700;background:none;border:none;border-top:1px solid var(--line);width:100%;padding:8px;color:var(--accent-2);cursor:pointer;background:var(--tint)}
+
+/* downloads */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 22px}
+.dl{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:border-color .2s}
+.dl:hover{border-color:var(--accent)}
+.dl b{font-size:19px;font-family:var(--font-display)}
+.dl span{color:var(--ink-2);font-size:15px}
+.dl-kind{align-self:flex-start;font-size:12px!important;font-weight:700;background:var(--accent-soft);color:var(--accent-2)!important;border-radius:10px;padding:1px 9px}
+.dl-go{margin-top:auto;color:var(--accent-2)!important;font-weight:700}
+
+/* accordion */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;max-width:860px}
+.acc summary{cursor:pointer;padding:11px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+";color:var(--accent);font-weight:900;width:14px;flex:0 0 14px}
+.acc[open] summary::before{content:"−"}
+.acc-body{padding:0 16px 8px;padding-inline-start:40px;color:var(--ink-2)}
+
+/* footer + toast */
+.foot{border-top:1px solid var(--line);background:rgba(255,255,255,.6);padding:40px 0 46px;font-size:15px;color:var(--ink-2)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:16px}
+.who img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-line)}
+.who b{display:block;font-size:18px;color:var(--ink)}
+.who span{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;border-radius:30px;padding:9px 18px;border:1.5px solid var(--accent-line);color:var(--accent-2);background:var(--card)}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 24px -14px rgba(12,127,114,.8)}
+.btn.solid:hover{background:var(--accent-2)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:24px;font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1000px){.dl-grid{grid-template-columns:1fr 1fr}.toplinks{display:none}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr;gap:0;padding-top:12px}
+  .menu-btn{display:flex}
+  .side{position:fixed;top:64px;right:0;bottom:0;width:min(320px,86vw);max-height:none;background:var(--paper);border-inline-start:1px solid var(--line);padding:16px;z-index:25;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px -20px rgba(19,35,58,.3)}
+  body.nav-open .side{transform:none}
+  .pillars{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  code{white-space:normal;word-break:break-word}
+  .tree-row{grid-template-columns:1fr;gap:2px}
+  .brand img{height:22px}
+  .brand-name{font-size:17px;padding-inline-start:10px}
+}
+@media (max-width:560px){.dl-grid{grid-template-columns:1fr}.prompt-text{font-size:15px;padding:12px 14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side,.toast,.copy{transition:none}}
+@media print{.topbar,.side,.copy,.toast,.expand{display:none!important}.shell{display:block}.prompt-text{max-height:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="תפריט השלבים"><span></span><span></span><span></span></button>
+    <div class="brand"><a href="https://practiai.co.il/" aria-label="לאתר הראשי של PractiAI"><img src="../agent-zero/assets/practiai-logo-light.png" alt="PractiAI" width="120" height="30"></a><a class="brand-name" href="#top">אייג׳נט<sup>2.0</sup></a></div>
+    <nav class="toplinks" aria-label="קישורים מהירים"><a href="deck.html" target="_blank" rel="noopener">המצגת</a><a href="#agenda">לוח הזמנים</a><a href="#brain">המוח השני</a><a href="#downloads">הורדות</a><a href="downloads/agent-2-prompts.md">כל הפרומפטים</a></nav>
+  </div>
+</header>
+
+<div class="shell wrap" id="top">
+  <aside class="side" id="side" aria-label="שלבי הסדנה">
+    <ol class="nav">
+      <li><a href="#top" data-spy="top"><span class="nav-n">⌂</span><span class="nav-t">על הסדנה</span></a></li>
+      <li><a href="#agenda" data-spy="agenda"><span class="nav-n">≡</span><span class="nav-t">לוח הזמנים</span></a></li>
+      <li class="nav-sep" aria-hidden="true"></li>
+      <li><a href="#s0" data-spy="s0"><span class="nav-n">0</span><span class="nav-t">התקנה ותיקייה</span></a></li>
+      <li><a href="#s1" data-spy="s1"><span class="nav-n">1</span><span class="nav-t">בונים את המוח השני</span></a></li>
+      <li><a href="#s2" data-spy="s2"><span class="nav-n">2</span><span class="nav-t">בודקים את המוח</span></a></li>
+      <li><a href="#s3" data-spy="s3"><span class="nav-n">3</span><span class="nav-t">מגייסים את הצוות</span></a></li>
+      <li><a href="#s4" data-spy="s4"><span class="nav-n">4</span><span class="nav-t">מקרה בוחן בתוך המוח</span></a></li>
+      <li><a href="#s5" data-spy="s5"><span class="nav-n">5</span><span class="nav-t">הדגמה: ידיים לסוכן</span></a></li>
+      <li><a href="#s6" data-spy="s6"><span class="nav-n">6</span><span class="nav-t">הסוכן בעל השם</span></a></li>
+      <li><a href="#s7" data-spy="s7"><span class="nav-n">7</span><span class="nav-t">שגרה לסוכן</span></a></li>
+      <li><a href="#s8" data-spy="s8"><span class="nav-n">8</span><span class="nav-t">מפת המוח ומחר בבוקר</span></a></li>
+      <li class="nav-sep" aria-hidden="true"></li>
+      <li><a href="#bonus" data-spy="bonus"><span class="nav-n">+</span><span class="nav-t">בונוס: כלי אישי</span></a></li>
+      <li><a href="#downloads" data-spy="downloads"><span class="nav-n">↓</span><span class="nav-t">הורדות</span></a></li>
+      <li><a href="#faq" data-spy="faq"><span class="nav-n">?</span><span class="nav-t">נתקעתם?</span></a></li>
+    </ol>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="kicker">סדנה מעשית בקלוד קוד · 3 שעות</div>
+      <h1>אייג׳נט 2.0<span class="grad">קודם מוח, אחר כך צוות, ואז שגרה</span></h1>
+      <p class="lead">בסדנה הזו לא מתחילים ממשימה. מתחילים מכם. קלוד מראיין אתכם ובונה במחשב שלכם תיקייה אחת שמכירה אתכם: מי אתם, איך אתם כותבים ומה אסור לו לעשות. בתוך התיקייה הזו מגייסים סוכן עם שם ותפקיד, מתרגלים עליו מקרה בוחן, וקובעים לו שגרה.</p>
+      <p class="byline">טל חקוקי<span>·</span>PractiAI</p>
+      <div class="cta-row"><a class="btn solid" href="deck.html" target="_blank" rel="noopener">למצגת הסדנה</a><a class="btn" href="#s0">מתחילים: שלב 0</a></div>
+      <div class="pillars">
+        <div class="pillar"><small>שעה ראשונה</small><b>המוח השני</b><span>ראיון אישי שהופך לתיקייה עם פרופיל, סגנון כתיבה, גבולות וזיכרון.</span></div>
+        <div class="pillar"><small>שעה שנייה</small><b>הצוות</b><span>סוכן עם שם פרטי, תפקיד וסטנדרטים, שעובד על מקרה בוחן אמיתי או פיקטיבי.</span></div>
+        <div class="pillar"><small>שעה שלישית</small><b>השגרה</b><span>הסוכן רץ לבד בזמן קבוע, שומר תוצר ומציע לקח לזיכרון.</span></div>
+      </div>
+    </section>
+
+    <!-- THE BRAIN -->
+    <section class="block" id="brain">
+      <div class="stage-head"><span class="stage-n">מה נבנה היום</span></div>
+      <h2>המוח השני: תיקייה אחת, תשעה חלקים</h2>
+      <p>זה המבנה שקלוד בונה אצל כל משתתף בשלב 1. השמות זהים אצל כולם, והתוכן שונה, כי הוא נכתב מתוך הראיון שלכם.</p>
+      <div class="tree" role="list">
+        <div class="tree-row" role="listitem"><span class="f">המוח-שלי/</span><span class="d"><b>תיקיית העל.</b> פותחים אותה בקלוד קוד, וכל העבודה קורית בתוכה.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">CLAUDE.md</span><span class="d">ההוראות הקבועות. נטען לבד בכל שיחה חדשה בתיקייה, ומחבר את כל השאר.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">מפת-המוח.md</span><span class="d">הסבר פשוט מה יש בכל תיקייה ומתי מוסיפים לה חומר.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">עליי/</span><span class="d">פרופיל, סגנון כתיבה וגבולות. זה מה שגורם לקלוד "להכיר אתכם".</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">הקשר/</span><span class="d">העולם המקצועי: סוג הארגון או הלקוחות, מונחים, קהלים.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">חומרי-עבודה/</span><span class="d">קובצי מקור שאתם מביאים, ומקרי הבוחן. קלוד קורא אותם ולא משנה אותם.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">תוצרים/</span><span class="d">כל מה שתייצרו יחד: דוחות, טיוטות, כלים.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">זיכרון/</span><span class="d">החלטות ולקחים. אחרי כל משימה קלוד מציע שורה, ואתם מאשרים. ככה המוח משתפר.</span></div>
+        <div class="tree-row sub" role="listitem"><span class="f">סוכנים/</span><span class="d">הצוות שלכם על הנייר: שם, תפקיד ואפיון לכל סוכן.</span></div>
+        <div class="tree-row sub hidden" role="listitem"><span class="f">.claude/agents/ · .claude/skills/</span><span class="d">תיקייה מוסתרת שבה קלוד קוד שומר את הסוכנים והמיומנויות שתבנו. נוצרת עכשיו ומתמלאת בשלב 6.</span></div>
+      </div>
+      <div class="callout info"><p><b>למה דווקא כך?</b> שיחה עם בינה מלאכותית נשכחת כשסוגרים אותה. תיקייה נשארת. כל שיחה חדשה בתיקייה הזו מתחילה כשהיא כבר יודעת מי אתם, וכל משימה מוסיפה לה עוד קצת זיכרון.</p></div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="block" id="agenda">
+      <div class="stage-head"><span class="stage-n">לוח הזמנים</span></div>
+      <h2>שלוש שעות, תשעה שלבים</h2>
+      <div class="table-wrap">
+        <table class="agenda">
+          <thead><tr><th>זמן</th><th>שלב</th><th>יוצאים עם</th></tr></thead>
+          <tbody>
+            <tr><td>00:00–00:20</td><td><a href="#s0">0 · התקנה ותיקייה</a></td><td>קלוד קוד פתוח על תיקייה ריקה בשם <code>המוח-שלי</code></td></tr>
+            <tr><td>00:20–00:55</td><td><a href="#s1">1 · בונים את המוח השני</a></td><td>ראיון אישי ותיקייה מלאה</td></tr>
+            <tr><td>00:55–01:05</td><td><a href="#s2">2 · בודקים את המוח</a></td><td>שיחה חדשה שכבר מכירה אתכם</td></tr>
+            <tr><td>01:05–01:20</td><td><a href="#s3">3 · מגייסים את הצוות</a></td><td>אפיון של הסוכן הראשון</td></tr>
+            <tr><td>01:20–01:45</td><td><a href="#s4">4 · מקרה בוחן בתוך המוח</a></td><td>תוצר ראשון ולקח ראשון בזיכרון</td></tr>
+            <tr><td>01:45–01:55</td><td><a href="#s5">5 · הדגמה: ידיים לסוכן</a></td><td>היכרות עם דפדפן, חיבורים ושליטה במחשב</td></tr>
+            <tr><td>01:55–02:25</td><td><a href="#s6">6 · הסוכן בעל השם</a></td><td>סוכן ומיומנות שעובדים</td></tr>
+            <tr><td>02:25–02:50</td><td><a href="#s7">7 · שגרה לסוכן</a></td><td>הרצה מתוזמנת אחת שעברה בדיקה</td></tr>
+            <tr><td>02:50–03:00</td><td><a href="#s8">8 · מפת המוח ומחר בבוקר</a></td><td>מפה מעודכנת וצעד ראשון למחר</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout privacy">
+        <p><b>שלושה כללים לכל הסדנה</b></p>
+        <ul>
+          <li>מתחילים במצב הרשאות <b>Manual</b>: קלוד מבקש אישור לפני כל שינוי.</li>
+          <li>לא מכניסים למוח סיסמאות, פרטים מזהים של אנשים או מסמכים שהארגון לא אישר.</li>
+          <li>אדם בודק כל תוצר לפני שהוא יוצא החוצה.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- S0 -->
+    <section class="block" id="s0">
+      <div class="stage-head"><span class="stage-n">שלב 0</span><span class="time">00:00–00:20</span></div>
+      <h2>התקנה ותיקייה ריקה</h2>
+      <ol>
+        <li>מתקינים את אפליקציית Claude למחשב מ־<code>claude.ai/download</code> ומתחברים. לקלוד קוד צריך מנוי בתשלום (Pro ומעלה).</li>
+        <li>עוברים ללשונית <b>Code</b>.</li>
+        <li>יוצרים תיקייה ריקה בשם <code>המוח-שלי</code>, למשל במסמכים או על שולחן העבודה.</li>
+        <li>מתחת לתיבת הכתיבה בוחרים <b>Local</b>, ואז <b>Open folder…</b> ובוחרים את התיקייה.</li>
+        <li>מוודאים שמצב ההרשאות הוא <b>Manual</b>, ושולחים את הפרומפט הראשון.</li>
+      </ol>
+      <div class="prompt" id="p-hello">
+        <div class="prompt-head"><span class="prompt-title">הפרומפט הראשון</span><button class="copy" type="button" data-copy="p-hello">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">שלום. זו הפעם הראשונה שאני עובד איתך בקלוד קוד.
+
+הסבר לי בשלושה משפטים פשוטים מה ההבדל בין שיחה רגילה עם בינה מלאכותית לבין עבודה איתך בתוך תיקייה במחשב שלי.
+
+אחר כך אמור לי מה יש כרגע בתיקייה הזו.
+
+אל תשנה ואל תיצור קבצים.</pre>
+      </div>
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks"><li>קלוד ענה, וכתב שהתיקייה ריקה.</li><li>בראש השיחה מופיע השם <code>המוח-שלי</code>.</li></ul>
+    </section>
+
+    <!-- S1 -->
+    <section class="block" id="s1">
+      <div class="stage-head"><span class="stage-n">שלב 1</span><span class="time">00:20–00:55</span></div>
+      <h2>בונים את המוח השני</h2>
+      <p>זה הלב של הסדנה. מדביקים פרומפט אחד, וקלוד עובר איתכם שלושה שלבים: <b>ראיון</b> של עד שתים־עשרה שאלות, <b>תוכנית</b> שמראה בדיוק מה ייבנה, ו<b>בנייה</b> אחרי האישור שלכם.</p>
+      <div class="callout warn"><p><b>טיפ:</b> ענו כמו שהייתם עונים לעוזר חדש ביום הראשון שלו. תשובה קצרה וכנה עדיפה על תשובה מושלמת. את הכול אפשר לתקן אחר כך בקבצים.</p></div>
+
+      <div class="tablist" role="tablist" aria-label="מסלול">
+        <button class="tab" role="tab" type="button" id="t-own" aria-selected="true" aria-controls="pn-own">המוח שלי</button>
+        <button class="tab" role="tab" type="button" id="t-fic" aria-selected="false" aria-controls="pn-fic">דמות פיקטיבית</button>
+      </div>
+
+      <div role="tabpanel" id="pn-own" aria-labelledby="t-own">
+        <div class="prompt" id="p-brain">
+          <div class="prompt-head"><span class="prompt-title">ראיון ובניית המוח השני</span><button class="copy" type="button" data-copy="p-brain">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני": סביבת עבודה קבועה שבה תכיר אותי, תזכור מה חשוב לי ותשתפר עם הזמן. בהמשך נבנה כאן גם סוכנים עם שמות ותפקידים.
+
+העבודה נעשית בשלושה שלבים. אל תדלג על שלב.
+
+שלב 1: ראיון
+
+ראיין אותי. שאל שאלה אחת בכל פעם וחכה לתשובה.
+
+התחל בשאלה איך לפנות אליי: בשם הפרטי, ובלשון זכר, נקבה או רבים.
+
+אחר כך עבור על ארבעה נושאים, עם שתיים עד שלוש שאלות לכל נושא:
+
+1. מי אני: התפקיד, תחומי האחריות וסוג הארגון או הלקוחות. בלי שמות של ארגונים או של אנשים.
+2. איך אני עובד: המשימות שחוזרות כל שבוע, הכלים שאני עובד איתם, ומה גוזל ממני הכי הרבה זמן.
+3. מה אני מייצר ואיך אני כותב: אילו תוצרים אני מפיק, איך נראית אצלי תוצאה טובה, ובאיזה סגנון אני כותב. בקש ממני להדביק דוגמה קצרה אחת לטקסט שכתבתי ואני מרוצה ממנו. זה לא חובה.
+4. גבולות: מידע שאסור להשתמש בו, פעולות שדורשות את אישורי, ודברים שמעצבנים אותי בתשובות של בינה מלאכותית.
+
+כללים לראיון:
+- עד שתים־עשרה שאלות בסך הכול, אלא אם אבקש להעמיק.
+- אם תשובה שלי כללית מדי, עזור לי לדייק עם דוגמה.
+- מותר לי לדלג על שאלה או לענות "לא יודע".
+- אל תבקש סיסמאות, פרטים מזהים, פרטי לקוחות או מידע חסוי.
+- כתוב בשפה פשוטה, בלי מונחים טכניים.
+
+בסוף הראיון הצג לי סיכום של מה שהבנת עליי, בעד עשר שורות, ובקש שאאשר או אתקן.
+
+שלב 2: תוכנית
+
+אחרי שאישרתי את הסיכום, הצג לי את מבנה התיקיות שתבנה, ומה ייכתב בכל קובץ בשורה אחת:
+
+CLAUDE.md — ההוראות הקבועות. נטען אוטומטית בכל שיחה בתיקייה הזו
+מפת-המוח.md — הסבר פשוט מה יש בכל תיקייה ואיך משתמשים בה
+עליי/פרופיל.md — מי אני, התפקיד, המשימות, הכלים, האתגרים
+עליי/סגנון-כתיבה.md — איך אני כותב, מה אני אוהב ומה לא, הדוגמה שהדבקתי
+עליי/גבולות.md — מה מותר, מה אסור ומה דורש את אישורי
+הקשר/העולם-המקצועי-שלי.md — סוג הארגון או הלקוחות, מונחים חשובים, קהלים
+חומרי-עבודה/ — קובצי מקור שאני מביא. לא משנים אותם
+תוצרים/ — כל מה שנייצר יחד
+זיכרון/החלטות.md — החלטות שקיבלנו ולמה
+זיכרון/לקחים.md — מה עבד, מה לא, ומה לעשות אחרת בפעם הבאה
+סוכנים/הצוות-שלי.md — הסוכנים שכדאי לי לבנות, עם שם ותפקיד לכל אחד
+.claude/skills/ — כאן יישמרו המיומנויות שנבנה בהמשך
+.claude/agents/ — כאן יישמרו הסוכנים שנבנה בהמשך
+
+הנחיות לתוכן:
+- CLAUDE.md יהיה קצר, עד עשרים שורות. הוא יטען את עליי/פרופיל.md, את עליי/סגנון-כתיבה.md ואת עליי/גבולות.md באמצעות שורות שמתחילות ב־@, ויכלול את כללי העבודה האלה:
+  1. לפנות אליי כפי שביקשתי בראיון.
+  2. לא להמציא עובדות עליי או על הלקוחות שלי, ולשאול כשחסר מידע מהותי.
+  3. להציג תוכנית לפני שינויים משמעותיים.
+  4. לא לשנות קבצים בתיקייה חומרי-עבודה.
+  5. לשמור תוצרים חדשים בתיקייה תוצרים, בלי לדרוס קבצים קיימים.
+  6. להפריד בין עובדות, הנחות והמלצות.
+  7. בסוף משימה משמעותית, להציע שורה אחת לקובץ זיכרון/לקחים.md, ולהוסיף אותה רק אחרי שאאשר.
+  8. כשאני מקבל החלטה חשובה, להציע לרשום אותה בקובץ זיכרון/החלטות.md.
+- הצוות-שלי.md יכלול שלושה סוכנים שמתאימים למה שסיפרתי. לכל סוכן: שם פרטי קצר בעברית, תפקיד במשפט אחד, מתי מפעילים אותו, ומה התוצר שלו. סמן את הסוכן שהכי כדאי לבנות ראשון, והסבר למה. אל תיצור עדיין את הסוכנים עצמם.
+- בכל קובץ השתמש רק במה שסיפרתי. סעיף שאין לו מידע יסומן "עדיין לא הוגדר".
+- מפת-המוח.md תסביר, למי שלא מכיר את הנושא, מה יש בכל תיקייה, מתי מוסיפים לה חומר, ואיך בודקים שהמוח עובד.
+
+שאל אותי אם לבנות.
+
+שלב 3: בנייה ובדיקה
+
+אחרי שאישרתי:
+1. צור את התיקיות והקבצים. אם קובץ בשם הזה כבר קיים, אל תדרוס אותו. עצור ושאל אותי.
+2. בדוק שכל הקבצים נוצרו ושהשורות שמתחילות ב־@ ב־CLAUDE.md מצביעות על קבצים קיימים.
+3. הצג לי את עץ התיקיות שנוצר.
+4. הסבר לי בשלוש שורות איך לבדוק בשיחה חדשה שהמוח נטען.
+5. הצג שוב את הסוכן שהמלצת לבנות ראשון.</pre>
+          <button class="expand" type="button">הצגת הפרומפט המלא</button>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="pn-fic" aria-labelledby="t-fic" hidden>
+        <p>למי שמעדיף לא לספר על עצמו. מורידים את <a href="#downloads">מקרה הבוחן "גשר"</a>, מחלצים אותו לתוך <code>המוח-שלי/חומרי-עבודה</code>, ומדביקים:</p>
+        <div class="prompt" id="p-brain-fic">
+          <div class="prompt-head"><span class="prompt-title">מוח שני לדמות פיקטיבית</span><button class="copy" type="button" data-copy="p-brain-fic">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות בתיקייה הזו "מוח שני" לתרגול, עבור דמות פיקטיבית. אני משחק את רכז התוכנית בארגון הפיקטיבי "גשר".
+
+שלב 1: היכרות עם הדמות
+
+קרא את חומרי-עבודה/גשר/קרא-אותי.md ואת שאר הקבצים בתיקייה חומרי-עבודה/גשר.
+
+הצג לי סיכום של הדמות לפי מה שקראת: התפקיד, המשימות, התוצרים והאתגרים. סמן מה כתוב בקבצים ומה הוא הנחה שלך.
+
+אחר כך שאל אותי עד ארבע שאלות, אחת בכל פעם, כדי להשלים את הסגנון ואת הגבולות. בסוף הצג סיכום ובקש שאאשר או אתקן.
+
+שלב 2: תוכנית
+
+אחרי שאישרתי, הצג לי את המבנה שתבנה: CLAUDE.md, מפת-המוח.md, עליי/פרופיל.md, עליי/סגנון-כתיבה.md, עליי/גבולות.md, הקשר/העולם-המקצועי-שלי.md, זיכרון/החלטות.md, זיכרון/לקחים.md, סוכנים/הצוות-שלי.md, ותיקיות ריקות: תוצרים, .claude/skills ו־.claude/agents.
+
+CLAUDE.md יהיה קצר, יטען את שלושת הקבצים שבתיקייה עליי בשורות שמתחילות ב־@, ויכלול כללים: לא להמציא עובדות, להציג תוכנית לפני שינויים, לא לשנות את חומרי-עבודה, לשמור תוצרים בתיקייה תוצרים בלי לדרוס, להפריד בין עובדות להנחות, ולהציע לקח לזיכרון/לקחים.md בסוף משימה.
+
+הצוות-שלי.md יכלול שלושה סוכנים לרכז התוכנית, עם שם פרטי בעברית, תפקיד, מתי מפעילים ומה התוצר. סמן את הראשון לבנייה. אל תיצור עדיין את הסוכנים.
+
+ציין בראש כל קובץ שזהו פרופיל פיקטיבי לתרגול.
+
+שאל אותי אם לבנות.
+
+שלב 3: בנייה ובדיקה
+
+אחרי שאישרתי, צור את הכול בלי לדרוס קבצים קיימים, בדוק שהשורות שמתחילות ב־@ תקינות, והצג את עץ התיקיות.</pre>
+          <button class="expand" type="button">הצגת הפרומפט המלא</button>
+        </div>
+      </div>
+
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks">
+        <li>בתיקייה יש <code>CLAUDE.md</code>, <code>מפת-המוח.md</code> ושש תיקיות.</li>
+        <li>בקובץ <code>עליי/פרופיל.md</code> אתם מזהים את עצמכם, ואין בו פרטים שלא אמרתם.</li>
+        <li>בקובץ <code>סוכנים/הצוות-שלי.md</code> יש שלושה סוכנים עם שמות, ואחד מסומן ראשון.</li>
+      </ul>
+      <p class="small">לא רואים את <code>.claude</code>? זו תיקייה מוסתרת. היא שם גם אם סייר הקבצים לא מציג אותה.</p>
+    </section>
+
+    <!-- S2 -->
+    <section class="block" id="s2">
+      <div class="stage-head"><span class="stage-n">שלב 2</span><span class="time">00:55–01:05</span></div>
+      <h2>בודקים את המוח בשיחה חדשה</h2>
+      <p>זה הרגע שבו מרגישים את ההבדל. פותחים <b>שיחה חדשה</b> על אותה תיקייה, בלי להסביר כלום, ובודקים מה קלוד כבר יודע.</p>
+      <div class="prompt" id="p-test">
+        <div class="prompt-head"><span class="prompt-title">בדיקה בשיחה חדשה</span><button class="copy" type="button" data-copy="p-test">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">זו שיחה חדשה.
+
+בלי לפתוח קבצים, ספר לי בחמש שורות מה אתה יודע עליי, איך אני אוהב לקבל תשובות, ומה אסור לך לעשות.
+
+אחר כך כתוב לי פסקה קצרה בנושא [נושא מהעבודה שלי] בסגנון הכתיבה שלי.
+
+לבסוף שאל אותי מה לא היה מדויק, והצע תיקון לקובץ המתאים בתיקייה עליי. אל תשנה את הקובץ לפני שאאשר.</pre>
+      </div>
+      <div class="callout info"><p><b>אם קלוד לא יודע עליכם כלום:</b> בדקו שהשיחה נפתחה על התיקייה <code>המוח-שלי</code>, ושבקובץ <code>CLAUDE.md</code> יש שורות שמתחילות ב־<code>@</code>. אחר כך פתחו שיחה חדשה ונסו שוב.</p></div>
+    </section>
+
+    <!-- S3 -->
+    <section class="block" id="s3">
+      <div class="stage-head"><span class="stage-n">שלב 3</span><span class="time">01:05–01:20</span></div>
+      <h2>מגייסים את הצוות</h2>
+      <p>סוכן הוא לא תוכנה חדשה. סוכן הוא <b>תפקיד כתוב</b>: שם, אחריות, קלט, תוצר, סטנדרט, ומה אסור לו. השם עוזר לכם לחשוב עליו כמו על עובד, ולפנות אליו בפשטות: "נועה, תכיני את הסדנה של יום שלישי".</p>
+      <div class="prompt" id="p-team">
+        <div class="prompt-head"><span class="prompt-title">בוחרים ומאפיינים את הסוכן הראשון</span><button class="copy" type="button" data-copy="p-team">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">קרא את סוכנים/הצוות-שלי.md.
+
+עזור לי לבחור את הסוכן הראשון שנבנה היום. העדף סוכן שעובד על קבצים, שהתוצר שלו קל לבדוק, ושאפשר לתרגל אותו על מקרה בוחן בעוד כמה דקות.
+
+אחרי שאבחר, שאל אותי עד חמש שאלות, אחת בכל פעם, כדי לאפיין אותו:
+1. מה בדיוק הוא עושה, ומה לא.
+2. מאיזה מידע או קבצים הוא מתחיל.
+3. איך נראה תוצר טוב שלו. אם אפשר, בקש ממני דוגמה.
+4. אילו פעולות אסורות עליו, ואילו דורשות את אישורי.
+5. איך נדע שהוא הצליח.
+
+בסוף שמור את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md, ועדכן ב־סוכנים/הצוות-שלי.md שהוא "באפיון".
+
+לפני השמירה הצג לי את האפיון ובקש אישור. אל תיצור עדיין את הסוכן עצמו.</pre>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>דוגמה לסוכן</th><th>תפקיד</th><th>תוצר</th></tr></thead>
+          <tbody>
+            <tr><td><b>נועה</b></td><td>מכינה סדנאות לפי היומן</td><td>טיוטת מבנה ומצגת בתיקייה תוצרים</td></tr>
+            <tr><td><b>אדם</b></td><td>מסדר משימות שבועיות לפי עדיפות</td><td>רשימת "שלושת הדברים של השבוע"</td></tr>
+            <tr><td><b>מאיה</b></td><td>מסכמת פגישות לפי תבנית קבועה</td><td>סיכום עם החלטות, אחראים ותאריכים</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- S4 -->
+    <section class="block" id="s4">
+      <div class="stage-head"><span class="stage-n">שלב 4</span><span class="time">01:20–01:45</span></div>
+      <h2>מקרה בוחן בתוך המוח</h2>
+      <p>עכשיו מתרגלים. ההבדל מסדנה רגילה: מקרה הבוחן נכנס <b>לתוך</b> המוח. קלוד ניגש אליו כשהוא כבר יודע מי אתם, איך אתם כותבים ומה הסוכן שאפיינתם אמור לעשות. בסוף המשימה הוא מציע לקח, והזיכרון מתחיל להתמלא.</p>
+      <div class="tablist" role="tablist" aria-label="מקרה הבוחן">
+        <button class="tab" role="tab" type="button" id="t-case-own" aria-selected="true" aria-controls="pn-case-own">החומרים שלי</button>
+        <button class="tab" role="tab" type="button" id="t-case-gesher" aria-selected="false" aria-controls="pn-case-gesher">מקרה הבוחן "גשר"</button>
+      </div>
+      <div role="tabpanel" id="pn-case-own" aria-labelledby="t-case-own">
+        <p>שמים בתיקייה <code>חומרי-עבודה</code> קובץ אחד או שניים שמותר לכם לעבוד איתם: סיכום פגישה, טבלה, טיוטה, מייל שהוסרו ממנו פרטים מזהים.</p>
+        <div class="prompt" id="p-case-own">
+          <div class="prompt-head"><span class="prompt-title">משימה ראשונה על החומרים שלי</span><button class="copy" type="button" data-copy="p-case-own">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">קרא את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md.
+
+אני רוצה שתבצע את התפקיד של הסוכן הזה, פעם אחת, על הקבצים שבתיקייה חומרי-עבודה.
+
+לפני הביצוע הצג תוכנית קצרה: אילו קבצים תקרא, מה תיצור, איך ייקרא הקובץ, ואיך נבדוק שהתוצר טוב לפי האפיון.
+
+אחרי שאאשר:
+1. בצע את המשימה ושמור את התוצר בתיקייה תוצרים.
+2. הצג את התוצר וציין מה בדקת בפועל.
+3. סמן מה מבוסס על הקבצים ומה הנחה שלך.
+4. הצע לקח אחד לזיכרון/לקחים.md ושינוי אחד לאפיון, אם יש. אל תשנה אותם לפני שאאשר.</pre>
+        </div>
+      </div>
+      <div role="tabpanel" id="pn-case-gesher" aria-labelledby="t-case-gesher" hidden>
+        <p>"גשר" הוא ארגון פיקטיבי עם תוכנית הכשרה לצעירים: סיכום פגישה, רשימת משימות, תוכנית עבודה, עדכונים ונתוני מפגשים. <a href="downloads/agent-2-case-gesher.zip">מורידים את הקבצים</a> ומחלצים אותם לתוך <code>המוח-שלי/חומרי-עבודה</code>.</p>
+        <div class="prompt" id="p-case-gesher">
+          <div class="prompt-head"><span class="prompt-title">משימה ראשונה על מקרה הבוחן "גשר"</span><button class="copy" type="button" data-copy="p-case-gesher">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">בתיקייה חומרי-עבודה/גשר יש מקרה בוחן פיקטיבי. קרא קודם את חומרי-עבודה/גשר/קרא-אותי.md.
+
+קרא גם את האפיון בקובץ סוכנים/[שם הסוכן]-אפיון.md.
+
+אני רוצה לבדוק איך הסוכן שאפיינתי היה מתמודד עם המצב בארגון "גשר". בחר משימה אחת מהחומרים שהכי מתאימה לתפקיד שלו. אם אף משימה לא מתאימה, הצע סיכום מצב של התוכנית.
+
+לפני הביצוע הצג תוכנית קצרה: מה תעשה, מה תיצור ואיך נבדוק את התוצר.
+
+אחרי שאאשר:
+1. בצע את המשימה ושמור את התוצר בתיקייה תוצרים, עם המילה "גשר" בשם הקובץ.
+2. ציין מאיזה קובץ הגיע כל פרט חשוב.
+3. אל תשנה את הקבצים בתיקייה חומרי-עבודה.
+4. הצע לקח אחד לזיכרון/לקחים.md ושינוי אחד לאפיון, אם יש. אל תשנה אותם לפני שאאשר.</pre>
+        </div>
+      </div>
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks"><li>בתיקייה <code>תוצרים</code> יש קובץ חדש.</li><li>הסגנון שלו מזכיר את הסגנון שלכם, לא סגנון כללי של בינה מלאכותית.</li><li>בקובץ <code>זיכרון/לקחים.md</code> יש השורה הראשונה, אחרי שאישרתם אותה.</li></ul>
+    </section>
+
+    <!-- S5 -->
+    <section class="block" id="s5">
+      <div class="stage-head"><span class="stage-n">שלב 5 · הדגמה</span><span class="time">01:45–01:55</span></div>
+      <h2>ידיים לסוכן: דפדפן, חיבורים ושליטה במחשב</h2>
+      <p>עד עכשיו הסוכן עבד רק על קבצים. אלה שלוש דרכים לתת לו לפעול גם מחוץ לתיקייה. בסדנה רק מכירים אותן, בלי להפעיל אותן על חשבונות אמיתיים.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>יכולת</th><th>מה היא מאפשרת</th><th>מתי לבחור בה</th></tr></thead>
+          <tbody>
+            <tr><td><b>חיבורים (Connectors)</b></td><td>קריאה וכתיבה במייל, ביומן, ב־Drive ועוד, דרך חיבור רשמי</td><td>כשיש חיבור רשמי לשירות. זו הדרך הבטוחה והמהירה ביותר</td></tr>
+            <tr><td><b>דפדפן</b></td><td>הסוכן פותח אתרים, קורא ולוחץ</td><td>אתר בלי חיבור רשמי</td></tr>
+            <tr><td><b>שליטה במחשב</b></td><td>הסוכן מפעיל אפליקציות במחשב</td><td>רק כשאין דרך אחרת. זו הדרך האיטית ביותר</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prompt" id="p-hands">
+        <div class="prompt-head"><span class="prompt-title">איזו יכולת מתאימה לסוכן שלי?</span><button class="copy" type="button" data-copy="p-hands">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אילו חיבורים לשירותים חיצוניים פעילים אצלי עכשיו? לכל חיבור הסבר במשפט אחד מה הוא מאפשר.
+
+אחר כך קרא את סוכנים/הצוות-שלי.md, והסבר לגבי כל סוכן: האם בעתיד הוא יצטרך חיבור, דפדפן או שליטה במחשב, ואילו פעולות שלו חייבות להישאר באישור שלי.
+
+אל תבצע פעולות באף שירות, ואל תקרא מידע מתוכם.</pre>
+      </div>
+    </section>
+
+    <!-- S6 -->
+    <section class="block" id="s6">
+      <div class="stage-head"><span class="stage-n">שלב 6</span><span class="time">01:55–02:25</span></div>
+      <h2>הסוכן בעל השם</h2>
+      <p>עכשיו האפיון הופך לסוכן אמיתי בקלוד קוד. הוא נשמר כקובץ בתיקייה <code>.claude/agents</code>, ומשם קלוד יודע להפעיל אותו כשאתם קוראים לו בשם. אם יש בתפקיד שלו תהליך שחוזר על עצמו, הוא נשמר כ<b>מיומנות</b> בתיקייה <code>.claude/skills</code>, והסוכן משתמש בה.</p>
+      <div class="prompt" id="p-agent">
+        <div class="prompt-head"><span class="prompt-title">בונים את הסוכן ואת המיומנות שלו</span><button class="copy" type="button" data-copy="p-agent">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה להפוך את האפיון שבקובץ סוכנים/[שם הסוכן]-אפיון.md לסוכן אמיתי בקלוד קוד.
+
+קרא גם את זיכרון/לקחים.md ואת התוצר שיצרנו בשלב הקודם בתיקייה תוצרים, ושלב בסוכן את מה שלמדנו.
+
+1. צור סוכן בדרך הרשמית הנתמכת בקלוד קוד: קובץ בתיקייה .claude/agents.
+   - שם הקובץ והשדה name יהיו באותיות לועזיות קטנות, לפי השם של הסוכן. למשל noa.
+   - השדה description יסביר בעברית מתי להפעיל אותו, ויכלול את השם שלו בעברית, כדי שאוכל לקרוא לו בשם.
+   - גוף הקובץ יכלול: מי הוא ומה התפקיד שלו, מאיזה קלט הוא מתחיל, השלבים שלו, איך נראה תוצר טוב לפי עליי/סגנון-כתיבה.md, מה אסור לו ומה דורש את אישורי, ואיפה הוא שומר תוצרים.
+   - בסוף כל עבודה הוא יציע לקח לזיכרון/לקחים.md ולא יוסיף אותו בלי אישור.
+
+2. אם בתפקיד יש תהליך שחוזר על עצמו, צור גם מיומנות בתיקייה .claude/skills/[שם-באנגלית]/SKILL.md, לפי המבנה הרשמי הנתמך, והגדר שהסוכן משתמש בה.
+
+3. עדכן ב־סוכנים/הצוות-שלי.md שהסוכן "נבנה", והוסף את מיקום הקבצים.
+
+לפני היצירה הצג לי בקצרה את המבנה של הסוכן ושל המיומנות, ובקש אישור. אחרי היצירה בדוק שהקבצים תקינים.</pre>
+      </div>
+      <div class="prompt" id="p-agent-run">
+        <div class="prompt-head"><span class="prompt-title">קוראים לסוכן בשם</span><button class="copy" type="button" data-copy="p-agent-run">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">[שם הסוכן], תעבוד על [המשימה, למשל: מקרה הבוחן בתיקייה חומרי-עבודה/גשר].
+
+הצג לי תוכנית לפני שאתה מתחיל, שמור את התוצר בתיקייה תוצרים, ובסוף הצע לקח אחד לזיכרון.</pre>
+      </div>
+      <div class="callout info"><p><b>הסוכן לא מזוהה?</b> קלוד קוד טוען סוכנים חדשים כשנפתחת שיחה. פתחו שיחה חדשה על <code>המוח-שלי</code> וקראו לו שוב.</p></div>
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks"><li>בתיקייה <code>.claude/agents</code> יש קובץ עם השם של הסוכן.</li><li>כשקוראים לו בשם, קלוד מפעיל אותו ולא מבצע את המשימה בעצמו.</li><li>התוצר נשמר בתיקייה <code>תוצרים</code>, והסוכן הציע לקח.</li></ul>
+    </section>
+
+    <!-- S7 -->
+    <section class="block" id="s7">
+      <div class="stage-head"><span class="stage-n">שלב 7</span><span class="time">02:25–02:50</span></div>
+      <h2>שגרה לסוכן</h2>
+      <p>שגרה היא משימה מתוזמנת: בזמן קבוע, קלוד פותח שיחה על התיקייה וקורא לסוכן. השגרה מוגדרת באפליקציה, תחת <b>Scheduled</b>, ולא נשמרת בתוך התיקייה.</p>
+      <div class="callout warn"><p><b>חשוב לדעת:</b> שגרה מקומית רצה רק כשהמחשב דולק והאפליקציה פתוחה. אם המחשב כבוי בשעה שנקבעה, ההרצה תידחה או תדלג.</p></div>
+      <div class="prompt" id="p-routine">
+        <div class="prompt-head"><span class="prompt-title">בודקים, מגדירים ומריצים</span><button class="copy" type="button" data-copy="p-routine">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה ליצור שגרה מתוזמנת מקומית שמפעילה את הסוכן [שם הסוכן] על התיקייה הזו.
+
+קודם בדוק אם הוא מתאים לתזמון:
+1. האם קובצי הקלט שלו זמינים בלי שאביא אותם בכל פעם?
+2. האם הוא צריך החלטות שלי באמצע העבודה?
+3. האם הוא עלול לשנות, למחוק או לשלוח מידע?
+4. האם יש ערך בהפעלה שלו בתדירות קבועה?
+
+אם הוא לא מתאים, הצע גרסה מצומצמת ובטוחה שכן מתאימה.
+
+אחר כך הצע שם ברור בעברית ותדירות. השגרה תגדיר שהסוכן:
+- שומר תוצר חדש בתיקייה תוצרים בלי לדרוס תוצר קיים.
+- בודק את התוצר ומסכם במשפט או שניים מה בוצע ואם היו בעיות.
+- לא שולח מידע, לא מפרסם קבצים, לא משנה את חומרי-עבודה ולא יוצר שגרות נוספות.
+
+הצג לי את ההגדרות ובקש אישור. אחרי האישור צור את השגרה המקומית, הפעל אותה פעם אחת לבדיקה, והצג איפה נשמר התוצר.</pre>
+      </div>
+      <h3>איך יודעים שהצליח</h3>
+      <ul class="checks"><li>השגרה מופיעה תחת <b>Scheduled</b> באפליקציה.</li><li>אחרי <b>Run now</b> נוצר תוצר חדש בתיקייה <code>תוצרים</code>.</li><li>קובצי המקור לא השתנו.</li></ul>
+    </section>
+
+    <!-- S8 -->
+    <section class="block" id="s8">
+      <div class="stage-head"><span class="stage-n">שלב 8</span><span class="time">02:50–03:00</span></div>
+      <h2>מפת המוח ומחר בבוקר</h2>
+      <p>סוגרים מעגל: קלוד מעדכן את מפת המוח לפי מה שנבנה היום, ומציע מה לעשות מחר בעשר דקות.</p>
+      <div class="prompt" id="p-map">
+        <div class="prompt-head"><span class="prompt-title">מעדכנים את המפה ובוחרים צעד למחר</span><button class="copy" type="button" data-copy="p-map">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">עבור על התיקייה כולה והצג לי טבלה של מה שבנינו היום: המוח, הסוכן, המיומנות, התוצרים, הלקחים והשגרה. לכל רכיב ציין אם הוא קיים, איפה הוא נמצא ומה הוא עושה.
+
+אחר כך הצע עדכון לקובץ מפת-המוח.md לפי מה שנבנה. אל תשנה אותו לפני שאאשר.
+
+לבסוף קרא את סוכנים/הצוות-שלי.md והצע:
+1. צעד אחד של עשר דקות שאני יכול לעשות מחר בבוקר.
+2. איזה סוכן כדאי לבנות שני, ולמה.</pre>
+      </div>
+      <div class="callout info"><p><b>מה לוקחים הביתה:</b> התיקייה נשארת אצלכם. בכל פעם שתפתחו בה שיחה, קלוד יכיר אתכם. בכל משימה שתאשרו בה לקח, הוא יכיר אתכם קצת יותר טוב.</p></div>
+    </section>
+
+    <!-- BONUS -->
+    <section class="block" id="bonus">
+      <div class="stage-head"><span class="stage-n">תחנת בונוס</span></div>
+      <h2>בונים כלי אישי קטן</h2>
+      <p>למי שסיים מוקדם, או להמשך בבית. כלי הוא עמוד קטן שעובד במחשב, למשל לוח משימות או מחשבון הצעת מחיר. גם הוא נבנה בתוך המוח, ולכן יוצא בסגנון שלכם.</p>
+      <div class="prompt" id="p-tool">
+        <div class="prompt-head"><span class="prompt-title">אפיון ובנייה של כלי</span><button class="copy" type="button" data-copy="p-tool">העתקה</button></div>
+<pre class="prompt-text" dir="rtl">אני רוצה לבנות כלי קטן שיעזור לי בעבודה: [תיאור קצר של הכלי].
+
+קודם הצע אפיון קצר: מי משתמש בו, איזו בעיה הוא פותר, שלוש פונקציות לכל היותר, איזה מידע מזינים ואיך נבדוק שהוא עובד.
+
+העדף עמוד מקומי פשוט, בעברית ומימין לשמאל, בלי חשבון משתמש, בלי שרת ובלי שירות חיצוני. השתמש בנתוני דוגמה בלבד.
+
+אחרי שאאשר את האפיון, בנה אותו בתיקייה תוצרים/כלים/[שם הכלי], פתח אותו ובדוק שהפעולות המרכזיות עובדות. בסוף הצג מה נבנה ומה עדיין דורש בדיקה.</pre>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section class="block" id="downloads">
+      <div class="stage-head"><span class="stage-n">הורדות</span></div>
+      <h2>קבצים לסדנה</h2>
+      <div class="dl-grid">
+        <a class="dl" href="deck.html" target="_blank" rel="noopener"><span class="dl-kind">מצגת</span><b>מצגת הסדנה</b><span>24 שקפים, עם טיימר לכל תרגיל ומצב קריאה לטלפון.</span><span class="dl-go">לצפייה ←</span></a>
+        <a class="dl" href="downloads/agent-2-prompts.md" download><span class="dl-kind">MD</span><b>כל הפרומפטים</b><span>כל הפרומפטים של הסדנה בקובץ אחד, לפי הסדר.</span><span class="dl-go">הורדה ←</span></a>
+        <a class="dl" href="downloads/agent-2-case-gesher.zip" download><span class="dl-kind">ZIP</span><b>מקרה הבוחן "גשר"</b><span>ארגון פיקטיבי עם חמישה קבצים. מחלצים לתוך <code>חומרי-עבודה</code>.</span><span class="dl-go">הורדה ←</span></a>
+        <a class="dl" href="downloads/agent-2-brain-skeleton.zip" download><span class="dl-kind">ZIP</span><b>שלד המוח</b><span>למי שנתקע בשלב 1: התיקייה המלאה עם תבניות ריקות למילוי.</span><span class="dl-go">הורדה ←</span></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="stage-head"><span class="stage-n">נתקעתם?</span></div>
+      <h2>שאלות נפוצות</h2>
+      <details class="acc"><summary>הראיון לוקח יותר מדי זמן</summary><div class="acc-body"><p>כתבו לקלוד: "קצר את הראיון. שאל רק עוד שלוש שאלות חשובות ועבור לסיכום." אפשר להשלים את הקבצים בכל שלב.</p></div></details>
+      <details class="acc"><summary>קלוד כתב בפרופיל דברים שלא אמרתי</summary><div class="acc-body"><p>כתבו: "סמן בפרופיל כל משפט שלא מבוסס על מה שאמרתי, והצע לי למחוק או לתקן." אל תשאירו בפרופיל ניחושים. הם ילוו אתכם בכל שיחה.</p></div></details>
+      <details class="acc"><summary>נתקעתי באמצע ולא נבנתה תיקייה</summary><div class="acc-body"><p>הורידו את <a href="downloads/agent-2-brain-skeleton.zip">שלד המוח</a>, חלצו אותו, פתחו אותו בקלוד קוד וכתבו: "מלא את הקבצים בתיקייה עליי לפי מה שסיפרתי לך בשיחה הקודמת", או ענו מחדש על כמה שאלות.</p></div></details>
+      <details class="acc"><summary>אפשר לעשות את זה ב־Cowork?</summary><div class="acc-body"><p>את המוח עצמו, כלומר תיקייה עם קבצים והוראות, אפשר לבנות גם שם. הסדנה בנויה ללשונית Code כי הסוכנים, המיומנויות והשגרות עובדים בה ישירות על התיקייה במחשב שלכם.</p></div></details>
+      <details class="acc"><summary>מה ההבדל בין סוכן למיומנות?</summary><div class="acc-body"><p>מיומנות היא מתכון לתהליך אחד: "כך מכינים דוח שבועי". סוכן הוא תפקיד: "נועה אחראית על הסדנאות". סוכן יכול להשתמש בכמה מיומנויות, ויש לו שם, גבולות וסטנדרט.</p></div></details>
+      <details class="acc"><summary>האם המידע שלי נשלח למישהו?</summary><div class="acc-body"><p>הקבצים נשמרים במחשב שלכם. בזמן העבודה קלוד קורא את מה שנדרש למשימה, ולכן לא מכניסים למוח מידע שאסור לשתף עם כלי בינה מלאכותית לפי מדיניות הארגון.</p></div></details>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="who"><img src="../agent-zero/assets/tal-hakoki-320.webp" alt="" width="58" height="58"><div><b>טל חקוקי</b><span>PractiAI · הטמעת בינה מלאכותית בארגונים</span></div></div>
+    <a class="btn" href="https://practiai.co.il/">לאתר PractiAI</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1800)}
+
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=document.querySelector('#'+b.dataset.copy+' .prompt-text');
+      var text=pre.textContent.trim();
+      function done(){b.classList.add('ok');b.textContent='הועתק ✓';say('הפרומפט הועתק. הדביקו אותו בקלוד קוד');setTimeout(function(){b.classList.remove('ok');b.textContent='העתקה'},1800)}
+      function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('הטקסט מסומן. העתיקו עם Ctrl+C')}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
+    });
+  });
+
+  // expand long prompts
+  document.querySelectorAll('.expand').forEach(function(b){
+    b.addEventListener('click',function(){var p=b.closest('.prompt');p.classList.toggle('expanded');b.textContent=p.classList.contains('expanded')?'כיווץ':'הצגת הפרומפט המלא'});
+  });
+
+  // tabs
+  document.querySelectorAll('[role=tablist]').forEach(function(list){
+    var tabs=list.querySelectorAll('[role=tab]');
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){
+        tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on});
+      });
+    });
+  });
+
+  // mobile menu
+  var mb=document.querySelector('.menu-btn');
+  mb.addEventListener('click',function(){var open=document.body.classList.toggle('nav-open');mb.setAttribute('aria-expanded',open)});
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');mb.setAttribute('aria-expanded','false')})});
+
+  // scrollspy
+  var links={};document.querySelectorAll('.nav a[data-spy]').forEach(function(a){links[a.dataset.spy]=a});
+  var ids=['hero','brain','agenda','s0','s1','s2','s3','s4','s5','s6','s7','s8','bonus','downloads','faq'];
+  var map={hero:'top',brain:'top'};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var key=map[e.target.id]||e.target.id;
+        Object.keys(links).forEach(function(k){links[k].classList.toggle('is-active',k===key)});
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+})();
+</script>
+</body>
+</html>
