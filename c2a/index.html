@@ -158,6 +158,19 @@ th{background:var(--tint)}
 .copy:hover,.copy.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
 .pm,.pt{font-family:var(--fb);white-space:pre-wrap;word-wrap:break-word;padding:14px 18px;font-size:15.5px;line-height:1.7;unicode-bidi:plaintext}
 .tech{border-top:1px dashed var(--line-2)}
+.pmode{display:inline-flex;border:1px solid var(--line-2);border-radius:20px;overflow:hidden;margin-inline-start:auto}
+.pmode button{font:inherit;font-size:13px;font-weight:700;border:none;background:var(--card);color:var(--muted);padding:3px 12px;cursor:pointer}
+.pmode button+button{border-inline-start:1px solid var(--line-2)}
+.prompt[data-mode=simple] .pmode [data-pm=simple],.prompt[data-mode=deep] .pmode [data-pm=deep]{background:var(--teal);color:#fff}
+.prompt.dual[data-mode=simple] .pv-deep,.prompt.dual[data-mode=deep] .pv-simple{display:none}
+.ps{font-family:var(--fb);white-space:pre-wrap;padding:16px 18px 6px;font-size:19px;line-height:1.65;font-weight:500;unicode-bidi:plaintext}
+.pv-note{font-size:13px;color:var(--muted);padding:0 18px 12px;margin:0}
+.gmode{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.gmode .pmode{margin:0}
+.gmode .pmode button[aria-pressed=true]{background:var(--teal);color:#fff}
+.prompt-head{flex-wrap:wrap}
+@media (max-width:1100px){.gmode>span:first-child{display:none}}
+@media (max-width:640px){.gmode{display:none}}
 .tech summary{cursor:pointer;padding:8px 18px;font-size:14px;font-weight:700;color:var(--violet);list-style:none}
 .tech summary::-webkit-details-marker{display:none}
 .tech summary::before{content:"⚙ "}
@@ -253,6 +266,7 @@ th{background:var(--tint)}
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="תפריט התחנות"><span></span><span></span><span></span></button>
   <a class="brand" href="#top"><img src="assets/practiai-logo-light.png" alt="PractiAI" width="110" height="28"><b>מצ׳אט לסוכן</b></a>
   <nav class="top-links" aria-label="קישורים"><a href="deck.html" target="_blank" rel="noopener">המצגת</a><a href="prep.html">היערכות</a><a href="#ideas">רעיונות</a><a href="#help">תקלות</a><a href="#summary">הסיכום שלי</a></nav>
+  <div class="gmode"><span>פרומפטים</span><span class="pmode" role="group" aria-label="גרסת ברירת המחדל לכל הפרומפטים"><button type="button" data-gm="simple" aria-pressed="true">פשוט</button><button type="button" data-gm="deep" aria-pressed="false">מעמיק</button></span></div>
   <div class="prog" role="status" aria-label="התקדמות"><span>התקדמות</span><div class="prog-bar"><i id="progbar"></i></div><b id="progtxt" class="num">0/11</b></div>
 </div></header>
 
@@ -380,7 +394,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>פותחים את הכלי האחר, ומדביקים שם את הפרומפט.</li><li>עוברים על התשובה ומוחקים כל מה שלא מתאים להעברה: מידע אישי, שמות, פרטים לא מדויקים.</li><li>מעתיקים את מה שנשאר. נדביק אותו בתחנה 2.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p1"><div class="prompt-head"><span class="prompt-title">להדבקה בכלי האחר (ChatGPT, Gemini, Copilot)</span><button class="copy" type="button" data-copy="p1">העתקה</button></div><pre class="pm" dir="rtl">אני מעוניין לבנות סביבת עבודה מקצועית אישית בעוזר בינה מלאכותית נוסף, ואני רוצה להעביר אליו את ההקשר המקצועי הרלוונטי שכבר נצבר אצלך.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p1"><div class="prompt-head"><span class="prompt-title">להדבקה בכלי האחר (ChatGPT, Gemini, Copilot)</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p1">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">כתוב סיכום מקצועי עליי מכל מה שאתה יודע: תפקיד, לקוחות, משימות חוזרות, כלים, תוצרים וסגנון כתיבה. בלי מידע אישי ובלי שמות.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">אני מעוניין לבנות סביבת עבודה מקצועית אישית בעוזר בינה מלאכותית נוסף, ואני רוצה להעביר אליו את ההקשר המקצועי הרלוונטי שכבר נצבר אצלך.
 
 על סמך המידע שאתה יודע עליי מהשיחות שלנו ומהזיכרון שלך, צור מסמך מקצועי מסודר הכולל:
 1. התפקיד שלי ותחומי האחריות שלי.
@@ -397,7 +411,7 @@ th{background:var(--tint)}
 הפרד בין עובדות שאתה יודע בוודאות לבין הערכות או מסקנות.
 אל תכלול מידע אישי שאינו רלוונטי לעבודה, מידע רגיש, שמות של לקוחות, סודות עסקיים או פרטים מזהים.
 אל תמציא מידע שחסר לך.
-כתוב את המסמך באופן מסודר וברור כך שאוכל להעביר אותו לעוזר נוסף.</pre></div>
+כתוב את המסמך באופן מסודר וברור כך שאוכל להעביר אותו לעוזר נוסף.</pre></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>מסמך מסודר בעשרה סעיפים. חלק מהסעיפים יהיו מלאים וחלק ריקים, לפי כמה הכלי מכיר אתכם.</p></div>
@@ -428,14 +442,16 @@ th{background:var(--tint)}
   <div class="callout safety"><b>שימו לב</b> הקבצים נשמרים במחשב שלכם, אבל כשקלוד קורא אותם, התוכן נשלח לעיבוד בשרתים של Anthropic. מכניסים רק מידע שמותר לכם לעבד בכלי.</div>
   <div class="st-cols">
     <div><h3>מה מכינים</h3><ul class=""><li>שיחה חדשה על תיקיית העבודה הריקה, במצב Manual.</li><li>המסמך מתחנה 1, אם הכנתם.</li></ul></div>
-    <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט. מי שהכין מסמך בתחנה 1 מדביק אותו באותה הודעה, מתחת לפרומפט.</li><li>עונים על עד חמש שאלות קצרות.</li><li>קוראים את הסיכום של קלוד, ומתקנים או מאשרים.</li><li>מאשרים את יצירת הקבצים.</li><li>מבקשים להציג את עץ התיקיות, ופותחים את <code>CLAUDE.md</code>.</li></ol></div>
+    <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט. מי שהכין מסמך בתחנה 1 מדביק אותו באותה הודעה, מתחת לפרומפט.</li><li>עונים על עד שלוש שאלות קצרות.</li><li>קוראים את הסיכום של קלוד, ומתקנים או מאשרים.</li><li>מאשרים את יצירת הקבצים.</li><li>מבקשים להציג את עץ התיקיות, ופותחים את <code>CLAUDE.md</code>.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p2"><div class="prompt-head"><span class="prompt-title">בונים את המוח השני</span><button class="copy" type="button" data-copy="p2">העתקה</button></div><pre class="pm" dir="rtl">אני רוצה לבנות איתך בסיס ידע מקצועי אישי שישמש אותך גם בשיחות עתידיות.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p2"><div class="prompt-head"><span class="prompt-title">בונים את המוח השני</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p2">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">בנה בתיקייה הזו בסיס ידע מקצועי עליי, שתשתמש בו בכל שיחה.
+אם הדבקתי סיכום מכלי אחר, התחל ממנו.
+שאל אותי עד 3 שאלות קצרות, הצג סיכום לאישור, ושמור הכול בקובץ CLAUDE.md.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">אני רוצה לבנות איתך בסיס ידע מקצועי אישי שישמש אותך גם בשיחות עתידיות.
 המטרה היא שתכיר את התפקיד שלי, תחומי האחריות שלי, המשימות שחוזרות בעבודה שלי, סגנון העבודה והכתיבה שלי והגבולות שעליך לכבד.
 
 אם צירפתי מידע מקצועי ממערכת אחרת, השתמש בו כנקודת פתיחה.
-ערוך איתי ראיון קצר של עד חמש שאלות, שאלה אחת בכל פעם, כדי להשלים את המידע החשוב ביותר.
+ערוך איתי ראיון קצר של עד שלוש שאלות, שאלה אחת בכל פעם, רק על מה שחשוב וחסר. אם אפשר להתקדם בהנחה סבירה, סמן אותה ואל תשאל.
 התאם את השאלות למידע שכבר קיבלת ואל תשאל שוב על דברים שכבר ידועים.
 
 בסיום הצג לי את מה שהבנת עליי לאישור.
@@ -455,11 +471,11 @@ th{background:var(--tint)}
 @./עליי/גבולות.md
 - כללי העבודה ב־CLAUDE.md: לפנות אליי כפי שביקשתי; לא להמציא מידע, ולשאול כשחסר מידע מהותי; לסמן הנחות כהנחות; להציג תוכנית לפני שינויים משמעותיים; לא לשנות את חומרי-עבודה; לשמור תוצרים בתיקייה תוצרים בלי לדרוס קבצים; לבחור פורמט לפי השימוש (מסמך לשליחה: Word או PDF; טבלה: Excel; מצגת: PowerPoint; טיוטה פנימית או ידע: Markdown); לעדכן את בסיס הידע רק אחרי שאאשר.
 - בכל קובץ בתיקייה עליי חלק את התוכן לכותרות: עובדות מאושרות, העדפות, החלטות זמניות, דורש השלמה.
-- בסוף ודא שכל שורה שמתחילה ב־@ מצביעה על קובץ קיים, והצג את עץ התיקיות.</pre></details></div>
+- בסוף ודא שכל שורה שמתחילה ב־@ מצביעה על קובץ קיים, והצג את עץ התיקיות.</pre></details></div></div>
   
   <div class="st-cols">
-    <div><h3>מה צפוי לקרות</h3><p>עד חמש שאלות, סיכום שמפריד בין עובדות להנחות, ובקשת אישור. אחר כך קלוד יוצר כמה קבצים ומציג עץ תיקיות.</p></div>
-    <div><h3>איך יודעים שהצלחנו</h3><ul class="checks"><li>בתיקייה יש <code>CLAUDE.md</code>, תיקייה <code>עליי</code>, <code>חומרי-עבודה</code> ו<code>תוצרים</code>.</li><li>בקבצים בתיקייה <code>עליי</code> אתם מזהים את עצמכם, ואין בהם פרטים שלא אישרתם.</li><li>בתחילת <code>CLAUDE.md</code> יש שלוש שורות שמתחילות ב־<code>@./</code>.</li></ul></div>
+    <div><h3>מה צפוי לקרות</h3><p>עד שלוש שאלות, סיכום שמפריד בין עובדות להנחות, ובקשת אישור. אחר כך קלוד יוצר כמה קבצים ומציג עץ תיקיות.</p></div>
+    <div><h3>איך יודעים שהצלחנו</h3><ul class="checks"><li>בתיקייה יש <code>CLAUDE.md</code>. בגרסה המעמיקה יש גם את התיקיות <code>עליי</code>, <code>חומרי-עבודה</code> ו<code>תוצרים</code>.</li><li>אתם מזהים את עצמכם בבסיס הידע, ואין בו פרטים שלא אישרתם.</li><li>בגרסה המעמיקה: בתחילת <code>CLAUDE.md</code> יש שלוש שורות שמתחילות ב־<code>@./</code>.</li></ul></div>
   </div>
   <h3>רשימת השלמה</h3>
   <ul class="todo"><li><label><input type="checkbox" data-check="st-2-0"><span>עניתי על השאלות</span></label></li><li><label><input type="checkbox" data-check="st-2-1"><span>אישרתי או תיקנתי את הסיכום</span></label></li><li><label><input type="checkbox" data-check="st-2-2"><span>נוצרו הקבצים</span></label></li><li><label><input type="checkbox" data-check="st-2-3"><span>פתחתי את CLAUDE.md</span></label></li></ul>
@@ -489,17 +505,17 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>בשיחה החדשה מדביקים את פרומפט הבדיקה.</li><li>בודקים שקלוד מכיר אתכם, ומאילו קבצים הגיע הידע.</li><li>משלימים את מה שחסר בבסיס הידע, ובודקים שהעדכון נשמר בקובץ.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p3"><div class="prompt-head"><span class="prompt-title">בדיקה בשיחה חדשה</span><button class="copy" type="button" data-copy="p3">העתקה</button></div><pre class="pm" dir="rtl">מה אתה יודע על העבודה שלי, ואיך תוכל לעזור לי?
+  <h3>הפרומפט</h3><div class="prompt dual" id="p3"><div class="prompt-head"><span class="prompt-title">בדיקה בשיחה חדשה</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p3">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">מה אתה יודע עליי, ומאיזה קובץ?</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">מה אתה יודע על העבודה שלי, ואיך תוכל לעזור לי?
 התבסס על ההנחיות ועל בסיס הידע המקצועי שנמצא בתיקיית העבודה.
 הצג בקצרה אילו מקורות ידע שימשו אותך.
-הפרד בין מידע שאתה יודע לבין מידע שאתה עדיין צריך לברר.</pre></div><div class="prompt" id="p4"><div class="prompt-head"><span class="prompt-title">משלימים את בסיס הידע</span><button class="copy" type="button" data-copy="p4">העתקה</button></div><pre class="pm" dir="rtl">על סמך מה שאתה יודע עליי, מה חסר בבסיס הידע כדי שתוכל לעזור לי טוב יותר בעבודה?
-שאל אותי עד שלוש שאלות, שאלה אחת בכל פעם, על הדברים החשובים ביותר שחסרים.
+הפרד בין מידע שאתה יודע לבין מידע שאתה עדיין צריך לברר.</pre></div></div><div class="prompt dual" id="p4"><div class="prompt-head"><span class="prompt-title">משלימים את בסיס הידע</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p4">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">מה חסר לך כדי לעזור לי טוב יותר? הצע תוספות לבסיס הידע, ועדכן אחרי אישור.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">על סמך מה שאתה יודע עליי, מה חסר בבסיס הידע כדי שתוכל לעזור לי טוב יותר בעבודה?
+שאל אותי עד שתי שאלות, שאלה אחת בכל פעם, על הדברים החשובים ביותר שחסרים.
 אם יש פרט שחשוב לי שתזכור, אוסיף אותו בתשובות.
 
-לפני כל שינוי בקבצים, הצג לי מה אתה מתכוון לשנות ואיפה. עדכן רק אחרי אישורי.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: עדכן את הקובץ המתאים בתיקייה עליי, תחת הכותרת המתאימה (עובדות מאושרות, העדפות, החלטות זמניות או דורש השלמה). אחרי השינוי הצג את השורות שנוספו ואת שם הקובץ.</pre></details></div>
+לפני כל שינוי בקבצים, הצג לי מה אתה מתכוון לשנות ואיפה. עדכן רק אחרי אישורי.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: עדכן את הקובץ המתאים בבסיס הידע (CLAUDE.md, או הקובץ המתאים בתיקייה עליי אם קיימת), תחת הכותרת המתאימה (עובדות מאושרות, העדפות, החלטות זמניות או דורש השלמה). אחרי השינוי הצג את השורות שנוספו ואת שם הקובץ.</pre></details></div></div>
   
   <div class="st-cols">
-    <div><h3>מה צפוי לקרות</h3><p>בשיחה החדשה קלוד יכיר אתכם בלי שתסבירו, ויציין את הקבצים שמהם לקח את המידע. אחר כך הוא ישאל עד שלוש שאלות ויציע עדכונים לקבצים.</p></div>
+    <div><h3>מה צפוי לקרות</h3><p>בשיחה החדשה קלוד יכיר אתכם בלי שתסבירו, ויציין את הקבצים שמהם לקח את המידע. אחר כך הוא ישאל עד שתי שאלות ויציע עדכונים לקבצים.</p></div>
     <div><h3>איך יודעים שהצלחנו</h3><ul class="checks"><li>קלוד מכיר אתכם בשיחה חדשה, בלי שהסברתם דבר.</li><li>קלוד ציין מאילו קבצים לקח את המידע.</li><li>המידע החדש מופיע בקובץ בתיקייה <code>עליי</code>.</li></ul></div>
   </div>
   <h3>רשימת השלמה</h3>
@@ -530,7 +546,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט.</li><li>בודקים את המשימה שבחרתם בכלי ההתאמה שמתחת.</li><li>בוחרים משימה אחת. ההחלטה שלכם, לא של קלוד.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p5"><div class="prompt-head"><span class="prompt-title">מיפוי הזדמנויות</span><button class="copy" type="button" data-copy="p5">העתקה</button></div><pre class="pm" dir="rtl">על סמך מה שאתה יודע עליי ועל העבודה שלי, עזור לי לזהות משימות שכדאי לי להעביר לבינה מלאכותית.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p5"><div class="prompt-head"><span class="prompt-title">מיפוי הזדמנויות</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p5">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">הצע 3 משימות מהעבודה שלי שכדאי להעביר אליך, והמלץ על אחת להתחלה.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">על סמך מה שאתה יודע עליי ועל העבודה שלי, עזור לי לזהות משימות שכדאי לי להעביר לבינה מלאכותית.
 הצע חמש משימות מקצועיות שחוזרות אצלי, ודרג אותן לפי החיסכון הפוטנציאלי בזמן, קלות היישום ורמת הסיכון.
 
 לכל משימה הסבר:
@@ -543,7 +559,7 @@ th{background:var(--tint)}
 
 המלץ על משימה אחת שמתאימה להתנסות ראשונה ושאפשר לבצע ללא צורך בחיבורים חיצוניים.
 אל תבנה עדיין דבר.
-עזור לי לבחור את המשימה שבה ארצה להתמקד בהמשך הסדנה.</pre></div>
+עזור לי לבחור את המשימה שבה ארצה להתמקד בהמשך הסדנה.</pre></div></div>
   
 <div class="fit" id="fit">
   <div class="fit-head"><b>כלי עזר: האם המשימה מתאימה להתחלה?</b><span>סמנו לכל קריטריון, וקבלו כיוון לחשיבה.</span></div>
@@ -591,10 +607,10 @@ th{background:var(--tint)}
   
   <div class="st-cols">
     <div><h3>מה מכינים</h3><ul class=""><li>המשימה שבחרתם בתחנה 4.</li><li>לא חובה: דוגמה לתוצר טוב, בתיקייה <code>חומרי-עבודה</code>.</li></ul></div>
-    <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט.</li><li>עונים על עד שלוש שאלות.</li><li>קוראים את שיטת העבודה שקלוד מציג, ומתקנים או מאשרים.</li><li>אחרי שהסקיל נוצר, מקלידים <code>/</code> בתיבת הכתיבה ומוודאים שהוא ברשימה.</li></ol></div>
+    <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט.</li><li>עונים על שאלה או שתיים, אם קלוד צריך.</li><li>קוראים את שיטת העבודה שקלוד מציג, ומתקנים או מאשרים.</li><li>אחרי שהסקיל נוצר, מקלידים <code>/</code> בתיבת הכתיבה ומוודאים שהוא ברשימה.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p6"><div class="prompt-head"><span class="prompt-title">בונים את הסקיל</span><button class="copy" type="button" data-copy="p6">העתקה</button></div><pre class="pm" dir="rtl">אני רוצה ללמד אותך כיצד לבצע משימה מקצועית שחוזרת אצלי: המשימה שבחרנו בשלב הקודם.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p6"><div class="prompt-head"><span class="prompt-title">בונים את הסקיל</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p6">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">הפוך את המשימה שבחרתי לסקיל: כתוב את שיטת העבודה שלי, הצג לאישור, ושמור כסקיל של קלוד קוד.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">אני רוצה ללמד אותך כיצד לבצע משימה מקצועית שחוזרת אצלי: המשימה שבחרנו בשלב הקודם.
 
 לפני שתיצור סקיל, עזור לי להגדיר את שיטת העבודה שלי.
 אנחנו צריכים להבין:
@@ -604,7 +620,7 @@ th{background:var(--tint)}
 4. אילו כללים וגבולות חשוב לכבד.
 5. מהן הטעויות שחשוב להימנע מהן.
 
-שאל אותי עד שלוש שאלות ממוקדות, בהתבסס על מה שאתה כבר יודע עליי.
+שאל אותי עד שתי שאלות ממוקדות, רק על מה שאי אפשר להסיק ממה שאתה כבר יודע עליי. את השאר השלם בהנחות מסומנות.
 אם יש לי דוגמה לתוצר איכותי, בקש ממני לצרף אותה, בתנאי שאין בה מידע רגיש או בלתי מאושר.
 אם חסר מידע מהותי, אל תמציא אותו.
 
@@ -616,9 +632,9 @@ th{background:var(--tint)}
 - בראש הקובץ שדות name ו־description. name זהה לשם התיקייה. description בעברית: מה הסקיל עושה ומתי להשתמש בו, כך שתזהה מתי להפעיל אותו.
 - בגוף הסקיל: מטרה, מידע נדרש לפני שמתחילים, שלבים, מבנה התוצר, פורמט התוצר לפי השימוש בפועל (מסמך לשליחה: Word או PDF; טבלה: Excel; מצגת: PowerPoint; טיוטה פנימית: Markdown), כללי איכות, ומה אסור.
 - תבנית או דוגמה נשמרות כקבצים בתוך תיקיית הסקיל, ו־SKILL.md מפנה אליהן.
-- הסקיל יפנה לסגנון הכתיבה שבתיקייה עליי, ולא יעתיק אותו.
+- הסקיל יפנה לסגנון הכתיבה שבבסיס הידע, ולא יעתיק אותו.
 - שמור את SKILL.md קצר וממוקד, עד כ־150 שורות.
-- בסוף ודא שהקובץ נשמר במקום הנכון.</pre></details></div>
+- בסוף ודא שהקובץ נשמר במקום הנכון.</pre></details></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>שאלות ממוקדות, ואחריהן שיטת עבודה בשלבים לאישור. אחרי האישור נוצרת התיקייה <code>.claude/skills</code> עם הסקיל.</p></div>
@@ -652,12 +668,12 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מפעילים את הסקיל על משימה אמיתית מהעבודה שלכם.</li><li>פותחים את התוצר ובודקים אותו מול מה שאתם מצפים.</li><li>כותבים משוב, ומבקשים לעדכן את הסקיל.</li><li>מפעילים שוב ומשווים.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p7"><div class="prompt-head"><span class="prompt-title">הפעלה ראשונה</span><button class="copy" type="button" data-copy="p7">העתקה</button></div><pre class="pm" dir="rtl">הפעל את הסקיל שיצרנו על משימה אמיתית שלי: [תארו משימה אמיתית מהשבוע, או ציינו קובץ שהוספתם לתיקייה חומרי-עבודה].
+  <h3>הפרומפט</h3><div class="prompt dual" id="p7"><div class="prompt-head"><span class="prompt-title">הפעלה ראשונה</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p7">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">הפעל את הסקיל על: [משימה אמיתית שלי]</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">הפעל את הסקיל שיצרנו על משימה אמיתית שלי: [תארו משימה אמיתית מהשבוע, או ציינו קובץ שהוספתם לתיקייה חומרי-עבודה].
 אם חסר מידע הנדרש לביצוע המשימה, שאל אותי. אל תמציא פרטים.
-שמור את התוצר במיקום המתאים והצג לי כיצד הוא עומד בשיטת העבודה שהגדרנו.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: בתחילת התשובה ציין את שם הסקיל שהפעלת. שמור את התוצר בתיקייה תוצרים, בפורמט שהסקיל קובע. אם חסר בסביבה כלי ליצירת הפורמט, אמור זאת במשפט אחד ובקש אישור להתקין, או הצע פורמט חלופי.</pre></details></div><div class="prompt" id="p8"><div class="prompt-head"><span class="prompt-title">משוב ועדכון הסקיל</span><button class="copy" type="button" data-copy="p8">העתקה</button></div><pre class="pm" dir="rtl">בחנתי את התוצר. אלה הדברים שאני רוצה לשפר: [כתבו כאן את המשוב שלכם].
+שמור את התוצר במיקום המתאים והצג לי כיצד הוא עומד בשיטת העבודה שהגדרנו.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: בתחילת התשובה ציין את שם הסקיל שהפעלת. שמור את התוצר בתיקייה תוצרים, בפורמט שהסקיל קובע. אם חסר בסביבה כלי ליצירת הפורמט, אמור זאת במשפט אחד ובקש אישור להתקין, או הצע פורמט חלופי.</pre></details></div></div><div class="prompt dual" id="p8"><div class="prompt-head"><span class="prompt-title">משוב ועדכון הסקיל</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p8">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">עדכן את הסקיל כך ש[מה לשפר], והפעל אותו שוב.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">בחנתי את התוצר. אלה הדברים שאני רוצה לשפר: [כתבו כאן את המשוב שלכם].
 עדכן את הסקיל כך שהשיפורים האלה יבואו לידי ביטוי גם במשימות עתידיות.
 לפני השינוי, הצג לי בקצרה מה אתה מתכוון לעדכן.
-לאחר אישורי, בצע את השינוי והפעל את הסקיל פעם נוספת לצורך בדיקה.</pre></div>
+לאחר אישורי, בצע את השינוי והפעל את הסקיל פעם נוספת לצורך בדיקה.</pre></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>תוצר ראשון בתיקייה <code>תוצרים</code>. אחרי המשוב: הצעת שינוי לסקיל, עדכון, ותוצר שני שמשקף את השינוי.</p></div>
@@ -691,7 +707,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט.</li><li>קוראים את ההסבר של קלוד: האם סוכן משנה באמת מוסיף ערך כאן.</li><li>מאשרים את הגדרת הסוכן.</li><li>מקלידים <code>@</code> בתיבת הכתיבה, ובודקים שהסוכן מופיע.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p9"><div class="prompt-head"><span class="prompt-title">בונים את הסוכן</span><button class="copy" type="button" data-copy="p9">העתקה</button></div><pre class="pm" dir="rtl">אני רוצה לבחון יצירה של סוכן משנה מקצועי ייעודי שיסייע לי בעבודה.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p9"><div class="prompt-head"><span class="prompt-title">בונים את הסוכן</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p9">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">צור סוכן משנה בשם [שם] שמשתמש בסקיל שלנו, עם הכלים שהתפקיד צריך בלבד. הצג לאישור.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">אני רוצה לבחון יצירה של סוכן משנה מקצועי ייעודי שיסייע לי בעבודה.
 המשימה המרכזית שבה אני מתמקד היא המשימה שעבורה בנינו את הסקיל.
 
 לפני שתיצור את הסוכן, הסבר לי האם במקרה הזה יש ערך בהגדרת סוכן משנה נפרד, או שהסקיל והסוכן הראשי מספיקים לצורך המקצועי שלי.
@@ -708,7 +724,7 @@ th{background:var(--tint)}
 - סוגי התוצרים.
 - תנאים שבהם עליו לעצור או לבקש אישור.
 
-השתמש בידע המקצועי שכבר קיים במוח השני ובסקיל שבנינו, ככל שהם רלוונטיים.
+השתמש בידע המקצועי שכבר קיים במוח השני ובסקיל שבנינו, ככל שהם רלוונטיים. השלם בעצמך את מה שאפשר וסמן הנחות. אל תשאל שאלות לפני שתציג את ההגדרה.
 תן לסוכן רק את ההרשאות והכלים הדרושים לביצוע תפקידו.
 אין להגדיר לו פעולות חיצוניות משמעותיות, כגון שליחת הודעות, פרסום תוכן או שינוי מידע רגיש, ללא מנגנון אישור מתאים.
 
@@ -722,7 +738,7 @@ th{background:var(--tint)}
   tools: רק הכלים הדרושים. לסוכן שקורא ומדווח: Read, Glob, Grep, ו־Write אם הוא שומר דוח. אם הוא צריך ליצור קובצי Word או PowerPoint, הוא עשוי להזדקק גם ל־Bash. הסבר לי מה המשמעות, ובקש אישור לפני שתוסיף אותו.
   skills: רשימה עם שם הסקיל שבנינו, כדי שייטען לסוכן מראש.
 - גוף הקובץ הוא ההנחיות של הסוכן: תפקיד, קלט, שלבים, גבולות, תוצרים, ומתי לעצור ולבקש אישור.
-- אחרי היצירה ודא שהתחביר של ראש הקובץ תקין ושהקובץ במקום הנכון.</pre></details></div>
+- אחרי היצירה ודא שהתחביר של ראש הקובץ תקין ושהקובץ במקום הנכון.</pre></details></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>הסבר קצר אם סוכן משנה מוסיף ערך, הצעת הגדרה לאישור, ואחר כך קובץ חדש בתיקייה <code>.claude/agents</code>.</p></div>
@@ -756,7 +772,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מפעילים את הסוכן במפורש: מקלידים <code>@</code> ובוחרים אותו, או כותבים "השתמש בסוכן …".</li><li>בזמן העבודה מחפשים בשיחה את הסימון שסוכן משנה רץ.</li><li>פותחים את התוצר ובודקים אותו.</li><li>מבקשים הצעות לשיפור ההגדרה.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p10"><div class="prompt-head"><span class="prompt-title">בדיקת הסוכן</span><button class="copy" type="button" data-copy="p10">העתקה</button></div><pre class="pm" dir="rtl">הפעל את סוכן המשנה שיצרנו על משימה אמיתית שלי: [תארו משימה אמיתית מהעבודה, או ציינו קובץ בתיקייה חומרי-עבודה].
+  <h3>הפרומפט</h3><div class="prompt dual" id="p10"><div class="prompt-head"><span class="prompt-title">בדיקת הסוכן</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p10">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">@[שם הסוכן] בצע: [משימה אמיתית שלי]</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">הפעל את סוכן המשנה שיצרנו על משימה אמיתית שלי: [תארו משימה אמיתית מהעבודה, או ציינו קובץ בתיקייה חומרי-עבודה].
 ודא שאתה מפעיל את סוכן המשנה עצמו ולא רק מדמה את דרך העבודה שלו.
 השתמש במידע ובסקילים שהוגדרו עבורו.
 שמור את התוצר במקום המתאים.
@@ -767,7 +783,7 @@ th{background:var(--tint)}
 - באילו מקורות מידע וכלים הוא השתמש.
 - מהו התוצר שנוצר.
 - מה עליי לבדוק לפני שאשתמש בתוצר.
-- האם יש דברים שכדאי לשפר בהגדרת הסוכן.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: הפעל את הסוכן דרך מנגנון סוכני המשנה של קלוד קוד, לפי השם שלו. אם הוא לא זמין, אל תבצע את המשימה בעצמך במקומו. עצור, ודווח מה בדקת: מיקום הקובץ, תקינות ראש הקובץ וההרשאות.</pre></details></div>
+- האם יש דברים שכדאי לשפר בהגדרת הסוכן.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: הפעל את הסוכן דרך מנגנון סוכני המשנה של קלוד קוד, לפי השם שלו. אם הוא לא זמין, אל תבצע את המשימה בעצמך במקומו. עצור, ודווח מה בדקת: מיקום הקובץ, תקינות ראש הקובץ וההרשאות.</pre></details></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>בשיחה מופיע סימון שסוכן משנה רץ, עם השם שלו. בסוף מתקבל דוח קצר ותוצר בתיקייה <code>תוצרים</code>.</p></div>
@@ -801,7 +817,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט וקוראים אם קלוד ממליץ על תזמון.</li><li>אם כן, מאשרים את ההגדרות.</li><li>בסרגל הצד פותחים <b>Scheduled</b> ומוצאים את השגרה.</li><li>מריצים אותה פעם אחת עם <b>Run now</b>, ובודקים את התוצאה.</li><li>מתרגלים השהיה: מתג הסטטוס בעמוד השגרה.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p11"><div class="prompt-head"><span class="prompt-title">שגרת העבודה</span><button class="copy" type="button" data-copy="p11">העתקה</button></div><pre class="pm" dir="rtl">בחן את המשימות שהסוכן או הסקיל שבנינו יודעים לבצע והצע משימה אחת שיש ערך אמיתי בביצוע שלה באופן חוזר.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p11"><div class="prompt-head"><span class="prompt-title">שגרת העבודה</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p11">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">האם כדאי להפעיל את הסוכן באופן קבוע? אם כן, צור שגרה מתוזמנת והרץ אותה פעם אחת.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">בחן את המשימות שהסוכן או הסקיל שבנינו יודעים לבצע והצע משימה אחת שיש ערך אמיתי בביצוע שלה באופן חוזר.
 הסבר מדוע יש ערך בתזמון המשימה, או מדוע עדיף להשאיר אותה להפעלה ידנית.
 
 אם תזמון מתאים, הגדר:
@@ -826,7 +842,7 @@ th{background:var(--tint)}
 - תדירויות זמינות: כל שעה, יומי, ימי חול, שבועי, ידני, או תזמון מותאם שאינו תכוף יותר מפעם בשעה.
 - למשימה יש מצב הרשאות משלה. הצע מצב שמבקש אישור לפני שינויים, והסבר לי מה המשמעות כשאני לא ליד המחשב.
 - הסבר לי שמשימה מקומית רצה רק כשהאפליקציה פתוחה והמחשב ער. הרצה שהוחמצה בזמן שינה מדולגת, ויש הרצת השלמה אחת בפתיחה.
-- ההנחיה של המשימה תכלול: מה לעשות, על איזה מידע, איפה לשמור, ומה לעשות אם אין מידע חדש (לדווח ולעצור).</pre></details></div>
+- ההנחיה של המשימה תכלול: מה לעשות, על איזה מידע, איפה לשמור, ומה לעשות אם אין מידע חדש (לדווח ולעצור).</pre></details></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>הסבר אם תזמון מוסיף ערך. אם כן: הגדרות לאישור, משימה חדשה תחת Scheduled, והרצת ניסיון.</p></div>
@@ -860,7 +876,7 @@ th{background:var(--tint)}
     <div><h3>מה עושים</h3><ol class="steps"><li>מדביקים את הפרומפט.</li><li>בוחרים פעולה אחת שתעשו כבר מחר.</li><li>עוברים על <a href="#summary">דף הסיכום האישי</a>.</li></ol></div>
   </div>
   
-  <h3>הפרומפט</h3><div class="prompt" id="p12"><div class="prompt-head"><span class="prompt-title">התוכנית לשבוע הקרוב</span><button class="copy" type="button" data-copy="p12">העתקה</button></div><pre class="pm" dir="rtl">על סמך מה שלמדנו ובנינו היום, עזור לי להגדיר תוכנית עבודה אישית לשבעת הימים הקרובים.
+  <h3>הפרומפט</h3><div class="prompt dual" id="p12"><div class="prompt-head"><span class="prompt-title">התוכנית לשבוע הקרוב</span><span class="pmode" role="group" aria-label="גרסת הפרומפט"><button type="button" data-pm="simple">פשוט</button><button type="button" data-pm="deep">מעמיק</button></span><button class="copy" type="button" data-copy="p12">העתקה</button></div><div class="pv-simple"><pre class="ps" dir="rtl">הצע לי 3 צעדים לשבוע הקרוב, כדי להמשיך לעבוד עם מה שבנינו היום.</pre><p class="pv-note">קצר להקלדה, כמו בשקף. קלוד ישלים את השאר.</p></div><div class="pv-deep"><pre class="pm" dir="rtl">על סמך מה שלמדנו ובנינו היום, עזור לי להגדיר תוכנית עבודה אישית לשבעת הימים הקרובים.
 אני רוצה להמשיך להשתמש במוח השני, בסקיל ובסוכן שיצרנו, ולא להשאיר אותם כתרגיל חד־פעמי.
 
 הצע עד חמש פעולות מעשיות שיעזרו לי:
@@ -871,7 +887,7 @@ th{background:var(--tint)}
 - לזהות הזדמנות מקצועית נוספת.
 
 התאם את ההמלצות לתפקיד שלי, לעבודה שלי ולרמת הניסיון שלי.
-אל תציע לי להקים מערכות מורכבות בשלב הזה. התמקד בפעולות שאוכל לבצע בעצמי.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: שמור את התוכנית כקובץ בתיקייה תוצרים, בשם תוכנית-שבוע-ראשון, בפורמט שנוח לי לפתוח ולסמן (Word או Markdown).</pre></details></div>
+אל תציע לי להקים מערכות מורכבות בשלב הזה. התמקד בפעולות שאוכל לבצע בעצמי.</pre><details class="tech"><summary>ההנחיות הטכניות שקלוד מקבל <small>(מועתקות יחד עם הפרומפט)</small></summary><pre class="pt" dir="rtl">הנחיה טכנית: שמור את התוכנית כקובץ בתיקייה תוצרים, בשם תוכנית-שבוע-ראשון, בפורמט שנוח לי לפתוח ולסמן (Word או Markdown).</pre></details></div></div>
   
   <div class="st-cols">
     <div><h3>מה צפוי לקרות</h3><p>עד חמש פעולות קצרות, מותאמות לכם, וקובץ תוכנית בתיקייה <code>תוצרים</code>.</p></div>
@@ -891,7 +907,7 @@ th{background:var(--tint)}
       <span class="eyebrow">למתקדמים</span>
       <h2>הרחבות: למי שסיים, ולשבוע שאחרי</h2>
       <p>לא חלק מהמסלול המרכזי. כל הרחבה עומדת בפני עצמה, ובונה על מה שכבר יצרתם.</p>
-      <details class="acc"><summary><span class="badge k-adv">הרחבה</span> מעשירים את המוח בדוגמאות ובתבניות</summary><div class="acc-body"><p>הוסיפו לתיקייה דוגמאות לתוצרים טובים ותבניות, ובקשו מקלוד לעדכן את קובצי הסגנון והפרופיל לפיהן.</p><div class="prompt" id="p13"><div class="prompt-head"><span class="prompt-title">מעשירים את המוח בדוגמאות ובתבניות</span><button class="copy" type="button" data-copy="p13">העתקה</button></div><pre class="pm" dir="rtl">הוספתי לתיקייה חומרי-עבודה דוגמאות לתוצרים טובים שלי. קרא אותן, והצע עדכונים לקבצים בתיקייה עליי שישקפו את מה שחוזר בהן. הצג את השינויים לאישור לפני שאתה מבצע.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> מארגנים ידע לפי נושאים</summary><div class="acc-body"><p>כשהמוח גדל, מחלקים ידע לתיקיות נושא. קובץ CLAUDE.md בתוך תת־תיקייה נטען רק כשקלוד עובד בה, וכך ההקשר נשאר ממוקד.</p><div class="prompt" id="p14"><div class="prompt-head"><span class="prompt-title">מארגנים ידע לפי נושאים</span><button class="copy" type="button" data-copy="p14">העתקה</button></div><pre class="pm" dir="rtl">הצע מבנה תיקיות לפי נושאים לבסיס הידע שלי, כך שכל נושא יהיה בתיקייה משלו. לכל תיקייה הצע קובץ CLAUDE.md קצר עם ההקשר של הנושא. הצג את התוכנית לאישור לפני שתעביר קבצים.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סקיל רב־שלבי עם בקרת איכות</summary><div class="acc-body"><p>מוסיפים לסקיל שלב בדיקה מסודר לפני מסירה, ותבנית קבועה בתוך תיקיית הסקיל.</p><div class="prompt" id="p15"><div class="prompt-head"><span class="prompt-title">סקיל רב־שלבי עם בקרת איכות</span><button class="copy" type="button" data-copy="p15">העתקה</button></div><pre class="pm" dir="rtl">שדרג את הסקיל שלנו: הוסף שלב בקרת איכות עם רשימת בדיקה, ותבנית קבועה כקובץ בתוך תיקיית הסקיל. הצג את השינויים לאישור.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סוכן עם כמה סקילים</summary><div class="acc-body"><p>סוכן אחד שמשתמש בכמה שיטות עבודה, רק כשהן שייכות לאותו תפקיד.</p><div class="prompt" id="p16"><div class="prompt-head"><span class="prompt-title">סוכן עם כמה סקילים</span><button class="copy" type="button" data-copy="p16">העתקה</button></div><pre class="pm" dir="rtl">האם יש סקיל נוסף שכדאי שהסוכן שלנו ישתמש בו? אם כן, הסבר למה, והצע עדכון להגדרת הסוכן לאישור.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> כוונון כלים והרשאות</summary><div class="acc-body"><p>עוברים על הכלים של כל סוכן ומצמצמים למינימום הנדרש.</p><div class="prompt" id="p17"><div class="prompt-head"><span class="prompt-title">כוונון כלים והרשאות</span><button class="copy" type="button" data-copy="p17">העתקה</button></div><pre class="pm" dir="rtl">עבור על כל סוכני המשנה בתיקייה, ולכל אחד הצג אילו כלים יש לו, מה כל כלי מאפשר, ומה אפשר להוריד בלי לפגוע בתפקיד. אל תשנה בלי אישור.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> חיבורים מאושרים</summary><div class="acc-body"><p>מוסיפים חיבור לשירות (Drive, מייל, יומן) מתפריט ה־+ שליד תיבת הכתיבה, רק אחרי אישור ארגוני. מתחילים בקריאה בלבד.</p><div class="prompt" id="p18"><div class="prompt-head"><span class="prompt-title">חיבורים מאושרים</span><button class="copy" type="button" data-copy="p18">העתקה</button></div><pre class="pm" dir="rtl">אילו חיבורים פעילים אצלי עכשיו? לכל חיבור הסבר במשפט מה הוא מאפשר. אחר כך הצע איזה חיבור אחד היה משפר את הסקיל או הסוכן שבנינו, מה הסוכן יקרא דרכו, ומה יישאר באישורי. אל תבצע פעולות בשירותים.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סוכן שבודק סוכן</summary><div class="acc-body"><p>סוכן בקרת איכות שקורא תוצרים של סוכן אחר ומדווח, בלי לשנות.</p><div class="prompt" id="p19"><div class="prompt-head"><span class="prompt-title">סוכן שבודק סוכן</span><button class="copy" type="button" data-copy="p19">העתקה</button></div><pre class="pm" dir="rtl">צור סוכן משנה לבקרת איכות שבודק את התוצרים של הסוכן הראשון מול שיטת העבודה בסקיל. הכלים שלו: קריאה, ושמירת דוח בלבד. הצג הגדרה לאישור.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> שגרה שמזינה את המוח</summary><div class="acc-body"><p>שגרה שבועית שמציעה לקחים לעדכון בסיס הידע מתוך העבודה של השבוע.</p><div class="prompt" id="p20"><div class="prompt-head"><span class="prompt-title">שגרה שמזינה את המוח</span><button class="copy" type="button" data-copy="p20">העתקה</button></div><pre class="pm" dir="rtl">הגדר שגרה שבועית: לעבור על התוצרים מהשבוע האחרון, ולהציע עד שלושה עדכונים לבסיס הידע. לא לעדכן בלי אישור. הצג הגדרות לאישור.</pre></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> בונוס: כלי מקצועי אישי קטן</summary><div class="acc-body"><p>עמוד אינטראקטיבי שעובד במחשב, כמו לוח משימות או מחשבון. לא חלק מהמסלול, ולא קורס תכנות.</p><div class="prompt" id="p21"><div class="prompt-head"><span class="prompt-title">בונוס: כלי מקצועי אישי קטן</span><button class="copy" type="button" data-copy="p21">העתקה</button></div><pre class="pm" dir="rtl">אני רוצה כלי קטן שיעזור לי בעבודה: [תיאור]. הצע אפיון של עד שלוש פונקציות, כעמוד מקומי בעברית, בלי שרת ובלי חשבון משתמש. אחרי האישור בנה אותו בתיקייה תוצרים, ובדוק שהוא עובד.</pre></div></div></details>
+      <details class="acc"><summary><span class="badge k-adv">הרחבה</span> מעשירים את המוח בדוגמאות ובתבניות</summary><div class="acc-body"><p>הוסיפו לתיקייה דוגמאות לתוצרים טובים ותבניות, ובקשו מקלוד לעדכן את קובצי הסגנון והפרופיל לפיהן.</p><div class="prompt" id="p13"><div class="prompt-head"><span class="prompt-title">מעשירים את המוח בדוגמאות ובתבניות</span><button class="copy" type="button" data-copy="p13">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">הוספתי לתיקייה חומרי-עבודה דוגמאות לתוצרים טובים שלי. קרא אותן, והצע עדכונים לקבצים בתיקייה עליי שישקפו את מה שחוזר בהן. הצג את השינויים לאישור לפני שאתה מבצע.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> מארגנים ידע לפי נושאים</summary><div class="acc-body"><p>כשהמוח גדל, מחלקים ידע לתיקיות נושא. קובץ CLAUDE.md בתוך תת־תיקייה נטען רק כשקלוד עובד בה, וכך ההקשר נשאר ממוקד.</p><div class="prompt" id="p14"><div class="prompt-head"><span class="prompt-title">מארגנים ידע לפי נושאים</span><button class="copy" type="button" data-copy="p14">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">הצע מבנה תיקיות לפי נושאים לבסיס הידע שלי, כך שכל נושא יהיה בתיקייה משלו. לכל תיקייה הצע קובץ CLAUDE.md קצר עם ההקשר של הנושא. הצג את התוכנית לאישור לפני שתעביר קבצים.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סקיל רב־שלבי עם בקרת איכות</summary><div class="acc-body"><p>מוסיפים לסקיל שלב בדיקה מסודר לפני מסירה, ותבנית קבועה בתוך תיקיית הסקיל.</p><div class="prompt" id="p15"><div class="prompt-head"><span class="prompt-title">סקיל רב־שלבי עם בקרת איכות</span><button class="copy" type="button" data-copy="p15">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">שדרג את הסקיל שלנו: הוסף שלב בקרת איכות עם רשימת בדיקה, ותבנית קבועה כקובץ בתוך תיקיית הסקיל. הצג את השינויים לאישור.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סוכן עם כמה סקילים</summary><div class="acc-body"><p>סוכן אחד שמשתמש בכמה שיטות עבודה, רק כשהן שייכות לאותו תפקיד.</p><div class="prompt" id="p16"><div class="prompt-head"><span class="prompt-title">סוכן עם כמה סקילים</span><button class="copy" type="button" data-copy="p16">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">האם יש סקיל נוסף שכדאי שהסוכן שלנו ישתמש בו? אם כן, הסבר למה, והצע עדכון להגדרת הסוכן לאישור.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> כוונון כלים והרשאות</summary><div class="acc-body"><p>עוברים על הכלים של כל סוכן ומצמצמים למינימום הנדרש.</p><div class="prompt" id="p17"><div class="prompt-head"><span class="prompt-title">כוונון כלים והרשאות</span><button class="copy" type="button" data-copy="p17">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">עבור על כל סוכני המשנה בתיקייה, ולכל אחד הצג אילו כלים יש לו, מה כל כלי מאפשר, ומה אפשר להוריד בלי לפגוע בתפקיד. אל תשנה בלי אישור.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> חיבורים מאושרים</summary><div class="acc-body"><p>מוסיפים חיבור לשירות (Drive, מייל, יומן) מתפריט ה־+ שליד תיבת הכתיבה, רק אחרי אישור ארגוני. מתחילים בקריאה בלבד.</p><div class="prompt" id="p18"><div class="prompt-head"><span class="prompt-title">חיבורים מאושרים</span><button class="copy" type="button" data-copy="p18">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">אילו חיבורים פעילים אצלי עכשיו? לכל חיבור הסבר במשפט מה הוא מאפשר. אחר כך הצע איזה חיבור אחד היה משפר את הסקיל או הסוכן שבנינו, מה הסוכן יקרא דרכו, ומה יישאר באישורי. אל תבצע פעולות בשירותים.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> סוכן שבודק סוכן</summary><div class="acc-body"><p>סוכן בקרת איכות שקורא תוצרים של סוכן אחר ומדווח, בלי לשנות.</p><div class="prompt" id="p19"><div class="prompt-head"><span class="prompt-title">סוכן שבודק סוכן</span><button class="copy" type="button" data-copy="p19">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">צור סוכן משנה לבקרת איכות שבודק את התוצרים של הסוכן הראשון מול שיטת העבודה בסקיל. הכלים שלו: קריאה, ושמירת דוח בלבד. הצג הגדרה לאישור.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> שגרה שמזינה את המוח</summary><div class="acc-body"><p>שגרה שבועית שמציעה לקחים לעדכון בסיס הידע מתוך העבודה של השבוע.</p><div class="prompt" id="p20"><div class="prompt-head"><span class="prompt-title">שגרה שמזינה את המוח</span><button class="copy" type="button" data-copy="p20">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">הגדר שגרה שבועית: לעבור על התוצרים מהשבוע האחרון, ולהציע עד שלושה עדכונים לבסיס הידע. לא לעדכן בלי אישור. הצג הגדרות לאישור.</pre></div></div></div></details><details class="acc"><summary><span class="badge k-adv">הרחבה</span> בונוס: כלי מקצועי אישי קטן</summary><div class="acc-body"><p>עמוד אינטראקטיבי שעובד במחשב, כמו לוח משימות או מחשבון. לא חלק מהמסלול, ולא קורס תכנות.</p><div class="prompt" id="p21"><div class="prompt-head"><span class="prompt-title">בונוס: כלי מקצועי אישי קטן</span><button class="copy" type="button" data-copy="p21">העתקה</button></div><div class="pv-deep"><pre class="pm" dir="rtl">אני רוצה כלי קטן שיעזור לי בעבודה: [תיאור]. הצע אפיון של עד שלוש פונקציות, כעמוד מקומי בעברית, בלי שרת ובלי חשבון משתמש. אחרי האישור בנה אותו בתיקייה תוצרים, ובדוק שהוא עובד.</pre></div></div></div></details>
     </section>
 
     <section class="block" id="ideas">
@@ -1025,12 +1041,21 @@ th{background:var(--tint)}
   document.addEventListener('change',function(e){var c=e.target.closest('[data-check]');if(c){S.checks[c.dataset.check]=c.checked;save();}});
   document.getElementById('reset').addEventListener('click',function(){S={done:{},checks:{}};save();render();say('ההתקדמות אופסה');});
 
-  // copy: main + technical layer
+  // simple / in-depth prompt versions
+  var GM='simple';try{GM=localStorage.getItem('c2a-prompt-mode')||'simple';}catch(e){}
+  function setAll(m){GM=m;try{localStorage.setItem('c2a-prompt-mode',m);}catch(e){}document.querySelectorAll('.prompt.dual').forEach(function(p){p.dataset.mode=m;});document.querySelectorAll('[data-gm]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.gm===m);});}
+  document.querySelectorAll('.prompt:not(.dual)').forEach(function(p){p.dataset.mode='deep';});
+  document.querySelectorAll('[data-gm]').forEach(function(b){b.addEventListener('click',function(){setAll(b.dataset.gm);say(b.dataset.gm==='simple'?'כל הפרומפטים בגרסה הפשוטה':'כל הפרומפטים בגרסה המעמיקה');});});
+  document.querySelectorAll('[data-pm]').forEach(function(b){b.addEventListener('click',function(){b.closest('.prompt').dataset.mode=b.dataset.pm;});});
+  setAll(GM);
+
+  // copy: the version on screen
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
       var box=document.getElementById(b.dataset.copy);
-      var text=box.querySelector('.pm').textContent.trim();
-      var t=box.querySelector('.pt');if(t)text+='\n\n'+t.textContent.trim();
+      var simple=box.classList.contains('dual')&&box.dataset.mode==='simple';
+      var text,t=null;
+      if(simple){text=box.querySelector('.ps').textContent.trim();}else{text=box.querySelector('.pm').textContent.trim();t=box.querySelector('.pt');if(t)text+='\n\n'+t.textContent.trim();}
       function ok(){b.classList.add('ok');b.textContent='הועתק ✓';say(t?'הועתק, כולל ההנחיות הטכניות':'הפרומפט הועתק');setTimeout(function(){b.classList.remove('ok');b.textContent='העתקה'},1800)}
       function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){say('לא הצלחתי להעתיק. סמנו והעתיקו ידנית');}document.body.removeChild(ta);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
